@@ -46,3 +46,12 @@
   .arco-consultation-nav-icon{width:26px;height:26px}
   .arco-consultation-nav-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 }
+
+/* Grade-specific consultation placement */
+.arco-consultation-section{margin:26px 0 4px;scroll-margin-top:18px}
+.arco-consultation-section[hidden]{display:none!important}
+.arco-consultation-section .arco-consultation-detail{min-height:110px}
+@media(max-width:560px){
+  .arco-consultation-section{margin-top:20px;padding:19px 15px}
+  .arco-consultation-section .arco-consultation-title{font-size:23px}
+}
