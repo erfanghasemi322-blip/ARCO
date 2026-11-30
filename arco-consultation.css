@@ -1,0 +1,22 @@
+/* ARCO Consultation: isolated styles only */
+.arco-consultation-trigger{border-color:#7868c9!important;background:linear-gradient(120deg,#29224c,#123746)!important;color:#e8e4ff!important}
+.arco-consultation-trigger:hover{border-color:#70e4e1!important;box-shadow:0 0 22px #6b70ff33}
+.arco-consultation-section{position:relative;isolation:isolate;overflow:hidden;margin:30px 0 12px;padding:clamp(22px,4vw,38px);border:1px solid #6559a0;border-radius:26px;background:radial-gradient(ellipse at 12% 0%,#51419a55,transparent 42%),radial-gradient(ellipse at 95% 100%,#087b8250,transparent 38%),linear-gradient(140deg,#111b32f5,#101329f7);box-shadow:0 22px 65px #0005;scroll-margin-top:22px}
+.arco-consultation-section:before{content:"";position:absolute;z-index:-1;width:260px;height:260px;left:-100px;top:-125px;border:1px solid #72e5e244;border-radius:50%;box-shadow:0 0 0 22px #72e5e20b,0 0 0 48px #a58aff0a}
+.arco-consultation-kicker{display:inline-flex;align-items:center;gap:8px;color:#8de9e8;font-size:10px;font-weight:800;letter-spacing:2px}
+.arco-consultation-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#68e8c0;box-shadow:0 0 12px #68e8c0}
+.arco-consultation-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;position:relative}
+.arco-consultation-title{margin:12px 0 8px;color:#f2f4ff;font-size:clamp(25px,4vw,36px);font-weight:900}
+.arco-consultation-lead{max-width:680px;margin:0;color:#bdc9df;font-size:13px;line-height:2.2}
+.arco-consultation-mark{flex:none;width:68px;height:68px;display:grid;place-items:center;border:1px solid #8e80e9;border-radius:22px;background:linear-gradient(145deg,#51478d88,#1b718077);font-size:32px;box-shadow:0 12px 35px #6b65ff33}
+.arco-consultation-divider{height:1px;margin:25px 0 20px;background:linear-gradient(90deg,transparent,#6b77a8,transparent)}
+.arco-consultation-empty{display:flex;align-items:center;gap:15px;padding:20px;border:1px dashed #58658c;border-radius:17px;background:#ffffff06}
+.arco-consultation-empty-icon{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px;background:#7565c52a;color:#c8bcff;font-size:21px}
+.arco-consultation-empty strong{display:block;color:#e7eaff;font-size:14px}
+.arco-consultation-empty p{margin:5px 0 0;color:#aebbd3;font-size:12px;line-height:1.9}
+.arco-consultation-content{display:grid;gap:12px;margin-top:15px}
+.arco-consultation-content:empty{display:none}
+.arco-consultation-item{padding:17px;border:1px solid #34486b;border-radius:15px;background:linear-gradient(120deg,#172640,#111a30);color:#eaf2ff}
+.arco-consultation-item h3{margin:0 0 8px;font-size:15px}
+.arco-consultation-item p{margin:0;color:#bac8df;font-size:12px;line-height:2}
+@media(max-width:560px){.arco-consultation-heading{gap:10px}.arco-consultation-mark{width:52px;height:52px;border-radius:17px;font-size:25px}.arco-consultation-empty{align-items:flex-start;padding:15px}.arco-consultation-trigger{font-size:11px;padding:9px 10px!important}}
