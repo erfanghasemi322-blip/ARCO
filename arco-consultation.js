@@ -18,7 +18,11 @@
   ];
   const trigger=document.createElement('button');
   trigger.type='button';trigger.className='ghost arco-consultation-trigger';trigger.id='arcoConsultationBtn';
-  trigger.setAttribute('aria-controls','arcoConsultationSection');trigger.textContent='✦ مشاوره';actions.appendChild(trigger);
+  trigger.setAttribute('aria-controls','arcoConsultationSection');
+  trigger.setAttribute('aria-label','رفتن به مرکز مشاوره زیست‌شناسی');
+  trigger.setAttribute('title','مرکز مشاوره و راهنمای زیست‌شناسی');
+  trigger.innerHTML='<svg class="arco-consultation-nav-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 27.5c0-9.1 7.4-16.5 16.5-16.5h17C54.6 11 62 18.4 62 27.5S54.6 44 45.5 44H34l-13 9v-11.2A16.4 16.4 0 0 1 12 27.5Z" transform="translate(-5 -1) scale(.92)" stroke="url(#arcoGuideStroke)" stroke-width="2.8" stroke-linejoin="round"/><path d="m31 15 4.1 10.9L46 30l-10.9 4.1L31 45l-4.1-10.9L16 30l10.9-4.1L31 15Z" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 22c18 4 18 16 0 20M40 22c-18 4-18 16 0 20M25 25h12M23 32h16M25 39h12" stroke="#83f2f1" stroke-width="1.7" stroke-linecap="round"/><defs><linearGradient id="arcoGuideStroke" x1="8" y1="8" x2="58" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#b99aff"/><stop offset="1" stop-color="#4ce6ed"/></linearGradient></defs></svg><span class="arco-consultation-nav-label">مشاوره</span>';
+  actions.appendChild(trigger);
   const section=document.createElement('section');
   section.className='arco-consultation-section';section.id='arcoConsultationSection';
   section.setAttribute('aria-labelledby','arcoConsultationTitle');
