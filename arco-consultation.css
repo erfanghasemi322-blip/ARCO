@@ -26,3 +26,23 @@
 @keyframes arcoConsultReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:900px){.arco-consultation-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.arco-consultation-heading{gap:10px}.arco-consultation-mark{width:52px;height:52px;border-radius:17px;font-size:25px}.arco-consultation-trigger{font-size:11px;padding:9px 10px!important}.arco-consultation-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.arco-consultation-card{min-height:140px;padding:14px 12px}.arco-consultation-card-title{font-size:11px}.arco-consultation-detail{padding:17px}.arco-consultation-detail h3{font-size:16px}}
+/* Premium consultation navigation icon */
+.arco-consultation-trigger{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:8px;
+  min-width:48px;min-height:44px;padding:9px 13px!important;
+  border-color:#7868c9!important;
+  background:linear-gradient(135deg,#30245f 0%,#172b50 52%,#103d4a 100%)!important;
+  color:#f4f1ff!important;
+  box-shadow:inset 0 1px 0 #ffffff25,0 7px 22px #765dff22;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.arco-consultation-nav-icon{display:block;width:25px;height:25px;flex:none;overflow:visible;filter:drop-shadow(0 0 7px #8f7bff99)}
+.arco-consultation-nav-label{font-size:11px;font-weight:800;white-space:nowrap}
+.arco-consultation-trigger:hover{transform:translateY(-2px);border-color:#79f0ed!important;box-shadow:0 0 0 1px #79f0ed33,0 0 25px #7c6cff55,inset 0 1px 0 #ffffff35}
+.arco-consultation-trigger:active{transform:scale(.96)}
+.arco-consultation-trigger:focus-visible{outline:2px solid #8de9e8;outline-offset:3px}
+@media(max-width:560px){
+  .arco-consultation-trigger{min-width:44px;width:44px;height:44px;padding:8px!important;border-radius:13px!important}
+  .arco-consultation-nav-icon{width:26px;height:26px}
+  .arco-consultation-nav-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+}
