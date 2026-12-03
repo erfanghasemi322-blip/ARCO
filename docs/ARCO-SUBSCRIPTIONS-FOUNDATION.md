@@ -5,7 +5,7 @@ Status: preparation only. This branch is not deployed to GitHub Pages.
 ## Product rules
 - Phone-number sign-in with SMS OTP.
 - One seven-day trial per verified account. Trial start and expiry are assigned server-side only.
-- Paid plan: 250,000 IRR? No: **250,000 toman** for 90 days. Store monetary values as integer toman and label the unit explicitly.
+- Paid plan: **250,000 toman for 90 days**. Store monetary values as integer toman and label the unit explicitly.
 - Renewals extend from the later of the current active expiry or the verified payment time.
 - A payment is not trusted from a browser redirect. Only a verified server-side provider callback/webhook may mark it paid.
 - Trial and subscription entitlement decisions are server-side.
