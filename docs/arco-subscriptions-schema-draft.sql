@@ -18,7 +18,6 @@ create table if not exists private.subscriptions (
   user_id uuid not null references auth.users(id) on delete cascade,
   plan_code text not null default 'quarterly',
   amount_toman integer not null default 250000,
-  currency text not null default 'IRR',
   status text not null check (status in ('pending','active','expired','cancelled','refunded')),
   starts_at timestamptz,
   ends_at timestamptz,
