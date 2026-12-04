@@ -38,6 +38,30 @@ jobs:
         run: |
           mkdir -p www
           rsync -a ./ www/ --exclude='.git' --exclude='.github' --exclude='android' --exclude='node_modules' --exclude='www' --exclude='package.json' --exclude='package-lock.json' --exclude='capacitor.config.json' --exclude='scripts' --exclude='README.md'
+      - name: Bundle CDN libraries for offline use
+        run: |
+          mkdir -p www/vendor
+          curl -fL --retry 3 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js' -o www/vendor/three.min.js
+          curl -fL --retry 3 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js' -o www/vendor/gsap.min.js
+          curl -fL --retry 3 'https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js' -o www/vendor/lenis.min.js
+          curl -fL --retry 3 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js' -o www/vendor/supabase.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path('www/index.html')
+          s=p.read_text(encoding='utf-8')
+          replacements={
+            'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js':'./vendor/three.min.js',
+            'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js':'./vendor/gsap.min.js',
+            'https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js':'./vendor/lenis.min.js',
+            'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2':'./vendor/supabase.js',
+          }
+          for old,new in replacements.items():
+            s=s.replace(old,new)
+          s=re.sub(r'<link[^>]+fonts\\.googleapis\\.com[^>]*>', '', s, flags=re.I)
+          s=re.sub(r'<link[^>]+fonts\\.gstatic\\.com[^>]*>', '', s, flags=re.I)
+          p.write_text(s,encoding='utf-8')
+          PY
       - name: Add Android platform
         run: npx cap add android
       - name: Generate ARCO launcher icons
@@ -47,6 +71,10 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
+      - name: Verify APK package
+        run: |
+          test -s android/app/build/outputs/apk/debug/app-debug.apk
+          unzip -t android/app/build/outputs/apk/debug/app-debug.apk | tail -n 2
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
