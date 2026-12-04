@@ -1608,6 +1608,8 @@ function getArcoOnlineExamState(exam){
  if(today<target)return "upcoming";if(today>target)return "closed";if(minutes<510)return "upcoming";if(minutes<1230)return "open";return "closed";
 }
 window.ARCO_ONLINE_EXAM_DATES=ARCO_ONLINE_EXAM_DATES;
+window.ARCO_GET_ONLINE_EXAM_STATE=function(day,month){const exam=ARCO_ONLINE_EXAM_DATES.find(item=>item.day===Number(day)&&item.month===Number(month));return exam?getArcoOnlineExamState(exam):"not-scheduled"};
+window.ARCO_CAN_START_ONLINE_EXAM=function(day,month){return window.ARCO_GET_ONLINE_EXAM_STATE(day,month)==="open"};
 window.ARCO_IS_ONLINE_EXAM_WINDOW_OPEN=function(){return ARCO_ONLINE_EXAM_DATES.some(exam=>getArcoOnlineExamState(exam)==="open")};
 let arcoOnlineScheduleTimer=null;
 function updateArcoOnlineSchedule(){
