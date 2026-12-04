@@ -2053,14 +2053,19 @@ document.querySelectorAll('.grade').forEach(b=>b.addEventListener('click',()=>{i
   <section class="arco-hub-section" id="arcoHubAccount">
    <div id="arcoSignedProfile" hidden></div>
    <div class="arco-auth-box" id="arcoAuthBox">
-    <h3>به جمع پژوهشگران ARCO بپیوند 🧫</h3><p>بدون ایمیل و شماره تلفن، یک پروفایل محلی برای این مرورگر بساز.</p>
-    <div class="arco-auth-fields"><div><label for="arcoUsername">نام کاربری اختصاصی</label><input id="arcoUsername" maxlength="20" autocomplete="username" placeholder="مثلاً BioExplorer"></div><div><label for="arcoPassword">رمز عبور</label><input id="arcoPassword" type="password" minlength="6" autocomplete="new-password" placeholder="حداقل ۶ نویسه"></div></div>
-    <div style="margin-top:13px;color:#dce8f8;font-size:12px;font-weight:700">آواتار پروفایل را انتخاب کن</div>
+    <h3>ورود به ARCO با شماره موبایل 📱</h3>
+    <p>شماره‌ات را وارد کن تا کد یک‌بارمصرف برایت پیامک شود. رمز عبور و ایمیل لازم نیست.</p>
+    <div class="arco-auth-fields"><div><label for="arcoPhone">شماره موبایل</label><input id="arcoPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلاً 09123456789" maxlength="18"></div></div>
+    <div class="arco-auth-actions"><button class="arco-hub-btn primary" id="arcoSendOtpBtn">دریافت کد پیامکی</button></div>
+    <div id="arcoOtpArea" hidden>
+      <div class="arco-auth-fields" style="margin-top:14px"><div><label for="arcoOtp">کد ۶ رقمی پیامک‌شده</label><input id="arcoOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="کد تأیید"></div></div>
+      <div class="arco-auth-actions"><button class="arco-hub-btn primary" id="arcoVerifyOtpBtn">تأیید و ورود</button><button class="arco-hub-btn" id="arcoResendOtpBtn">ارسال دوباره کد</button></div>
+    </div>
+    <div style="margin-top:13px;color:#dce8f8;font-size:12px;font-weight:700">آواتار پروفایل</div>
     <div class="arco-avatar-grid" id="arcoAvatarGrid"><button class="arco-avatar-choice selected" type="button" data-avatar="🧬">🧬</button><button class="arco-avatar-choice" type="button" data-avatar="🔬">🔬</button><button class="arco-avatar-choice" type="button" data-avatar="🧫">🧫</button><button class="arco-avatar-choice" type="button" data-avatar="🦠">🦠</button><button class="arco-avatar-choice" type="button" data-avatar="🧪">🧪</button><button class="arco-avatar-choice" type="button" data-avatar="🧠">🧠</button><button class="arco-avatar-choice" type="button" data-avatar="🦋">🦋</button><button class="arco-avatar-choice" type="button" data-avatar="🌱">🌱</button><button class="arco-avatar-choice" type="button" data-avatar="🪸">🪸</button><button class="arco-avatar-choice" type="button" data-avatar="🐬">🐬</button><button class="arco-avatar-choice" type="button" data-avatar="🦉">🦉</button><button class="arco-avatar-choice" type="button" data-avatar="🌌">🌌</button></div>
-    <div class="arco-auth-actions"><button class="arco-hub-btn primary" id="arcoRegisterBtn">ساخت حساب محلی</button><button class="arco-hub-btn" id="arcoLoginBtn">ورود به حساب</button></div>
     <div class="arco-auth-message" id="arcoAuthMessage" aria-live="polite"></div>
    </div>
-   <div class="arco-hub-note">این حساب فقط برای زیبایی و شخصی‌سازی تجربه سایت است. اطلاعات روی همین مرورگر ذخیره می‌شود و به دستگاه دیگر منتقل نمی‌شود. این بخش حساب آنلاین یا سامانه امن احراز هویت نیست؛ رمز مهم یا تکراری استفاده نکن.</div>
+   <div class="arco-hub-note">حساب با تأیید شماره موبایل ساخته می‌شود و روی دستگاه‌های مختلف قابل استفاده است. ارسال پیامک پس از اتصال سرویس پیامکی در تنظیمات احراز هویت فعال خواهد شد.</div>
   </section>
  </div>
 </div>
@@ -2068,9 +2073,9 @@ document.querySelectorAll('.grade').forEach(b=>b.addEventListener('click',()=>{i
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const hub=$('arcoPersonalHub'),settingsKey='arco-ui-preferences-v1',usersKey='arco-local-profiles-v1',sessionKey='arco-local-session-v1';
+const hub=$('arcoPersonalHub'),settingsKey='arco-ui-preferences-v1';
 const defaults={font:'Vazirmatn',theme:'dark',reduceMotion:false,compact:false};
-let prefs={...defaults},selectedAvatar='🧬';
+let prefs={...defaults};
 function read(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}}
 function savePrefs(){try{localStorage.setItem(settingsKey,JSON.stringify(prefs))}catch{}}
 function applyPrefs(){
@@ -2082,9 +2087,9 @@ function applyPrefs(){
  $('arcoMotionToggle').checked=!!prefs.reduceMotion;$('arcoCompactToggle').checked=!!prefs.compact;
 }
 function loadPrefs(){prefs={...defaults,...read(settingsKey,{})};applyPrefs()}
-function openHub(tab){hub.classList.add('open');hub.setAttribute('aria-hidden','false');switchTab(tab||'settings');renderProfile();$('arcoHubClose').focus()}
+function openHub(tab){hub.classList.add('open');hub.setAttribute('aria-hidden','false');switchTab(tab||'settings');if(tab==='account')window.dispatchEvent(new Event('arco:account-open'));$('arcoHubClose').focus()}
 function closeHub(){hub.classList.remove('open');hub.setAttribute('aria-hidden','true')}
-function switchTab(tab){document.querySelectorAll('[data-hub-tab]').forEach(b=>b.classList.toggle('active',b.dataset.hubTab===tab));$('arcoHubSettings').classList.toggle('active',tab==='settings');$('arcoHubAccount').classList.toggle('active',tab==='account')}
+function switchTab(tab){document.querySelectorAll('[data-hub-tab]').forEach(b=>b.classList.toggle('active',b.dataset.hubTab===tab));$('arcoHubSettings').classList.toggle('active',tab==='settings');$('arcoHubAccount').classList.toggle('active',tab==='account');if(tab==='account')window.dispatchEvent(new Event('arco:account-open'))}
 $('arcoSettingsBtn').addEventListener('click',()=>openHub('settings'));
 $('arcoProfileBtn').addEventListener('click',()=>openHub('account'));
 $('arcoHubClose').addEventListener('click',closeHub);
@@ -2096,41 +2101,13 @@ $('arcoThemeSelect').addEventListener('change',e=>{prefs.theme=e.target.value;ap
 $('arcoMotionToggle').addEventListener('change',e=>{prefs.reduceMotion=e.target.checked;applyPrefs();savePrefs()});
 $('arcoCompactToggle').addEventListener('change',e=>{prefs.compact=e.target.checked;applyPrefs();savePrefs()});
 $('arcoResetSettings').addEventListener('click',()=>{prefs={...defaults};applyPrefs();savePrefs()});
-$('arcoAvatarGrid').addEventListener('click',e=>{const b=e.target.closest('[data-avatar]');if(!b)return;selectedAvatar=b.dataset.avatar;document.querySelectorAll('.arco-avatar-choice').forEach(x=>x.classList.toggle('selected',x===b))});
-async function digest(pass,salt){const data=new TextEncoder().encode(salt+':'+pass);const hash=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,'0')).join('')}
-function users(){return read(usersKey,[]).filter(x=>x&&typeof x.username==='string'&&typeof x.hash==='string')}
-function setMessage(t,bad=false){$('arcoAuthMessage').textContent=t;$('arcoAuthMessage').style.color=bad?'#ff9baf':'#72e4c2'}
-function current(){const name=localStorage.getItem(sessionKey);return users().find(u=>u.username===name)||null}
-function renderProfile(){
- const u=current(),box=$('arcoSignedProfile'),auth=$('arcoAuthBox');
- if(!u){box.hidden=true;box.innerHTML='';auth.hidden=false;$('arcoProfileBtn').innerHTML='👤 <span>ورود</span>';return}
- box.hidden=false;auth.hidden=true;
- box.innerHTML='<div class="arco-profile-card"><div class="arco-profile-avatar">'+u.avatar+'</div><div><strong>'+u.username.replace(/[&<>"']/g,'')+'</strong><small>پژوهشگر ARCO · پروفایل این دستگاه</small></div></div><button class="arco-hub-btn" id="arcoLogoutBtn">خروج از حساب</button>';
- $('arcoProfileBtn').innerHTML=u.avatar+' <span>'+u.username.replace(/[&<>"']/g,'')+'</span>';
- $('arcoLogoutBtn').addEventListener('click',()=>{localStorage.removeItem(sessionKey);renderProfile();setMessage('از حساب محلی خارج شدی.')});
-}
-function credentials(){return {username:$('arcoUsername').value.trim(),password:$('arcoPassword').value}}
-$('arcoRegisterBtn').addEventListener('click',async()=>{
- const {username,password}=credentials();
- if(!/^[\p{L}\p{N}_-]{3,20}$/u.test(username)){setMessage('نام کاربری باید ۳ تا ۲۰ نویسه و بدون فاصله باشد.',true);return}
- if(password.length<6){setMessage('رمز عبور باید دست‌کم ۶ نویسه داشته باشد.',true);return}
- if(!crypto?.subtle){setMessage('مرورگر فعلی امکان ساخت امن اثرانگشت رمز را ندارد.',true);return}
- const list=users();if(list.some(u=>u.username.toLowerCase()===username.toLowerCase())){setMessage('این نام کاربری قبلاً در همین مرورگر ثبت شده است.',true);return}
- const salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,'0')).join('');
- const hash=await digest(password,salt);list.push({username,avatar:selectedAvatar,salt,hash,createdAt:Date.now()});
- try{localStorage.setItem(usersKey,JSON.stringify(list));localStorage.setItem(sessionKey,username);setMessage('حساب محلی ساخته شد. خوش آمدی!');renderProfile()}catch{setMessage('فضای ذخیره‌سازی مرورگر در دسترس نیست.',true)}
-});
-$('arcoLoginBtn').addEventListener('click',async()=>{
- const {username,password}=credentials(),u=users().find(x=>x.username.toLowerCase()===username.toLowerCase());
- if(!u){setMessage('این نام کاربری در این مرورگر پیدا نشد.',true);return}
- const hash=await digest(password,u.salt);if(hash!==u.hash){setMessage('رمز عبور درست نیست.',true);return}
- localStorage.setItem(sessionKey,u.username);setMessage('با موفقیت وارد شدی.');renderProfile();
-});
 try{loadPrefs()}catch{}
 try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{if(prefs.theme==='system')applyPrefs()})}catch{}
-renderProfile();
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./arco-supabase-config.js?v=20261204a"></script>
+<script src="./arco-auth.js?v=20261204a" defer></script>
 
 <script src="./arco-experience.js?v=20261125b" defer></script>
 <script src="./arco-feature-poster.js?v=20261126-poster2" defer></script>
