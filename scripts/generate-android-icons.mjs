@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const assetDir = path.join(root, "assets");
-const iconSvg = path.join(assetDir, "arco-icon.svg");
+const iconPng = path.join(assetDir, "arco-app-icon.png");
 const foregroundSvg = path.join(assetDir, "arco-icon-foreground.svg");
 const androidRes = path.join(root, "android", "app", "src", "main", "res");
 
@@ -20,9 +20,9 @@ const densities = [
 for (const [density, iconSize, adaptiveSize] of densities) {
   const dir = path.join(androidRes, `mipmap-${density}`);
   await mkdir(dir, { recursive: true });
-  await sharp(iconSvg).resize(iconSize, iconSize).png().toFile(path.join(dir, "ic_launcher.png"));
+  await sharp(iconPng).resize(iconSize, iconSize, { fit: "contain", background: "#000000" }).png().toFile(path.join(dir, "ic_launcher.png"));
   await sharp(iconSvg).resize(iconSize, iconSize).png().toFile(path.join(dir, "ic_launcher_round.png"));
-  await sharp(foregroundSvg).resize(adaptiveSize, adaptiveSize).png().toFile(path.join(dir, "ic_launcher_foreground.png"));
+  await sharp(iconPng).resize(adaptiveSize, adaptiveSize, { fit: "contain", background: "#000000" }).png().toFile(path.join(dir, "ic_launcher_foreground.png"));
 }
 
 const adaptiveDir = path.join(androidRes, "mipmap-anydpi-v26");
