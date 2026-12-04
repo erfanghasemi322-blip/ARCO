@@ -6,6 +6,12 @@ on:
       - 'package.json'
       - 'index.html'
       - 'assets/**'
+      - '*.js'
+      - '*.css'
+      - '*.svg'
+      - '*.png'
+      - '*.pdf'
+      - '*.mp4'
       - 'scripts/**'
       - '.github/workflows/build-android.yml'
   workflow_dispatch:
@@ -28,8 +34,10 @@ jobs:
           java-version: '21'
       - name: Install dependencies
         run: npm install
-      - name: Prepare web directory
-        run: mkdir -p www && echo '<!doctype html><html><head><meta charset="utf-8"></head><body>ARCO</body></html>' > www/index.html
+      - name: Prepare local web app
+        run: |
+          mkdir -p www
+          rsync -a ./ www/ --exclude='.git' --exclude='.github' --exclude='android' --exclude='node_modules' --exclude='www' --exclude='package.json' --exclude='package-lock.json' --exclude='capacitor.config.json' --exclude='scripts' --exclude='README.md'
       - name: Add Android platform
         run: npx cap add android
       - name: Generate ARCO launcher icons
