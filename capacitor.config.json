@@ -1,0 +1,17 @@
+{
+  "appId": "ir.arco.biology",
+  "appName": "ARCO",
+  "webDir": "www",
+  "server": {
+    "url": "https://erfanghasemi322-blip.github.io/ARCO/",
+    "cleartext": false,
+    "allowNavigation": [
+      "erfanghasemi322-blip.github.io"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}
