@@ -4,24 +4,9 @@
   const $ = (id) => document.getElementById(id);
   if (!cfg || !window.supabase?.createClient) return;
   const client = window.supabase.createClient(cfg.url, cfg.publishableKey);
-  let pendingPhone = '';
   let selectedAvatar = '🧬';
   let activeProfile = null;
-
-  const digits = (value) => String(value || '')
-    .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
-    .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
-
-  function normalizePhone(value) {
-    let phone = digits(value).replace(/[\s()-]/g, '');
-    if (phone.startsWith('0098')) phone = '+98' + phone.slice(4);
-    else if (phone.startsWith('98')) phone = '+' + phone;
-    else if (phone.startsWith('09')) phone = '+98' + phone.slice(1);
-    else if (phone.startsWith('9') && phone.length === 10) phone = '+98' + phone;
-    // ARCO accounts are restricted to Iranian mobile numbers.
-    if (!/^\+989\d{9}$/.test(phone)) return '';
-    return phone;
-  }
+  let recoveryMode = false;
 
   function message(text, bad = false) {
     const el = $('arcoAuthMessage');
@@ -32,10 +17,10 @@
 
   function renderSignedOut() {
     activeProfile = null;
+    recoveryMode = false;
     $('arcoSignedProfile').hidden = true;
     $('arcoSignedProfile').innerHTML = '';
     $('arcoAuthBox').hidden = false;
-    $('arcoOtpArea').hidden = !pendingPhone;
     $('arcoProfileBtn').innerHTML = '👤 <span>ورود</span>';
   }
 
@@ -69,7 +54,7 @@
     const name = activeProfile.display_name || 'کاربر ARCO';
     profile.innerHTML =
       '<div class="arco-profile-card"><div class="arco-profile-avatar"></div>' +
-      '<div><strong></strong><small>حساب تأییدشده با شماره موبایل</small></div></div>' +
+      '<div><strong></strong><small>حساب کاربری با ایمیل</small></div></div>' +
       '<div class="arco-auth-fields" style="margin-top:14px"><div><label for="arcoDisplayName">نام نمایشی</label><input id="arcoDisplayName" maxlength="30" placeholder="نام دلخواهت"></div></div>' +
       '<div class="arco-avatar-grid" id="arcoProfileAvatarGrid">' +
       ['🧬','🔬','🧫','🦠','🧪','🧠','🦋','🌱','🪸','🐬','🦉','🌌'].map(a =>
@@ -104,45 +89,121 @@
     $('arcoLogoutBtn').addEventListener('click', async () => {
       const { error: signOutError } = await client.auth.signOut();
       if (signOutError) message('خروج با خطا روبه‌رو شد.', true);
-      else { pendingPhone=''; renderSignedOut(); message('با موفقیت از حساب خارج شدی.'); }
+      else { renderSignedOut(); message('با موفقیت از حساب خارج شدی.'); }
     });
     $('arcoProfileBtn').textContent = avatar + ' ' + (activeProfile.display_name || 'حساب من');
   }
 
-  async function requestOtp() {
-    const phone = normalizePhone($('arcoPhone').value);
-    if (!phone) { message('فقط شماره موبایل ایران معتبر است؛ مثلاً 09123456789 یا +989123456789.', true); return; }
-    pendingPhone = phone;
-    const btn = $('arcoSendOtpBtn');
-    btn.disabled = true;
-    const { error } = await client.auth.signInWithOtp({ phone, options: { shouldCreateUser: true } });
-    btn.disabled = false;
-    if (error) {
-      message('ارسال کد انجام نشد. ممکن است سرویس پیامکی هنوز تنظیم نشده باشد. ' + error.message, true);
-      return;
+  function emailValue() {
+    return String($('arcoEmail').value || '').trim().toLowerCase();
+  }
+  function passwordValue() {
+    return String($('arcoPassword').value || '');
+  }
+  function validCredentials() {
+    const email = emailValue();
+    const password = passwordValue();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      message('یک ایمیل معتبر وارد کن؛ مثلاً name@gmail.com', true);
+      return false;
     }
-    $('arcoOtpArea').hidden = false;
-    message('کد تأیید ارسال شد. پیامک را بررسی کن.');
-    $('arcoOtp').focus();
+    if (password.length < 8) {
+      message('رمز عبور باید حداقل ۸ کاراکتر داشته باشد.', true);
+      return false;
+    }
+    return true;
   }
 
-  async function verifyOtp() {
-    const token = digits($('arcoOtp').value).replace(/\D/g,'');
-    if (!pendingPhone || !/^\d{6}$/.test(token)) { message('کد ۶ رقمی را درست وارد کن.', true); return; }
-    const btn = $('arcoVerifyOtpBtn');
+  async function signUp() {
+    if (!validCredentials()) return;
+    const btn = $('arcoSignUpBtn');
     btn.disabled = true;
-    const { data, error } = await client.auth.verifyOtp({ phone: pendingPhone, token, type: 'sms' });
+    const { data, error } = await client.auth.signUp({
+      email: emailValue(),
+      password: passwordValue(),
+      options: { data: { preferred_name: '' } }
+    });
     btn.disabled = false;
-    if (error) { message('کد تأیید نشد: ' + error.message, true); return; }
-    message('ورود با موفقیت انجام شد.');
+    if (error) {
+      const detail = error.message || '';
+      message(detail.includes('email_address_not_authorized')
+        ? 'سرویس رایگان ایمیل Supabase فقط به ایمیل اعضای تیم پروژه پیام می‌فرستد. برای ثبت‌نام عمومی باید سرویس ایمیل جداگانه تنظیم شود.'
+        : 'ثبت‌نام انجام نشد: ' + detail, true);
+      return;
+    }
+    if (data.session?.user) {
+      message('حساب ساخته شد و وارد شدی.');
+      await renderSignedIn(data.session.user);
+    } else {
+      message('درخواست ثبت‌نام ثبت شد. اگر ایمیل تأیید برایت ارسال شد، صندوق ورودی و پوشه هرزنامه را بررسی کن. اگر ارسال نشد، سرویس ایمیل پروژه هنوز برای کاربران عمومی فعال نیست.');
+    }
+  }
+
+  async function signIn() {
+    if (!validCredentials()) return;
+    const btn = $('arcoSignInBtn');
+    btn.disabled = true;
+    const { data, error } = await client.auth.signInWithPassword({
+      email: emailValue(),
+      password: passwordValue()
+    });
+    btn.disabled = false;
+    if (error) {
+      message('ورود انجام نشد. ایمیل و رمز را بررسی کن. اگر حساب تازه ساخته‌ای، ممکن است هنوز ایمیلت تأیید نشده باشد.', true);
+      return;
+    }
+    message('با موفقیت وارد شدی.');
     await renderSignedIn(data.user);
   }
 
-  $('arcoSendOtpBtn').addEventListener('click', requestOtp);
-  $('arcoResendOtpBtn').addEventListener('click', requestOtp);
-  $('arcoVerifyOtpBtn').addEventListener('click', verifyOtp);
-  $('arcoOtp').addEventListener('keydown', e => { if (e.key === 'Enter') verifyOtp(); });
-  $('arcoPhone').addEventListener('keydown', e => { if (e.key === 'Enter') requestOtp(); });
+  async function resetPassword() {
+    const email = emailValue();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      message('ابتدا ایمیلت را در کادر ایمیل وارد کن.', true);
+      return;
+    }
+    const btn = $('arcoForgotBtn');
+    btn.disabled = true;
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + window.location.pathname
+    });
+    btn.disabled = false;
+    if (error) {
+      message('ارسال لینک بازیابی انجام نشد. ممکن است سرویس ایمیل عمومی هنوز تنظیم نشده باشد.', true);
+      return;
+    }
+    message('اگر این حساب وجود داشته باشد، لینک بازیابی برای ایمیلت ارسال می‌شود.');
+  }
+
+  function showRecovery() {
+    recoveryMode = true;
+    $('arcoSignedProfile').hidden = true;
+    $('arcoAuthBox').hidden = false;
+    $('arcoAuthBox').innerHTML =
+      '<h3>تعیین رمز عبور جدید 🔐</h3>' +
+      '<p>یک رمز تازه با حداقل ۸ کاراکتر انتخاب کن.</p>' +
+      '<div class="arco-auth-fields"><div><label for="arcoNewPassword">رمز عبور جدید</label><input id="arcoNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="حداقل ۸ کاراکتر"></div></div>' +
+      '<div class="arco-auth-actions"><button class="arco-hub-btn primary" id="arcoUpdatePasswordBtn">ذخیره رمز جدید</button></div>' +
+      '<div class="arco-auth-message" id="arcoAuthMessage" aria-live="polite"></div>';
+    $('arcoUpdatePasswordBtn').addEventListener('click', async () => {
+      const password = $('arcoNewPassword').value;
+      if (password.length < 8) { message('رمز عبور باید حداقل ۸ کاراکتر باشد.', true); return; }
+      const btn = $('arcoUpdatePasswordBtn');
+      btn.disabled = true;
+      const { error } = await client.auth.updateUser({ password });
+      btn.disabled = false;
+      if (error) { message('تغییر رمز انجام نشد. دوباره تلاش کن.', true); return; }
+      recoveryMode = false;
+      await renderSignedIn((await client.auth.getUser()).data.user);
+      message('رمز عبور جدید ذخیره شد.');
+    });
+  }
+
+  $('arcoSignUpBtn').addEventListener('click', signUp);
+  $('arcoSignInBtn').addEventListener('click', signIn);
+  $('arcoForgotBtn').addEventListener('click', resetPassword);
+  $('arcoPassword').addEventListener('keydown', e => { if (e.key === 'Enter') signIn(); });
+  $('arcoEmail').addEventListener('keydown', e => { if (e.key === 'Enter') $('arcoPassword').focus(); });
   $('arcoAvatarGrid').addEventListener('click', event => {
     const btn = event.target.closest('[data-avatar]');
     if (!btn) return;
@@ -150,9 +211,10 @@
     document.querySelectorAll('#arcoAvatarGrid .arco-avatar-choice').forEach(x => x.classList.toggle('selected', x === btn));
   });
 
-  client.auth.onAuthStateChange((_event, session) => {
-    if (session?.user) renderSignedIn(session.user);
-    else if (!pendingPhone) renderSignedOut();
+  client.auth.onAuthStateChange((event, session) => {
+    if (event === 'PASSWORD_RECOVERY') showRecovery();
+    else if (!recoveryMode && session?.user) renderSignedIn(session.user);
+    else if (!recoveryMode && !session?.user) renderSignedOut();
   });
   client.auth.getSession().then(({ data, error }) => {
     if (error) message('بررسی نشست کاربری انجام نشد.', true);
@@ -160,7 +222,7 @@
     else renderSignedOut();
   });
   window.addEventListener('arco:account-open', () => {
-    client.auth.getUser().then(({ data }) => { if (data.user) renderSignedIn(data.user); });
+    client.auth.getUser().then(({ data }) => { if (data.user && !recoveryMode) renderSignedIn(data.user); });
   });
   window.ARCO_AUTH = client.auth;
 })();
