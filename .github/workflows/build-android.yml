@@ -43,7 +43,7 @@ jobs:
           mkdir -p www/vendor
           curl -fL --retry 3 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js' -o www/vendor/three.min.js
           curl -fL --retry 3 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js' -o www/vendor/gsap.min.js
-          curl -fL --retry 3 'https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js' -o www/vendor/lenis.min.js
+          curl -fL --retry 3 'https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js' -o www/vendor/lenis.min.js
           curl -fL --retry 3 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js' -o www/vendor/supabase.js
           python3 - <<'PY'
           from pathlib import Path
@@ -58,8 +58,8 @@ jobs:
           }
           for old,new in replacements.items():
             s=s.replace(old,new)
-          s=re.sub(r'<link[^>]+fonts\\.googleapis\\.com[^>]*>', '', s, flags=re.I)
-          s=re.sub(r'<link[^>]+fonts\\.gstatic\\.com[^>]*>', '', s, flags=re.I)
+          s=re.sub(r'<link[^>]+fonts[.]googleapis[.]com[^>]*>', '', s, flags=re.I)
+          s=re.sub(r'<link[^>]+fonts[.]gstatic[.]com[^>]*>', '', s, flags=re.I)
           p.write_text(s,encoding='utf-8')
           PY
       - name: Add Android platform
