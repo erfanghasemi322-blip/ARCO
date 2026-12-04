@@ -3,7 +3,7 @@
   "appName": "ARCO",
   "webDir": "www",
   "server": {
-    "url": "https://erfanghasemi322-blip.github.io/ARCO/",
+    "url": "https://erfanghasemi322-blip.github.io/ARCO/?source=app",
     "cleartext": false,
     "allowNavigation": [
       "erfanghasemi322-blip.github.io"
