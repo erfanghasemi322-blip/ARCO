@@ -208,3 +208,69 @@ body:before{
  .arco-ref-microscope svg{width:115px}
  .arco-ref-bullets li{font-size:10px}
 }
+
+
+/* ARCO exact biological atmosphere: supplied DNA/cell artwork as the page-wide backdrop */
+html{background:#020611!important}
+body{
+ background:
+  linear-gradient(180deg,rgba(1,5,16,.34) 0%,rgba(2,7,20,.62) 48%,rgba(1,5,15,.82) 100%),
+  url("./arco-biological-background.svg") center top / cover fixed no-repeat,
+  #020611!important;
+ background-color:#020611!important;
+}
+body:before{
+ opacity:.035!important;
+ background-image:radial-gradient(circle,rgba(110,205,255,.65) 1px,transparent 1.6px)!important;
+ background-size:92px 92px!important;
+}
+body:after{opacity:.22!important;pointer-events:none!important}
+.top{
+ background:linear-gradient(180deg,rgba(2,8,23,.88),rgba(3,9,24,.67))!important;
+ border:1px solid rgba(81,139,205,.3)!important;
+ box-shadow:0 12px 34px rgba(0,0,0,.3),inset 0 1px 0 rgba(190,225,255,.08)!important;
+ backdrop-filter:blur(18px)!important;
+}
+.hero.hero-next{
+ background:linear-gradient(90deg,rgba(1,6,17,.18),rgba(2,7,18,.38) 48%,rgba(2,7,18,.72))!important;
+ border:1px solid rgba(88,146,205,.28)!important;
+ box-shadow:inset 0 1px 0 rgba(194,225,255,.07),0 18px 45px rgba(0,0,0,.2)!important;
+ backdrop-filter:blur(7px)!important;
+}
+.hero.hero-next:before{
+ background:none!important;
+ opacity:0!important;
+}
+.hero.hero-next:after{opacity:.12!important}
+.grade,.main-panel,.grade-content,.grade-section,.section-card,.panel,.arco-ref-panel,
+.arco-reference-dashboard,.footer,.consultation-card,.tool-card,.exam-card{
+ background:linear-gradient(145deg,rgba(7,17,39,.84),rgba(5,11,28,.76))!important;
+ border:1px solid rgba(92,150,211,.3)!important;
+ box-shadow:inset 0 1px 0 rgba(207,232,255,.07),0 12px 30px rgba(0,0,0,.25)!important;
+ backdrop-filter:blur(16px)!important;
+}
+.grade{border-radius:22px!important}
+.arco-ref-panel{border-radius:23px!important}
+.arco-reference-dashboard{background:transparent!important;border:0!important;box-shadow:none!important}
+.grade:hover,.arco-ref-panel:hover{
+ border-color:rgba(77,220,255,.52)!important;
+ box-shadow:inset 0 1px 0 rgba(207,232,255,.1),0 0 25px rgba(24,174,255,.12)!important;
+}
+.footer{background:linear-gradient(180deg,rgba(3,9,25,.78),rgba(2,6,18,.9))!important}
+.arco-reference-nav{
+ background:rgba(3,9,25,.72)!important;
+ border-color:rgba(78,150,220,.28)!important;
+ backdrop-filter:blur(18px)!important;
+}
+@media(max-width:700px){
+ body{
+  background:
+   linear-gradient(180deg,rgba(1,5,16,.38),rgba(2,7,20,.62) 55%,rgba(1,5,15,.84)),
+   url("./arco-biological-background.svg") center top / auto 100vh fixed no-repeat,
+   #020611!important;
+ }
+ .hero.hero-next{background:rgba(2,7,18,.34)!important}
+ .grade,.main-panel,.grade-content,.grade-section,.section-card,.panel,.arco-ref-panel{
+  background:linear-gradient(145deg,rgba(7,17,39,.86),rgba(5,11,28,.78))!important;
+ }
+}
