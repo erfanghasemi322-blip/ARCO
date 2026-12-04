@@ -55,3 +55,32 @@
   .arco-consultation-section{margin-top:20px;padding:19px 15px}
   .arco-consultation-section .arco-consultation-title{font-size:23px}
 }
+
+
+/* Expanded consultation knowledge articles */
+.arco-consultation-card{min-height:178px}
+.arco-consultation-card-desc{display:block;color:#9eacc9;font-size:10px;line-height:1.9;font-weight:500}
+.arco-consultation-detail{padding:clamp(17px,3vw,27px)}
+.arco-consultation-detail h3{font-size:clamp(17px,2.4vw,22px);line-height:1.8}
+.arco-consultation-detail .arco-consultation-intro{margin:8px 0 20px;padding:13px 15px;border-right:3px solid #65dedb;border-radius:10px;background:#1a56601c;color:#d4e5f4;font-size:12px;line-height:2.1}
+.arco-consultation-article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.arco-consultation-article-block{padding:15px 16px;border:1px solid #35486b;border-radius:14px;background:linear-gradient(145deg,#17263ddd,#111a30dd)}
+.arco-consultation-article-block h4{display:flex;align-items:center;gap:9px;margin:0 0 9px;color:#e8eaff;font-size:13px;line-height:1.9}
+.arco-consultation-article-block h4 span{flex:none;display:grid;place-items:center;width:27px;height:27px;border:1px solid #8277d6;border-radius:9px;background:#7664c526;color:#a9e9ed;font-size:10px}
+.arco-consultation-article-block p,.arco-consultation-action p{margin:0;color:#bdc9df;font-size:11px;line-height:2.15}
+.arco-consultation-action{margin-top:15px;padding:15px 17px;border:1px solid #4d7e81;border-radius:14px;background:linear-gradient(110deg,#12434a55,#29345b55)}
+.arco-consultation-action strong{display:block;margin-bottom:6px;color:#91efdf;font-size:12px}
+.arco-consultation-sources{margin-top:16px;padding:16px 17px;border:1px solid #4c5276;border-radius:14px;background:#0b1428aa}
+.arco-consultation-sources h4{margin:0 0 7px;color:#e5e3ff;font-size:13px}
+.arco-consultation-sources>p{margin:0 0 10px;color:#9eacc9;font-size:10px;line-height:2}
+.arco-consultation-sources ul{display:flex;flex-wrap:wrap;gap:8px 15px;margin:0;padding:0 18px 0 0}
+.arco-consultation-sources li{color:#8ce5e2;font-size:10px;line-height:2}
+.arco-consultation-sources a{color:#8ce5e2;text-decoration:none;border-bottom:1px dashed #8ce5e266}
+.arco-consultation-sources a:hover{color:#fff;border-color:#fff}
+@media(max-width:720px){.arco-consultation-article{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .arco-consultation-card{min-height:164px}
+  .arco-consultation-card-desc{font-size:9px;line-height:1.8}
+  .arco-consultation-article-block{padding:13px}
+  .arco-consultation-sources ul{display:block}
+}
