@@ -387,6 +387,58 @@ body:after{
 
 .written-card.truefalse{--accent:#58d6d0;--glow:#278f9b}
 .tf-wrap{display:grid;gap:16px}.tf-intro{padding:18px;border:1px solid #315b69;border-radius:18px;background:linear-gradient(130deg,#102c3a,#151b31 75%)}.tf-intro h4{font-size:18px;margin:8px 0}.tf-intro p{color:#afc5d4;font-size:12px;line-height:2;margin:0}.tf-chapter{border:1px solid #293c55;border-radius:16px;background:#101b2c;padding:15px}.tf-chapter h4{margin:0 0 12px;font-size:14px;color:#a9e9e7}.tf-talks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tf-talk{border:1px solid #33465f;border-radius:13px;background:#14243a;color:#eef7ff;text-align:right;padding:13px;display:flex;justify-content:space-between;gap:10px;align-items:center}.tf-talk:disabled{opacity:.45;cursor:not-allowed}.tf-talk small{display:block;color:#8fa6bf;margin-top:5px}.tf-ready{color:#72dfbd;font-size:11px}.tf-quiz{border:1px solid #2c465f;border-radius:18px;background:linear-gradient(145deg,#122238,#0d1727);padding:18px}.tf-quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#a9bed4;font-size:12px}.tf-progress{height:6px;background:#25364b;border-radius:8px;overflow:hidden;margin:13px 0 20px}.tf-progress span{display:block;height:100%;background:linear-gradient(90deg,#55d7d0,#8b83ff);transition:width .2s}.tf-question{font-size:17px;line-height:2;margin:0 0 18px}.tf-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tf-option{padding:13px;border:1px solid #40556d;border-radius:12px;background:#172a41;color:#f4f8ff;font-weight:700}.tf-option.correct{border-color:#43d7a3;background:#123c37;color:#8cf0c7}.tf-option.wrong{border-color:#ff667e;background:#482331;color:#ff9aaa}.tf-option:disabled{cursor:default}.tf-feedback{margin-top:15px;padding:14px;border-radius:13px;background:#17283b;border:1px solid #354c65;line-height:2;font-size:13px;color:#d6e5f2}.tf-feedback.good{border-color:#347c69}.tf-feedback.bad{border-color:#91475a}.tf-feedback strong{display:block;margin-bottom:5px}.tf-next{margin-top:14px}.tf-result{padding:22px;text-align:center;border:1px solid #36556a;border-radius:18px;background:#12283a}.tf-result b{display:block;font-size:30px;color:#78e2d0;margin:8px}.tf-muted{font-size:12px;color:#9aadc4;line-height:2}@media(max-width:650px){.tf-talks{grid-template-columns:1fr}.tf-quiz{padding:14px}.tf-question{font-size:15px}.tf-options{gap:8px}}
+
+/* ARCO native-app cinematic launch experience */
+#arcoLaunchIntro{position:fixed;inset:0;z-index:2147483000;display:none;overflow:hidden;background:#03030a;color:#f7f5ff;font-family:Vazirmatn,Tahoma,sans-serif;isolation:isolate}
+#arcoLaunchIntro.is-open{display:grid;place-items:center}
+#arcoLaunchIntro:before{content:"";position:absolute;inset:-25%;z-index:-2;background:radial-gradient(ellipse at 18% 22%,#5426a755,transparent 35%),radial-gradient(ellipse at 82% 72%,#006a9b55,transparent 38%),radial-gradient(ellipse at 50% 50%,#1a1245 0%,#050510 52%,#020208 100%);animation:arcoIntroAtmosphere 12s ease-in-out infinite alternate}
+#arcoLaunchIntro:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;pointer-events:none;background-image:radial-gradient(#b8a8ff 1px,transparent 1.5px),radial-gradient(#62eaff 1px,transparent 1.5px);background-size:83px 83px,127px 127px;background-position:0 0,35px 48px;mask-image:linear-gradient(transparent,#000 20%,#000 85%,transparent)}
+.arco-intro-noise{position:absolute;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px,transparent 5px);mix-blend-mode:soft-light}
+.arco-intro-top{position:absolute;top:max(22px,env(safe-area-inset-top));left:24px;right:24px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.arco-intro-brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:4px;font-size:15px}
+.arco-intro-brand-mark{width:37px;height:37px;border-radius:12px;background:#05050c;border:1px solid #a58aff88;box-shadow:0 0 24px #875cff66;display:grid;place-items:center}
+.arco-intro-brand-mark svg{width:27px;height:27px}
+.arco-intro-skip{border:1px solid #ffffff35;background:#ffffff0b;color:#e5e0ff;border-radius:30px;padding:9px 15px;font:inherit;font-size:11px;backdrop-filter:blur(12px)}
+.arco-intro-stage{position:relative;width:min(100%,760px);min-height:min(720px,100dvh);padding:100px 25px max(34px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center}
+.arco-intro-slide{position:absolute;inset:90px 20px 82px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transform:translateY(22px) scale(.97);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1),visibility .7s;pointer-events:none}
+.arco-intro-slide.active{opacity:1;visibility:visible;transform:translateY(0) scale(1);pointer-events:auto}
+.arco-intro-kicker{font-size:10px;letter-spacing:3px;color:#75e8ff;font-weight:900;margin:0 0 15px}
+.arco-intro-title{font-size:clamp(29px,7vw,54px);line-height:1.55;font-weight:900;margin:0;max-width:680px;text-shadow:0 0 35px #8c62ff44}
+.arco-intro-title span{background:linear-gradient(95deg,#f8f6ff 5%,#b49aff 46%,#54e6ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.arco-intro-copy{max-width:520px;color:#b8b7d4;font-size:13px;line-height:2.2;margin:13px auto 0}
+.arco-intro-art{position:relative;width:min(72vw,330px);height:min(58vw,290px);min-height:205px;margin:0 auto 20px;display:grid;place-items:center}
+.arco-intro-core{width:130px;height:130px;border-radius:43% 57% 51% 49%;position:relative;background:radial-gradient(circle at 30% 25%,#d7caff,#9065ed 26%,#3b438f 58%,#071a36 85%);border:1px solid #c8b7ff;box-shadow:inset -16px -18px 30px #03071d,inset 10px 10px 25px #fff8,0 0 55px #9062ff99,0 0 110px #14cfff44;animation:arcoIntroCore 7s ease-in-out infinite}
+.arco-intro-core:before,.arco-intro-core:after{content:"";position:absolute;inset:13px 22px;border:2px solid #65eaffaa;border-radius:50%;transform:rotate(38deg);box-shadow:0 0 16px #47dfff66}
+.arco-intro-core:after{inset:23px 10px;border-color:#c5a5ffcc;transform:rotate(-43deg)}
+.arco-intro-nucleus{position:absolute;left:42px;top:42px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#d6a5ff 34%,#7544c9 72%);box-shadow:0 0 25px #c38dff;z-index:2}
+.arco-intro-ring{position:absolute;width:270px;height:100px;border:1px solid #67eaff88;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 25px #45cfff22}
+.arco-intro-ring.r2{width:290px;height:130px;transform:rotate(57deg);border-color:#a988ff99}
+.arco-intro-node{position:absolute;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#4feaff 42%,#2364ad 80%);box-shadow:0 0 22px #4bdfff;animation:arcoIntroOrbit 8s linear infinite}
+.arco-intro-node.n1{top:25px;left:23%}.arco-intro-node.n2{bottom:22px;right:22%;animation-delay:-3s;background:radial-gradient(circle at 30% 25%,#fff,#c28aff 45%,#6342bb)}
+.arco-intro-node.n3{top:44%;right:9%;width:12px;height:12px;animation-delay:-5s}
+.arco-intro-orbit-label{position:absolute;font-size:9px;letter-spacing:2px;color:#c5b6ff;border:1px solid #9a7aff55;border-radius:30px;padding:7px 11px;background:#0b0b20aa;backdrop-filter:blur(8px)}
+.arco-intro-orbit-label.l1{top:4px;right:2%}.arco-intro-orbit-label.l2{bottom:2px;left:1%;color:#78eaff;border-color:#52dfff55}
+.arco-intro-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,560px);margin-top:27px}
+.arco-intro-feature{min-height:112px;padding:15px 9px;border:1px solid #a58aff3d;border-radius:17px;background:linear-gradient(145deg,#ffffff12,#ffffff04);box-shadow:inset 0 1px #fff2,0 12px 35px #0005;backdrop-filter:blur(12px)}
+.arco-intro-feature b{display:block;font-size:24px;margin-bottom:8px;filter:drop-shadow(0 0 12px #9b7aff)}
+.arco-intro-feature strong{display:block;font-size:11px;color:#f0edff}.arco-intro-feature small{display:block;font-size:9px;color:#aaa9c9;margin-top:5px}
+.arco-intro-grades{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:27px}
+.arco-intro-grade{padding:12px 20px;border:1px solid #7d71cf88;border-radius:14px;background:linear-gradient(140deg,#211b48,#0c2940);box-shadow:0 0 24px #795cff24;color:#e8e4ff;font-size:13px;font-weight:800}
+.arco-intro-grade span{display:block;color:#78eaff;font-size:9px;margin-top:4px;letter-spacing:1px}
+.arco-intro-bottom{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:24px;right:24px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.arco-intro-progress{display:flex;align-items:center;gap:7px}
+.arco-intro-dot{width:7px;height:7px;border-radius:10px;background:#77708e;transition:width .3s,background .3s}
+.arco-intro-dot.active{width:24px;background:linear-gradient(90deg,#9b75ff,#4bdfff);box-shadow:0 0 14px #7f7cff}
+.arco-intro-actions{display:flex;align-items:center;gap:9px}
+.arco-intro-next{border:0;border-radius:13px;padding:12px 20px;background:linear-gradient(100deg,#8755e8,#168fba);color:#fff;font:inherit;font-size:12px;font-weight:900;box-shadow:0 8px 28px #6555d966}
+.arco-intro-prev{border:1px solid #ffffff2d;border-radius:13px;padding:11px 14px;background:#ffffff0a;color:#ddd8f5;font:inherit;font-size:11px}
+.arco-intro-counter{font-size:10px;color:#8f8baa;direction:ltr;letter-spacing:2px}
+@keyframes arcoIntroAtmosphere{to{transform:translate3d(2%,-2%,0) scale(1.08);filter:hue-rotate(18deg)}}
+@keyframes arcoIntroCore{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-10px)}}
+@keyframes arcoIntroOrbit{to{transform:rotate(360deg) translateX(12px)}}
+@media(max-width:480px){.arco-intro-stage{padding-left:17px;padding-right:17px}.arco-intro-slide{inset:82px 8px 80px}.arco-intro-art{width:280px;height:225px;min-height:190px;margin-bottom:14px}.arco-intro-core{width:112px;height:112px}.arco-intro-nucleus{left:36px;top:36px;width:40px;height:40px}.arco-intro-ring{width:235px;height:88px}.arco-intro-ring.r2{width:250px;height:110px}.arco-intro-title{font-size:31px}.arco-intro-copy{font-size:11px;max-width:340px}.arco-intro-feature-grid{gap:7px;margin-top:20px}.arco-intro-feature{min-height:102px;padding:12px 5px}.arco-intro-feature strong{font-size:10px}.arco-intro-feature small{font-size:8px}.arco-intro-bottom{left:15px;right:15px}.arco-intro-next{padding:11px 15px}}
+@media(prefers-reduced-motion:reduce){#arcoLaunchIntro:before,.arco-intro-core,.arco-intro-node{animation:none!important}.arco-intro-slide{transition:none}}
+
 </style>
 <style>
 /* ARCO interactive textbook quizzes */
@@ -554,6 +606,44 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 </style>
 </head>
 <body>
+
+<div id="arcoLaunchIntro" aria-hidden="true" dir="rtl">
+ <div class="arco-intro-noise"></div>
+ <header class="arco-intro-top">
+  <div class="arco-intro-brand"><span class="arco-intro-brand-mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M17 12L47 52M47 12L17 52M17 12L47 12M17 52L47 52M17 12L17 52M47 12L47 52" stroke="url(#arcoMark)" stroke-width="3.5" stroke-linecap="round"/><g fill="#070712" stroke="url(#arcoMark)" stroke-width="3"><circle cx="17" cy="12" r="6"/><circle cx="47" cy="12" r="6"/><circle cx="17" cy="52" r="6"/><circle cx="47" cy="52" r="6"/><circle cx="32" cy="32" r="7"/></g><defs><linearGradient id="arcoMark" x1="10" y1="8" x2="53" y2="56"><stop stop-color="#b58aff"/><stop offset="1" stop-color="#39e5ff"/></linearGradient></defs></svg></span>ARCO</div>
+  <button class="arco-intro-skip" id="arcoIntroSkip" type="button">رد کردن معرفی</button>
+ </header>
+ <main class="arco-intro-stage">
+  <section class="arco-intro-slide active" data-intro-slide="0">
+   <div class="arco-intro-art" aria-hidden="true"><div class="arco-intro-ring"></div><div class="arco-intro-ring r2"></div><div class="arco-intro-core"><i class="arco-intro-nucleus"></i></div><i class="arco-intro-node n1"></i><i class="arco-intro-node n2"></i><i class="arco-intro-node n3"></i><span class="arco-intro-orbit-label l1">BIOLOGY / 01</span><span class="arco-intro-orbit-label l2">DISCOVER LIFE</span></div>
+   <p class="arco-intro-kicker">WELCOME TO THE BIOLOGY UNIVERSE</p>
+   <h1 class="arco-intro-title">زیست‌شناسی را<br><span>از زاویه‌ای تازه کشف کن</span></h1>
+   <p class="arco-intro-copy">به دنیای ARCO خوش آمدی؛ جایی که هر سلول، هر مولکول و هر فصل، شروع یک کشف تازه است.</p>
+  </section>
+  <section class="arco-intro-slide" data-intro-slide="1">
+   <p class="arco-intro-kicker">YOUR COMPLETE LEARNING SPACE</p>
+   <h2 class="arco-intro-title">همه‌چیز برای<br><span>یک یادگیری عمیق‌تر</span></h2>
+   <p class="arco-intro-copy">از متن کتاب درسی تا تمرین و سنجش؛ ابزارهای یادگیری در یک فضای منظم و یکپارچه کنار تو هستند.</p>
+   <div class="arco-intro-feature-grid">
+    <div class="arco-intro-feature"><b>📚</b><strong>کتاب‌های درسی</strong><small>منبع اصلی یادگیری</small></div>
+    <div class="arco-intro-feature"><b>🧬</b><strong>درس‌نامه و خلاصه</strong><small>مفهوم‌ها را عمیق‌تر ببین</small></div>
+    <div class="arco-intro-feature"><b>⚡</b><strong>آزمون و تمرین</strong><small>دانسته‌هایت را بسنج</small></div>
+   </div>
+  </section>
+  <section class="arco-intro-slide" data-intro-slide="2">
+   <div class="arco-intro-art" aria-hidden="true"><div class="arco-intro-ring"></div><div class="arco-intro-ring r2"></div><div class="arco-intro-core"><i class="arco-intro-nucleus"></i></div><i class="arco-intro-node n1"></i><i class="arco-intro-node n2"></i><i class="arco-intro-node n3"></i><span class="arco-intro-orbit-label l1">GRADE 10 / 11 / 12</span><span class="arco-intro-orbit-label l2">YOUR NEXT CHAPTER</span></div>
+   <p class="arco-intro-kicker">ONE PATH · THREE GRADES · ENDLESS DISCOVERIES</p>
+   <h2 class="arco-intro-title">مسیر پیشرفتت<br><span>از همین‌جا آغاز می‌شود</span></h2>
+   <p class="arco-intro-copy">پایه‌ات را انتخاب کن، قدم‌به‌قدم جلو برو و هر روز یک قدم به تسلط بیشتر نزدیک شو.</p>
+   <div class="arco-intro-grades"><div class="arco-intro-grade">زیست دهم<span>FOUNDATION</span></div><div class="arco-intro-grade">زیست یازدهم<span>DISCOVERY</span></div><div class="arco-intro-grade">زیست دوازدهم<span>MASTERY</span></div></div>
+  </section>
+ </main>
+ <footer class="arco-intro-bottom">
+  <div class="arco-intro-progress" aria-label="مراحل معرفی"><i class="arco-intro-dot active"></i><i class="arco-intro-dot"></i><i class="arco-intro-dot"></i></div>
+  <span class="arco-intro-counter" id="arcoIntroCounter">01 / 03</span>
+  <div class="arco-intro-actions"><button class="arco-intro-prev" id="arcoIntroPrev" type="button" hidden>قبلی</button><button class="arco-intro-next" id="arcoIntroNext" type="button">ادامه ←</button></div>
+ </footer>
+</div>
 <main class="shell">
 <header class="top" id="arcoTop"><div class="brand"><div class="logo"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M9 5c22 7 22 23 0 30M31 5C9 12 9 28 31 35M12 10h16M9 20h22M12 30h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M14 14h12M14 26h12" stroke="#fff" stroke-width="1.5"/></svg></div><div><h1>ARCO</h1><small>Future Science Universe</small></div></div><div class="top-actions"><button class="ghost" id="homeBtn">صفحه اصلی</button><button class="ghost" id="shareBtn">اشتراک‌گذاری ↗</button><button class="ghost arco-profile-trigger" id="arcoProfileBtn" aria-label="حساب کاربری">👤 <span>ورود</span></button><button class="ghost arco-settings-trigger" id="arcoSettingsBtn" aria-label="تنظیمات سایت">⚙️ <span>تنظیمات</span></button></div></header>
 <section class="hero hero-next">
@@ -2132,5 +2222,30 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
+</script>
+
+<script>
+(function(){
+ const root=document.getElementById('arcoLaunchIntro');
+ if(!root)return;
+ const nativeApp=!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform());
+ const appLaunch=new URLSearchParams(location.search).get('source')==='app';
+ if(!nativeApp&&!appLaunch)return;
+ root.classList.add('is-open');root.setAttribute('aria-hidden','false');
+ document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
+ const slides=[...root.querySelectorAll('[data-intro-slide]')],dots=[...root.querySelectorAll('.arco-intro-dot')];
+ const next=document.getElementById('arcoIntroNext'),prev=document.getElementById('arcoIntroPrev'),skip=document.getElementById('arcoIntroSkip'),counter=document.getElementById('arcoIntroCounter');
+ let current=0,timer=null,touchX=0,closed=false;
+ function render(){slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('active',i===current));counter.textContent=String(current+1).padStart(2,'0')+' / 03';prev.hidden=current===0;next.textContent=current===slides.length-1?'ورود به ARCO ✦':'ادامه ←';}
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+ function close(){if(closed)return;closed=true;stop();root.classList.remove('is-open');root.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';document.body.style.overflow='';}
+ function go(n){current=Math.max(0,Math.min(slides.length-1,n));render();stop();if(current<slides.length-1)timer=setInterval(()=>go(current+1),5200)}
+ next.addEventListener('click',()=>{if(current===slides.length-1)close();else go(current+1)});
+ prev.addEventListener('click',()=>go(current-1));skip.addEventListener('click',close);
+ root.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
+ root.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>55)go(current+(dx<0?1:-1))},{passive:true});
+ document.addEventListener('keydown',e=>{if(closed)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(current+1);if(e.key==='ArrowRight')go(current-1)});
+ render();timer=setInterval(()=>{if(current<slides.length-1)go(current+1);else stop()},5200);
+})();
 </script>
 </body></html>
