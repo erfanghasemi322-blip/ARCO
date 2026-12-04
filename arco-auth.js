@@ -67,8 +67,8 @@
     const avatar = activeProfile.avatar || '🧬';
     const name = activeProfile.display_name || 'کاربر ARCO';
     profile.innerHTML =
-      '<div class="arco-profile-card"><div class="arco-profile-avatar">' + avatar +
-      '</div><div><strong></strong><small>حساب تأییدشده با شماره موبایل</small></div></div>' +
+      '<div class="arco-profile-card"><div class="arco-profile-avatar"></div>' +
+      '<div><strong></strong><small>حساب تأییدشده با شماره موبایل</small></div></div>' +
       '<div class="arco-auth-fields" style="margin-top:14px"><div><label for="arcoDisplayName">نام نمایشی</label><input id="arcoDisplayName" maxlength="30" placeholder="نام دلخواهت"></div></div>' +
       '<div class="arco-avatar-grid" id="arcoProfileAvatarGrid">' +
       ['🧬','🔬','🧫','🦠','🧪','🧠','🦋','🌱','🪸','🐬','🦉','🌌'].map(a =>
@@ -76,6 +76,7 @@
       ).join('') + '</div>' +
       '<div class="arco-auth-actions"><button class="arco-hub-btn primary" id="arcoSaveProfileBtn">ذخیره پروفایل</button><button class="arco-hub-btn" id="arcoLogoutBtn">خروج از حساب</button></div>' +
       '<div class="arco-auth-message" id="arcoProfileMessage" aria-live="polite"></div>';
+    profile.querySelector('.arco-profile-avatar').textContent = avatar;
     profile.querySelector('.arco-profile-card strong').textContent = name;
     $('arcoDisplayName').value = activeProfile.display_name || '';
     selectedAvatar = avatar;
@@ -95,7 +96,7 @@
       activeProfile = saved;
       profile.querySelector('.arco-profile-card strong').textContent = display_name || 'کاربر ARCO';
       profile.querySelector('.arco-profile-avatar').textContent = selectedAvatar;
-      $('arcoProfileBtn').innerHTML = selectedAvatar + ' <span>' + (display_name || 'حساب من') + '</span>';
+      $('arcoProfileBtn').textContent = selectedAvatar + ' ' + (display_name || 'حساب من');
       status.textContent = 'پروفایل ذخیره شد.';
       status.style.color = '#72e4c2';
     });
@@ -104,7 +105,7 @@
       if (signOutError) message('خروج با خطا روبه‌رو شد.', true);
       else { pendingPhone=''; renderSignedOut(); message('با موفقیت از حساب خارج شدی.'); }
     });
-    $('arcoProfileBtn').innerHTML = avatar + ' <span>' + (activeProfile.display_name || 'حساب من') + '</span>';
+    $('arcoProfileBtn').textContent = avatar + ' ' + (activeProfile.display_name || 'حساب من');
   }
 
   async function requestOtp() {
