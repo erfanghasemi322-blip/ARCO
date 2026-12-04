@@ -9,14 +9,9 @@
   "scope": "/ARCO/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#070b18",
-  "theme_color": "#080d19",
+  "background_color": "#050509",
+  "theme_color": "#050509",
   "icons": [
-    {
-      "src": "/ARCO/arco-favicon.png",
-      "sizes": "128x128",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    {"src": "/ARCO/arco-favicon.svg?v=2", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
   ]
 }
