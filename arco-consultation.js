@@ -16,7 +16,7 @@
     {id:'tests',icon:'🎯',eyebrow:'TEST STRATEGY',title:'چگونه تست بزنیم',desc:'تست آموزشی و زمان‌دار، تحلیل گزینه‌ها و مدیریت آزمون.'},
     {id:'memory',icon:'🧠',eyebrow:'LONG-TERM LEARNING',title:'چگونه یادمان نرود',desc:'بازیابی فعال، مرور فاصله‌دار و ساخت ابزار مرور شخصی.'},
     {id:'packages',icon:'📚',eyebrow:'LEARNING RESOURCES',title:'انتخاب منابع و پکیج‌ها',desc:'انتخاب کتاب، کلاس و ویدئو بر اساس نیاز واقعی و سطح فعلی.'},
-    {id:'teachers',icon:'🏅',eyebrow:'TEACHER SELECTION',title:'چگونه استاد مناسب انتخاب کنیم',desc:'معیارهای ارزیابی دبیر، کلاس و کیفیت آموزش؛ بدون تبلیغ و رتبه‌بندی بی‌پشتوانه.'}
+    {id:'teachers',icon:'🏅',eyebrow:'TEACHER SELECTION',title:'اساتید برتر زیست‌شناسی',desc:'معیارهای ارزیابی دبیر، کلاس و کیفیت آموزش؛ بدون تبلیغ و رتبه‌بندی بی‌پشتوانه.'}
   ];
 
   const sources={
@@ -44,9 +44,9 @@
       ['آکو · تحلیل منابع زیست','https://akoedu.ir/تحلیل-زیست-کنکور/']
     ],
     planning:[
-      ['راه کنکور · برنامه‌ریزی و تحلیل آزمون','https://rahekonkur.ir/'],
-      ['هم‌تحصیل · برنامه‌ریزی هفتگی','https://www.hamtahsil.ir/blog/weekly-konkur-study-plan'],
-      ['کنکور ایرانی · تحلیل آزمون','https://konkurirani.ir/ravesh-motaleh/tahlil-azmoon-va-daftarche-eshtabaat/']
+      ['کنکور استاد · معیارهای انتخاب مدرس','https://konkurostad.ir/articles/interview-konkur-teacher-practice-source-selection-policy/'],
+      ['راه کنکور · برنامه‌ریزی و پیگیری آموزشی','https://rahekonkur.ir/'],
+      ['هم‌تحصیل · برنامه‌ریزی هفتگی','https://www.hamtahsil.ir/blog/weekly-konkur-study-plan']
     ]
   };
 
