@@ -4,6 +4,9 @@ on:
     paths:
       - 'capacitor.config.json'
       - 'package.json'
+      - 'index.html'
+      - 'assets/**'
+      - 'scripts/**'
       - '.github/workflows/build-android.yml'
   workflow_dispatch:
 permissions:
@@ -18,6 +21,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -29,6 +33,8 @@ jobs:
         run: mkdir -p www && echo '<!doctype html><html><head><meta charset="utf-8"></head><body>ARCO</body></html>' > www/index.html
       - name: Add Android platform
         run: npx cap add android
+      - name: Generate ARCO launcher icons
+        run: npm run android:icons
       - name: Sync Capacitor
         run: npx cap sync android
       - name: Build debug APK
