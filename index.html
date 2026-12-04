@@ -508,6 +508,33 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 @media(max-width:600px){.arco-intro-film{margin:20px 12px 25px;padding:18px 13px;border-radius:21px}.aif-player{padding:6px;border-radius:15px}.aif-player video{border-radius:10px}.aif-heading p{font-size:12px}}
 </style>
 
+<style>
+/* ARCO · Online exam section shell (empty, ready for future content) */
+.online-tab{border-color:#55dce255!important;color:#8cecf0!important}
+.online-exam-hub{position:relative;isolation:isolate;overflow:hidden;margin:18px 0;padding:clamp(18px,3vw,30px);border:1px solid #62dce43d;border-radius:25px;background:radial-gradient(ellipse at 83% 12%,#6355bd32,transparent 38%),linear-gradient(145deg,#0b1828f5,#090d1af7 58%,#11102a);box-shadow:0 20px 55px #0005,inset 0 1px #ffffff0d}
+.online-exam-orbit{position:absolute;z-index:-1;border:1px solid #65dfe51c;border-radius:50%;pointer-events:none}
+.online-orbit-a{width:390px;height:390px;right:-170px;top:-220px}.online-orbit-b{width:290px;height:290px;right:-120px;top:-170px;border-color:#a58cff22}
+.online-exam-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.online-exam-kicker{font-size:10px;letter-spacing:2px;color:#77e5e8;font-weight:800}
+.online-exam-status{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #b9a0ff38;border-radius:30px;background:#9d83ff12;color:#c8bbff;font-size:10px}
+.online-exam-status i{width:7px;height:7px;border-radius:50%;background:#b29bff;box-shadow:0 0 12px #b29bff}
+.online-exam-main{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px;padding:30px 0 24px}
+.online-exam-grade{display:inline-block;color:#8ae8eb;font-size:10px;letter-spacing:2px;border:1px solid #63dce444;border-radius:8px;padding:5px 9px}
+.online-exam-copy h3{font-size:clamp(25px,4vw,36px);line-height:1.55;margin:12px 0;background:linear-gradient(90deg,#fff,#8de9eb 62%,#b8a1ff);-webkit-background-clip:text;color:transparent}
+.online-exam-copy h3 b{font-weight:900}.online-exam-copy p{max-width:540px;color:#b4c5d9;font-size:13px;line-height:2.1;margin:0}
+.online-exam-art{height:180px;display:grid;place-items:center;position:relative}
+.online-exam-screen{position:relative;width:170px;height:120px;border:1px solid #6fe0e477;border-radius:15px;background:linear-gradient(145deg,#162b43,#111329);box-shadow:0 0 45px #51dce52b, inset 0 0 24px #68d9e40d;transform:perspective(500px) rotateY(-12deg) rotateX(5deg);padding:15px}
+.online-exam-screen span{font-size:10px;letter-spacing:3px;color:#8ce9ed;font-weight:900}.online-exam-screen i{display:block;width:78%;height:5px;border-radius:9px;background:#8194bd38;margin-top:12px}.online-exam-screen i:nth-of-type(2){width:58%}.online-exam-screen i:nth-of-type(3){width:68%}.online-exam-screen b{position:absolute;right:15px;bottom:12px;color:#b8a2ff;font-size:25px}
+.online-exam-orb{position:absolute;right:calc(50% - 95px);top:12px;width:35px;height:35px;display:grid;place-items:center;border-radius:50%;background:#6b5bdc;color:#fff;box-shadow:0 0 25px #7868e777;font-size:23px}
+.online-exam-divider{display:flex;align-items:center;gap:14px;color:#a9c6d6;font-size:11px;margin:0 0 15px}.online-exam-divider i{height:1px;flex:1;background:linear-gradient(90deg,#5bdce455,transparent)}
+.online-exam-features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.online-exam-features>div{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid #9bb7d51c;border-radius:14px;background:#ffffff06}
+.online-exam-features span{color:#75dfe6;font-size:10px;letter-spacing:1px}.online-exam-features b{font-size:12px;color:#edf7ff}.online-exam-features small{font-size:10px;color:#8fa5bd}
+.online-exam-empty{display:flex;align-items:center;gap:13px;margin-top:16px;padding:15px;border:1px dashed #a58cff55;border-radius:15px;background:#8b72ff0b}
+.online-exam-empty>span{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:12px;background:#8e78ff20;color:#c1b0ff;font-size:21px}
+.online-exam-empty strong{font-size:12px;color:#e9e8ff}.online-exam-empty p{font-size:11px;line-height:1.9;color:#9eacc4;margin:4px 0 0}
+@media(max-width:650px){.online-exam-hub{padding:17px;border-radius:19px}.online-exam-main{grid-template-columns:1fr;gap:4px;padding:22px 0 18px}.online-exam-art{height:130px;order:-1}.online-exam-screen{transform:scale(.86) perspective(500px) rotateY(-12deg) rotateX(5deg)}.online-exam-features{grid-template-columns:1fr}.online-exam-features>div{display:grid;grid-template-columns:35px 1fr;align-items:center;gap:4px 8px}.online-exam-features small{grid-column:2}}
+</style>
 </head>
 <body>
 <main class="shell">
@@ -572,7 +599,7 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 </section>
 <section class="workspace" id="learning">
 <div class="main-panel"><div class="resource-head"><h3 id="gradeTitle">زیست دهم</h3><span id="countLabel">۰ منبع</span></div>
-<div class="tabs" id="resourceTabs"><button class="tab active" data-kind="کتاب">کتاب درسی PDF</button><button class="tab" data-kind="آموزشی">کمک آموزشی</button><button class="tab" data-kind="تستی">آزمون تستی</button><button class="tab" data-kind="تشریحی">آزمون تشریحی</button><button class="tab video-tab" data-kind="فیلم">🎬 فیلم‌های آموزشی</button></div>
+<div class="tabs" id="resourceTabs"><button class="tab active" data-kind="کتاب">کتاب درسی PDF</button><button class="tab" data-kind="آموزشی">کمک آموزشی</button><button class="tab" data-kind="تستی">آزمون تستی</button><button class="tab" data-kind="تشریحی">آزمون تشریحی</button><button class="tab online-tab" data-kind="آنلاین">🖥️ آزمون آنلاین</button><button class="tab video-tab" data-kind="فیلم">🎬 فیلم‌های آموزشی</button></div>
 <div id="resourceList" class="resource-list"></div>
 </div>
 </section>
@@ -1568,6 +1595,13 @@ function startTrueFalse(talk){
 function render(){
  $("gradeTitle").textContent="زیست "+grade;
  $("resourceList").innerHTML="";
+ if(kind==="آنلاین"){
+  $("countLabel").textContent="فضای اختصاصی زیست "+grade;
+  const wrap=document.createElement("section");wrap.className="online-exam-hub";
+  wrap.innerHTML='<div class="online-exam-orbit online-orbit-a"></div><div class="online-exam-orbit online-orbit-b"></div><div class="online-exam-head"><span class="online-exam-kicker">ARCO · ONLINE EXAM CENTER</span><span class="online-exam-status"><i></i> فضای در حال آماده‌سازی</span></div><div class="online-exam-main"><div class="online-exam-copy"><span class="online-exam-grade">GRADE '+(grade==="دهم"?"10":grade==="یازدهم"?"11":"12")+'</span><h3>مرکز آزمون آنلاین<br><b>زیست '+grade+'</b></h3><p>فضای اختصاصی آزمون‌های آنلاین این پایه در ARCO. ساختار این بخش آماده شده و آزمون‌ها در مرحله بعد به آن اضافه خواهند شد.</p></div><div class="online-exam-art" aria-hidden="true"><div class="online-exam-screen"><span>ARCO</span><i></i><i></i><i></i><b>✦</b></div><div class="online-exam-orb">⌁</div></div></div><div class="online-exam-divider"><span>زیرساخت این بخش</span><i></i></div><div class="online-exam-features"><div><span>01</span><b>فضای اختصاصی پایه</b><small>مجزا برای زیست '+grade+'</small></div><div><span>02</span><b>آماده اتصال آزمون‌ها</b><small>بدون محتوای آزمایشی</small></div><div><span>03</span><b>قابل توسعه</b><small>آماده تکمیل در مراحل بعد</small></div></div><div class="online-exam-empty"><span>✧</span><div><strong>هنوز آزمونی در این بخش قرار نگرفته است</strong><p>پس از آماده‌شدن آزمون‌ها، موارد مربوط به زیست '+grade+' در همین قسمت نمایش داده می‌شوند.</p></div></div>';
+  $("resourceList").append(wrap);
+  return;
+ }
  if(kind==="آموزشی"){
   const sections=[
    {id:"study",title:"کمک درسی",en:"STUDY COMPANION",icon:"🎓",desc:"منابع تکمیلی، تمرین‌های آموزشی و مطالبی برای عمیق‌تر فهمیدن درس",tone:"study"},
