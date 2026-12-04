@@ -79,7 +79,7 @@ jobs:
           # Do not initialize remote authentication or Supabase in the Android build.
           s=re.sub(r'<script[^>]+src=["\\'][^"\\']*supabase[^"\\']*["\\'][^>]*></script>', '', s, flags=re.I)
           s=re.sub(r'<script[^>]+src=["\\'][^"\\']*arco-supabase-config[^"\\']*["\\'][^>]*></script>', '', s, flags=re.I)
-          s=re.sub(r'<script[^>]+src=["\\'][^"\\']*arco-auth\\.js[^"\\']*["\\'][^>]*></script>', '', s, flags=re.I)
+          s=re.sub(r'<script[^>]+src=["\\'][^"\\']*arco-auth\.js[^"\\']*["\\'][^>]*></script>', '', s, flags=re.I)
           p.write_text(s,encoding='utf-8')
           print('Android offline-only UI applied')
           PY
