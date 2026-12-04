@@ -62,6 +62,27 @@ jobs:
           s=re.sub(r'<link[^>]+fonts[.]gstatic[.]com[^>]*>', '', s, flags=re.I)
           p.write_text(s,encoding='utf-8')
           PY
+      - name: Remove online-only features from Android app bundle
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path('www/index.html')
+          s=p.read_text(encoding='utf-8')
+          # Hide features that require a network account, remote exam service, or external social/video destination.
+          css='''<style id="arco-android-offline-only">
+          #shareBtn,#arcoProfileBtn,.online-tab,.video-tab,.eitaa-link,.support-link,
+          [data-hub-tab="account"],#arcoHubAccount,.arco-hub-note{display:none!important}
+          </style>'''
+          if 'arco-android-offline-only' not in s:
+            s=s.replace('</head>',css+'\\n</head>',1)
+          # Do not initialize remote authentication or Supabase in the Android build.
+          s=re.sub(r'<script[^>]+src=["\\'][^"\\']*supabase[^"\\']*["\\'][^>]*></script>', '', s, flags=re.I)
+          s=re.sub(r'<script[^>]+src=["\\'][^"\\']*arco-supabase-config[^"\\']*["\\'][^>]*></script>', '', s, flags=re.I)
+          s=re.sub(r'<script[^>]+src=["\\'][^"\\']*arco-auth\\.js[^"\\']*["\\'][^>]*></script>', '', s, flags=re.I)
+          p.write_text(s,encoding='utf-8')
+          print('Android offline-only UI applied')
+          PY
       - name: Add Android platform
         run: npx cap add android
       - name: Generate ARCO launcher icons
