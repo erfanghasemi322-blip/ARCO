@@ -76,7 +76,7 @@ jobs:
           if 'arco-android-offline-only' not in s:
             s=s.replace('</head>',css+'\\n</head>',1)
           s=re.sub(r"<script[^>]+src=\"[^\"]*supabase[^\"]*\"[^>]*></script>", '', s, flags=re.I)
-          s=re.sub(r"<script[^>]+src=\"[^\"]*arco-auth\\.js\"[^>]*></script>", '', s, flags=re.I)
+          s=re.sub(r"<script[^>]+src=\"[^\"]*arco-auth[.]js\"[^>]*></script>", '', s, flags=re.I)
           p.write_text(s,encoding='utf-8')
           print('Android offline-only UI applied')
           PY
