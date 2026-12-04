@@ -8,7 +8,7 @@
 
   const stylesheet=document.createElement('link');
   stylesheet.rel='stylesheet';
-  stylesheet.href='./arco-consultation.css?v=20261204a';
+  stylesheet.href='./arco-consultation.css?v=20261204b';
   document.head.appendChild(stylesheet);
 
   const topics=[
