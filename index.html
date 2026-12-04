@@ -2053,20 +2053,22 @@ document.querySelectorAll('.grade').forEach(b=>b.addEventListener('click',()=>{i
   <section class="arco-hub-section" id="arcoHubAccount">
    <div id="arcoSignedProfile" hidden></div>
    <div class="arco-auth-box" id="arcoAuthBox">
-    <h3>ورود به ARCO با شماره موبایل 📱</h3>
-    <p>شماره موبایل ایران را وارد کن تا کد یک‌بارمصرف برایت پیامک شود. رمز عبور و ایمیل لازم نیست.</p>
-    <div class="arco-auth-fields"><div><label for="arcoPhone">شماره موبایل</label><input id="arcoPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلاً 09123456789" maxlength="18"></div></div>
-    <div class="arco-auth-actions"><button class="arco-hub-btn primary" id="arcoSendOtpBtn">دریافت کد پیامکی</button></div>
-    <div id="arcoOtpArea" hidden>
-      <div class="arco-auth-fields" style="margin-top:14px"><div><label for="arcoOtp">کد ۶ رقمی پیامک‌شده</label><input id="arcoOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="کد تأیید"></div></div>
-      <div class="arco-auth-actions"><button class="arco-hub-btn primary" id="arcoVerifyOtpBtn">تأیید و ورود</button><button class="arco-hub-btn" id="arcoResendOtpBtn">ارسال دوباره کد</button></div>
+    <h3>ورود و ثبت‌نام در ARCO با ایمیل ✉️</h3>
+    <p>با ایمیل و رمز عبور حساب بساز یا وارد حساب قبلی‌ات شو. برای امنیت، از ایمیل واقعی خودت استفاده کن.</p>
+    <div class="arco-auth-fields">
+     <div><label for="arcoEmail">آدرس ایمیل</label><input id="arcoEmail" type="email" inputmode="email" autocomplete="email" placeholder="مثلاً name@gmail.com" maxlength="254"></div>
+     <div><label for="arcoPassword">رمز عبور</label><input id="arcoPassword" type="password" autocomplete="current-password" placeholder="حداقل ۸ کاراکتر" minlength="8" maxlength="72"></div>
+    </div>
+    <div class="arco-auth-actions">
+     <button class="arco-hub-btn primary" id="arcoSignInBtn">ورود به حساب</button>
+     <button class="arco-hub-btn" id="arcoSignUpBtn">ساخت حساب جدید</button>
+     <button class="arco-hub-btn" id="arcoForgotBtn">فراموشی رمز عبور</button>
     </div>
     <div style="margin-top:13px;color:#dce8f8;font-size:12px;font-weight:700">آواتار پروفایل</div>
     <div class="arco-avatar-grid" id="arcoAvatarGrid"><button class="arco-avatar-choice selected" type="button" data-avatar="🧬">🧬</button><button class="arco-avatar-choice" type="button" data-avatar="🔬">🔬</button><button class="arco-avatar-choice" type="button" data-avatar="🧫">🧫</button><button class="arco-avatar-choice" type="button" data-avatar="🦠">🦠</button><button class="arco-avatar-choice" type="button" data-avatar="🧪">🧪</button><button class="arco-avatar-choice" type="button" data-avatar="🧠">🧠</button><button class="arco-avatar-choice" type="button" data-avatar="🦋">🦋</button><button class="arco-avatar-choice" type="button" data-avatar="🌱">🌱</button><button class="arco-avatar-choice" type="button" data-avatar="🪸">🪸</button><button class="arco-avatar-choice" type="button" data-avatar="🐬">🐬</button><button class="arco-avatar-choice" type="button" data-avatar="🦉">🦉</button><button class="arco-avatar-choice" type="button" data-avatar="🌌">🌌</button></div>
     <div class="arco-auth-message" id="arcoAuthMessage" aria-live="polite"></div>
    </div>
-   <div class="arco-hub-note">حساب با تأیید شماره موبایل ساخته می‌شود و روی دستگاه‌های مختلف قابل استفاده است. ارسال پیامک پس از اتصال سرویس پیامکی در تنظیمات احراز هویت فعال خواهد شد.</div>
-  </section>
+   <div class="arco-hub-note">حساب کاربری با ایمیل ساخته می‌شود. برای ارسال ایمیل تأیید و بازیابی به همه کاربران، سرویس ایمیل پروژه باید تنظیم شود.</div>  </section>
  </div>
 </div>
 <script>
@@ -2107,7 +2109,7 @@ try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{i
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./arco-supabase-config.js?v=20261204a"></script>
-<script src="./arco-auth.js?v=20261204a" defer></script>
+<script src="./arco-auth.js?v=20261204-email1" defer></script>
 
 <script src="./arco-experience.js?v=20261125b" defer></script>
 <script src="./arco-feature-poster.js?v=20261126-poster2" defer></script>
