@@ -18,7 +18,8 @@
     else if (phone.startsWith('98')) phone = '+' + phone;
     else if (phone.startsWith('09')) phone = '+98' + phone.slice(1);
     else if (phone.startsWith('9') && phone.length === 10) phone = '+98' + phone;
-    if (!/^\+[1-9]\d{7,14}$/.test(phone)) return '';
+    // ARCO accounts are restricted to Iranian mobile numbers.
+    if (!/^\+989\d{9}$/.test(phone)) return '';
     return phone;
   }
 
@@ -110,7 +111,7 @@
 
   async function requestOtp() {
     const phone = normalizePhone($('arcoPhone').value);
-    if (!phone) { message('شماره را با قالب درست وارد کن؛ مثلاً 09123456789 یا +491234567890.', true); return; }
+    if (!phone) { message('فقط شماره موبایل ایران معتبر است؛ مثلاً 09123456789 یا +989123456789.', true); return; }
     pendingPhone = phone;
     const btn = $('arcoSendOtpBtn');
     btn.disabled = true;
