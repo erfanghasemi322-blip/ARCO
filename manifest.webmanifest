@@ -1,0 +1,22 @@
+{
+  "id": "/ARCO/",
+  "name": "ARCO Biology",
+  "short_name": "ARCO",
+  "description": "پلتفرم آموزش زیست‌شناسی دهم، یازدهم و دوازدهم",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/ARCO/?source=app",
+  "scope": "/ARCO/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b18",
+  "theme_color": "#080d19",
+  "icons": [
+    {
+      "src": "/ARCO/arco-favicon.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
