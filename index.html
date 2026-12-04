@@ -5,6 +5,12 @@
 <link rel="icon" type="image/png" sizes="128x128" href="./arco-favicon.png?v=1">
 <link rel="apple-touch-icon" href="./arco-favicon.png?v=1">
 <meta name="theme-color" content="#080d19">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ARCO">
+
 <meta name="description" content="ARCO Biology، پلتفرم آموزش زیست‌شناسی دهم، یازدهم و دوازدهم؛ شامل کتاب‌های درسی، درس‌نامه، خلاصه‌ها و آزمون‌های زیست‌شناسی.">
 <link rel="canonical" href="https://erfanghasemi322-blip.github.io/ARCO/">
 <meta property="og:type" content="website">
@@ -2120,4 +2126,11 @@ try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{i
 <script src="./arco-feature-poster.js?v=20261126-poster2" defer></script>
 <script src="./arco-consultation.js?v=20261204c" defer></script>
 <script src="./arco-reference-design.js?v=20261205a" defer></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
 </body></html>
