@@ -274,3 +274,190 @@ body:after{opacity:.22!important;pointer-events:none!important}
   background:linear-gradient(145deg,rgba(7,17,39,.86),rgba(5,11,28,.78))!important;
  }
 }
+
+
+/* === ARCO homepage: faithful visual reconstruction of the supplied reference === */
+.shell{width:100%!important;max-width:none!important;padding:0 40px 34px!important}
+.top{
+ height:100px!important;margin:0 -40px 0!important;padding:0 66px!important;
+ grid-template-columns:auto minmax(0,1fr) auto!important;gap:28px!important;
+ border-radius:0 0 42px 42px!important;border-top:0!important;
+ background:linear-gradient(100deg,rgba(2,7,20,.94),rgba(4,10,27,.82))!important;
+}
+.brand{gap:12px!important}
+.logo{
+ width:58px!important;height:64px!important;flex:0 0 58px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;overflow:visible!important;
+}
+.logo img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;content:url("./assets/arco-grade12-dna.svg?v=1")!important;
+ filter:drop-shadow(0 0 10px #24cfff88) drop-shadow(0 0 15px #8e4cff55)!important;
+}
+.brand h1{font-size:32px!important;letter-spacing:1px!important}
+.brand small{font-size:11px!important;letter-spacing:.3px!important}
+.arco-reference-nav{gap:clamp(16px,2.4vw,40px)!important}
+.arco-reference-nav a{font-size:14px!important;padding:11px 15px!important}
+.top-actions{gap:10px!important}
+.top-actions .ghost{min-height:48px!important;padding:9px 16px!important;font-size:13px!important;border-radius:28px!important}
+.hero.hero-next{
+ min-height:278px!important;margin:0 -2px 18px!important;padding:26px 52px!important;
+ grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;
+ border:0!important;border-bottom:1px solid rgba(75,139,207,.23)!important;
+ border-radius:0 0 34px 34px!important;box-shadow:none!important;
+ background:linear-gradient(90deg,rgba(2,7,18,.04) 0%,rgba(2,7,18,.1) 40%,rgba(2,7,18,.6) 72%,rgba(2,7,18,.72) 100%)!important;
+ backdrop-filter:none!important;
+}
+.hero.hero-next:before{
+ content:""!important;display:block!important;position:absolute!important;z-index:0!important;inset:0!important;
+ background-image:url("./arco-biology-hero.svg")!important;background-position:left center!important;
+ background-repeat:no-repeat!important;background-size:74% 145%!important;
+ opacity:1!important;mask-image:linear-gradient(90deg,#000 0%,#000 67%,transparent 100%)!important;
+ pointer-events:none!important;
+}
+.hero.hero-next:after{opacity:.13!important;z-index:1!important}
+.hero-copy{grid-column:1!important;grid-row:1!important;max-width:680px!important;justify-self:end!important;text-align:right!important;z-index:3!important}
+.hero-copy h2{font-size:clamp(32px,3.2vw,48px)!important;line-height:1.55!important;margin:0 0 8px!important}
+.hero-copy p{font-size:clamp(15px,1.35vw,19px)!important;line-height:2!important;margin:0 0 16px!important}
+.hero-reference-cta,.arco-reference-cta{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:13px!important;
+ min-width:min(440px,100%)!important;min-height:52px!important;padding:10px 24px!important;
+ border:1px solid rgba(143,76,255,.55)!important;border-radius:32px!important;
+ background:linear-gradient(100deg,rgba(5,24,49,.92),rgba(50,13,91,.82))!important;
+ color:#dcecff!important;text-decoration:none!important;font-size:15px!important;font-weight:650!important;
+ box-shadow:0 0 22px rgba(125,53,255,.22),inset 0 1px 0 #ffffff20!important;
+ transition:transform .2s ease,box-shadow .2s ease!important;
+}
+.arco-reference-cta:hover{transform:translateY(-2px)!important;box-shadow:0 0 28px #803eff55!important}
+.arco-reference-cta span{font-size:19px!important}
+.hero-visual{display:none!important}
+.hero-chips,.flying-butterfly{display:none!important}
+.section-title:has(+ .grade-grid){display:none!important}
+.grade-grid{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:26px!important;margin:0 0 28px!important;
+}
+.grade{
+ position:relative!important;isolation:isolate!important;min-height:136px!important;
+ padding:20px 142px 18px 24px!important;text-align:right!important;
+ border-radius:25px!important;overflow:hidden!important;
+ border:1px solid rgba(57,179,224,.54)!important;
+ background:linear-gradient(110deg,rgba(5,31,57,.9),rgba(5,13,31,.91))!important;
+ box-shadow:inset 0 1px 0 #d9f6ff18,0 12px 30px #0005,0 0 22px #00bfff14!important;
+}
+.grade:nth-child(2){
+ border-color:rgba(152,92,255,.72)!important;
+ background:linear-gradient(110deg,rgba(35,17,69,.92),rgba(9,13,35,.93))!important;
+}
+.grade:nth-child(3){
+ border-color:rgba(51,199,210,.62)!important;
+ background:linear-gradient(110deg,rgba(7,38,53,.93),rgba(5,14,32,.92))!important;
+}
+.grade:before{
+ content:""!important;position:absolute!important;z-index:-1!important;inset:0!important;
+ background:radial-gradient(circle at 8% 50%,rgba(55,195,255,.13),transparent 42%),
+            linear-gradient(110deg,transparent 55%,rgba(65,147,255,.07))!important;
+ pointer-events:none!important;
+}
+.grade:after{
+ content:""!important;position:absolute!important;z-index:0!important;
+ right:12px!important;left:auto!important;top:50%!important;
+ width:124px!important;height:118px!important;transform:translateY(-50%)!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;
+ opacity:1!important;filter:drop-shadow(0 0 12px rgba(54,199,255,.32))!important;
+}
+.grade:nth-child(1):after{background-image:url("./assets/arco-grade10-plant.svg?v=1")!important}
+.grade:nth-child(2):after{background-image:url("./assets/arco-grade11-cells.svg?v=1")!important;filter:drop-shadow(0 0 14px #9d54ff88)!important}
+.grade:nth-child(3):after{background-image:url("./assets/arco-grade12-dna.svg?v=1")!important;filter:drop-shadow(0 0 14px #568eff88)!important}
+.grade .num,.grade h3,.grade p,.grade .arrow{position:relative!important;z-index:2!important}
+.grade .num{font-size:10px!important;letter-spacing:2.4px!important;color:#79dfff!important}
+.grade h3{font-size:21px!important;font-weight:850!important;margin:8px 0 3px!important}
+.grade p{font-size:12px!important;line-height:1.8!important}
+.grade .arrow{left:18px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;width:39px;height:39px;display:grid;place-items:center;border:1px solid #287b9b;border-radius:50%;background:#04182d;color:#53dfff!important;font-size:22px!important}
+.grade:nth-child(2) .arrow{border-color:#7952c4!important;color:#bd8cff!important}
+.arco-reference-dashboard{
+ display:grid!important;direction:ltr!important;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,1fr)!important;
+ gap:24px!important;margin:0 0 28px!important;align-items:stretch!important;
+}
+.arco-ref-panel{
+ direction:rtl!important;min-height:204px!important;padding:19px 21px!important;
+ border-radius:24px!important;border:1px solid rgba(84,131,197,.36)!important;
+ background:linear-gradient(145deg,rgba(6,17,39,.91),rgba(4,10,27,.89))!important;
+ box-shadow:inset 0 1px 0 #d9eaff12,0 14px 34px #0005!important;
+}
+.arco-ref-panel h3{font-size:15px!important;margin:0 0 15px!important}
+.arco-ref-tools{grid-column:1!important}
+.arco-ref-center{grid-column:2!important;grid-template-columns:minmax(150px,.85fr) 1.15fr!important;gap:12px!important}
+.arco-ref-news{grid-column:3!important}
+.arco-ref-shortcuts{gap:11px!important}
+.arco-ref-shortcut{min-height:118px!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(12,35,67,.94),rgba(7,17,39,.95))!important}
+.arco-ref-shortcut b{font-size:31px!important}
+.arco-ref-shortcut span{font-size:11px!important}
+.arco-ref-microscope{background:radial-gradient(ellipse at 50% 70%,#254b8955,transparent 72%)!important}
+.arco-ref-microscope img{width:100%!important;max-width:245px!important;height:auto!important;filter:drop-shadow(0 0 12px #38cfff88) drop-shadow(0 0 20px #9c4dff55)!important}
+.arco-ref-center-copy h3{font-size:13px!important}
+.arco-ref-center-copy p{font-size:11px!important}
+.arco-ref-bullets{gap:7px!important}
+.arco-ref-bullets li{font-size:11px!important}
+.arco-ref-list li{font-size:12px!important;padding:10px 0!important}
+.arco-ref-all{font-size:12px!important}
+.workspace{margin-top:24px!important}
+.footer{margin:28px -40px 0!important;padding:24px 40px!important}
+@media(max-width:1050px){
+ .top{padding:0 24px!important;gap:12px!important}
+ .arco-reference-nav{gap:5px!important}
+ .arco-reference-nav a{font-size:11px!important;padding:9px 8px!important}
+ .grade-grid{gap:13px!important}
+ .grade{padding-right:116px!important}
+ .grade:after{width:105px!important;height:104px!important;right:7px!important}
+ .arco-reference-dashboard{gap:13px!important}
+ .arco-ref-center{grid-template-columns:110px minmax(0,1fr)!important}
+}
+@media(max-width:700px){
+ .shell{width:100%!important;max-width:100%!important;padding:7px 10px 28px!important}
+ .top{height:auto!important;min-height:65px!important;margin:0 -10px 12px!important;padding:8px 12px!important;border-radius:0 0 19px 19px!important}
+ .brand h1{font-size:21px!important}.brand small{font-size:8px!important}
+ .logo{width:39px!important;height:43px!important;flex-basis:39px!important}
+ .top-actions .ghost{min-height:39px!important;padding:6px 9px!important}
+ .arco-reference-nav{gap:2px!important}
+ .arco-reference-nav a{font-size:9px!important;padding:7px 5px!important}
+ .hero.hero-next{
+  min-height:275px!important;margin:0 0 14px!important;padding:22px 14px!important;
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  border-radius:0 0 22px 22px!important;
+  background:linear-gradient(90deg,rgba(2,7,18,.12),rgba(2,7,18,.48) 45%,rgba(2,7,18,.82))!important;
+ }
+ .hero.hero-next:before{
+  background-size:auto 112%!important;background-position:left center!important;
+  opacity:.92!important;mask-image:linear-gradient(90deg,#000 0%,#000 48%,transparent 100%)!important;
+ }
+ .hero-copy{width:100%!important;max-width:78%!important;margin-right:auto!important}
+ .hero-copy h2{font-size:clamp(20px,5.6vw,27px)!important}
+ .hero-copy p{font-size:11px!important}
+ .arco-reference-cta{min-width:0!important;width:100%!important;min-height:43px!important;padding:8px 10px!important;font-size:11px!important;gap:7px!important}
+ .grade-grid{grid-template-columns:1fr!important;gap:10px!important;margin-bottom:15px!important}
+ .grade{min-height:110px!important;padding:14px 124px 13px 15px!important;border-radius:18px!important}
+ .grade:after{width:105px!important;height:100px!important;right:8px!important}
+ .grade h3{font-size:17px!important}
+ .grade p{font-size:10px!important}
+ .grade .num{font-size:8px!important}
+ .grade .arrow{width:30px!important;height:30px!important;left:10px!important;font-size:18px!important}
+ .arco-reference-dashboard{grid-template-columns:1fr!important;gap:10px!important}
+ .arco-ref-news{grid-column:1!important;grid-row:1!important}
+ .arco-ref-center{grid-column:1!important;grid-row:2!important;grid-template-columns:105px minmax(0,1fr)!important}
+ .arco-ref-tools{grid-column:1!important;grid-row:3!important}
+ .arco-ref-panel{min-height:0!important;padding:14px!important;border-radius:18px!important}
+ .arco-ref-shortcut{min-height:84px!important}
+ .arco-ref-shortcut span{font-size:9px!important}
+ .arco-ref-microscope img{width:115px!important}
+ .footer{margin:20px -10px 0!important;padding:20px 12px!important}
+}
+@media(max-width:390px){
+ .hero-copy{max-width:82%!important}
+ .grade{padding-right:112px!important}
+ .grade:after{width:96px!important;height:94px!important}
+ .arco-ref-center{grid-template-columns:90px minmax(0,1fr)!important}
+ .arco-ref-microscope img{width:100px!important}
+}
