@@ -44,7 +44,7 @@ function init(){
    '<a class="arco-ref-shortcut" href="#studyTools"><b>♧</b><span>اعلان‌های مهم و اطلاعیه‌ها</span></a>'+
    '<a class="arco-ref-shortcut" href="#learning"><b>▥</b><span>آمار و تحلیل عملکرد</span></a></div></article>'+
    '<article class="arco-ref-panel arco-ref-center"><div class="arco-ref-microscope" aria-hidden="true"><img src="./assets/arco-microscope.svg?v=1" alt=""></div><div class="arco-ref-center-copy"><h3>آموزش جامع و کاربردی <span>✓</span></h3><p>همه مسیرهای اصلی یادگیری زیست‌شناسی در یک فضای یکپارچه</p><ul class="arco-ref-bullets"><li>آزمون‌های متنوع و استاندارد</li><li>مشاوره تخصصی و راهنمای مطالعه</li><li>تمرین، مرور و سنجش آموخته‌ها</li><li>تجربه‌ای متفاوت از یادگیری</li></ul></div></article>'+
-   '<article class="arco-ref-panel arco-ref-news"><h3>آخرین اخبار و اطلاعیه‌ها <span>📢</span></h3><ul class="arco-ref-list"><li>اضافه شدن آزمون جدید به بخش تستی</li><li>به‌روزرسانی جزوات و خلاصه درس‌ها</li><li>آغاز تخفیف ویژه برای کاربران ویژه</li></ul><a class="arco-ref-all" href="#learning">مشاهده همه ←</a></article>'
+   '<article class="arco-ref-panel arco-ref-news"><h3>آخرین اخبار و اطلاعیه‌ها <span>📢</span></h3><ul class="arco-ref-list"><li>اضافه شدن آزمون جدید به بخش تستی</li><li>به‌روزرسانی جزوات و خلاصه درس‌ها</li><li>آغاز تخفیف ویژه برای کاربران ویژه</li></ul><a class="arco-ref-all" href="#learning">مشاهده همه ←</a></article>';
   gradeGrid.insertAdjacentElement('afterend',dashboard);
  }
  let about=document.getElementById('arcoAbout');
