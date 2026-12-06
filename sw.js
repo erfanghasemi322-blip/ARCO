@@ -1,4 +1,4 @@
-const CACHE='arco-shell-v3';
+const CACHE='arco-shell-v4';
 const BASE='/ARCO/';
 const CORE=[BASE,BASE+'index.html',BASE+'manifest.webmanifest',BASE+'arco-favicon.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));});
