@@ -1,0 +1,73 @@
+/* ARCO Simple UI: preserve all learning features, simplify presentation */
+:root{--arco-simple-bg:#080d19;--arco-simple-panel:#111a2b;--arco-simple-line:#293b58;--arco-simple-muted:#a8b6ca}
+html{scroll-behavior:auto}
+body{background:var(--arco-simple-bg)!important}
+body:before{display:none!important}
+.shell{max-width:1120px;padding:16px 16px 42px}
+.top{height:auto;min-height:68px;margin-bottom:20px;padding:8px 0;border-bottom:1px solid var(--arco-simple-line)}
+.logo{box-shadow:none!important}
+.hero,.hero-next{min-height:0!important;padding:24px 26px!important;margin-bottom:20px;border-radius:18px!important;background:#111a2b!important;border:1px solid var(--arco-simple-line)!important;box-shadow:none!important}
+.hero:after,.hero:before{display:none!important}
+.hero-next{display:block!important}
+.hero-copy{max-width:760px}
+.hero-next h2,.hero h2{font-size:clamp(25px,4vw,36px)!important;line-height:1.55!important;background:none!important;color:#f2f5ff!important;-webkit-text-fill-color:currentColor!important;margin:10px 0}
+.hero-next h2 span{background:none!important;color:#8e9fff!important;-webkit-text-fill-color:#8e9fff!important}
+.hero-next p,.hero p{font-size:13px!important;line-height:2!important;color:var(--arco-simple-muted)!important}
+.hero-visual,.hero-art,.butterfly-one,.butterfly-two,.live-dot,.hero-chips{display:none!important}
+.section-title{margin:24px 2px 12px!important}
+.section-title h2{font-size:19px!important}
+.grade-grid{gap:12px!important}
+.grade{min-height:118px!important;padding:17px!important;border-radius:15px!important;background:var(--arco-simple-panel)!important;border:1px solid var(--arco-simple-line)!important;box-shadow:none!important;transition:border-color .15s!important}
+.grade:after{display:none!important}
+.grade:hover,.grade.active{transform:none!important;border-color:#8274dc!important;box-shadow:none!important}
+.grade h3{font-size:21px!important;margin:8px 0 5px!important}
+.grade p{font-size:12px!important;line-height:1.8!important}
+.grade .arrow{font-size:18px!important}
+.workspace{grid-template-columns:minmax(0,1fr) 260px!important;gap:12px!important;margin-top:16px!important}
+.main-panel,.side-panel,.tool-card{background:var(--arco-simple-panel)!important;border:1px solid var(--arco-simple-line)!important;border-radius:16px!important;box-shadow:none!important;padding:16px!important}
+.tabs{gap:7px!important;margin:12px 0!important}
+.tab{border-radius:10px!important;padding:11px 7px!important;background:#172238!important;border:1px solid #2b3c58!important;box-shadow:none!important}
+.tab.active{background:#393568!important;border-color:#8274dc!important}
+.resource-list{gap:8px!important}
+.resource{background:#0d1524!important;border:1px solid #273750!important;border-radius:11px!important;transition:none!important}
+.resource:hover{transform:none!important;border-color:#53698e!important}
+.resource a{background:transparent!important;border:0!important;padding:6px!important}
+.bio-strip{gap:10px!important}
+.bio-card{background:var(--arco-simple-panel)!important;border:1px solid var(--arco-simple-line)!important;border-radius:13px!important;box-shadow:none!important;transition:none!important}
+.bio-card:hover,.bio-card.topic-active{transform:none!important;box-shadow:none!important}
+.tool{padding:12px 0!important}
+.tool button,.btn{background:#35315f!important;border:1px solid #625a9d!important;box-shadow:none!important}
+.tool button:hover,.btn:hover{transform:none!important;filter:none!important}
+.arco-intro-film,.arco-feature-poster,.online-exam-hub{box-shadow:none!important;border-radius:16px!important}
+.arco-intro-film{margin:18px auto 22px!important;padding:20px!important;background:#111a2b!important;border-color:var(--arco-simple-line)!important}
+.arco-intro-film:before,.online-exam-orbit,.online-exam-art{display:none!important}
+.aif-heading h2{background:none!important;color:#f1f5ff!important;-webkit-text-fill-color:currentColor!important}
+.aif-player{box-shadow:none!important;background:#080d19!important}
+.afp-backdrop{opacity:.18!important}
+.arco-feature-poster{background:#111a2b!important;box-shadow:none!important}
+.arco-ref-panel,.arco-ref-dashboard,.arco-ref-shortcut,.arco-ref-news{box-shadow:none!important;backdrop-filter:none!important}
+.arco-ref-panel{border-radius:14px!important}
+button,a{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid #8e9fff!important;outline-offset:2px}
+@media(max-width:850px){.workspace{grid-template-columns:1fr!important}.side-panel{display:block!important}.side-panel h3{grid-column:auto!important}.tool{border-top:0!important;border-bottom:1px solid var(--arco-simple-line)!important}}
+@media(max-width:600px){
+ .shell{padding:10px 11px 30px!important}
+ .top{min-height:58px;gap:8px}
+ .brand h1{font-size:23px!important}
+ .brand small{font-size:9px!important}
+ .top-actions{gap:5px!important}
+ .top-actions .ghost{padding:8px 9px!important;font-size:10px!important}
+ .hero,.hero-next{padding:18px!important;border-radius:14px!important}
+ .hero-next h2,.hero h2{font-size:25px!important}
+ .grade-grid{grid-template-columns:1fr 1fr!important;gap:8px!important}
+ .grade{min-height:112px!important;padding:13px!important}
+ .grade h3{font-size:18px!important}
+ .grade p{font-size:10px!important}
+ .main-panel,.side-panel{padding:12px!important}
+ .tabs{grid-template-columns:1fr 1fr!important}
+ .bio-strip{grid-template-columns:1fr!important}
+ .resource{padding:11px!important}
+ .resource strong{font-size:12px!important}
+ .arco-intro-film{margin:14px 0 18px!important;padding:15px 11px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
