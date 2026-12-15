@@ -492,3 +492,76 @@ body:after{opacity:.22!important;pointer-events:none!important}
 .grade:nth-child(2):after{content:"🫧"!important;filter:drop-shadow(0 0 15px #4be6c5)!important}
 .grade:nth-child(3){border-color:#7651ba!important;background:linear-gradient(120deg,#1d123d,#0b142d)!important}
 .grade:nth-child(3):after{content:"🧬"!important;filter:drop-shadow(0 0 15px #9a55ff)!important}
+
+
+/* Mobile reference pass: preserve the visual hierarchy of the desktop reference */
+@media(max-width:700px){
+ .shell{padding:7px 9px 28px!important}
+ .top{
+  grid-template-columns:minmax(0,1fr) auto!important;
+  gap:6px!important;
+  padding:7px 10px 8px!important;
+  margin:0 -9px 10px!important;
+  border-radius:0 0 18px 18px!important;
+ }
+ .brand{gap:7px!important;min-width:0!important}
+ .brand h1{font-size:19px!important;letter-spacing:1px!important}
+ .brand small{font-size:7px!important}
+ .logo{width:35px!important;height:35px!important;flex-basis:35px!important}
+ .top-actions{gap:4px!important}
+ .top-actions .ghost{min-width:34px!important;min-height:34px!important;padding:5px!important}
+ .arco-reference-nav{padding-top:4px!important;gap:2px!important}
+ .arco-reference-nav a{font-size:9px!important;padding:6px 7px!important}
+ .hero.hero-next{
+  min-height:258px!important;
+  margin:0 -9px 14px!important;
+  padding:23px 15px!important;
+  border-radius:0 0 22px 22px!important;
+  background:linear-gradient(90deg,rgba(2,7,18,.12),rgba(2,7,18,.34) 43%,rgba(2,7,18,.88) 100%)!important;
+ }
+ .hero.hero-next:before{
+  background-size:100% 100%!important;
+  background-position:center center!important;
+  opacity:.9!important;
+  mask-image:linear-gradient(90deg,#000 0%,#000 52%,rgba(0,0,0,.4) 100%)!important;
+ }
+ .hero-copy{max-width:76%!important;justify-self:end!important;text-align:right!important}
+ .hero-copy h2{font-size:22px!important;line-height:1.6!important;max-width:100%!important}
+ .hero-copy p{font-size:10px!important;max-width:100%!important}
+ .arco-reference-cta{width:auto!important;min-width:116px!important;min-height:39px!important;padding:8px 16px!important;margin-top:10px!important}
+ .grade-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:6px!important;
+  margin-bottom:14px!important;
+ }
+ .grade{
+  min-width:0!important;
+  min-height:142px!important;
+  padding:12px 7px 10px!important;
+  border-radius:15px!important;
+  text-align:center!important;
+ }
+ .grade .num{font-size:7px!important;letter-spacing:1px!important}
+ .grade h3{font-size:12px!important;line-height:1.7!important;margin:13px 0 4px!important;overflow-wrap:anywhere}
+ .grade p{font-size:8px!important;line-height:1.7!important}
+ .grade:after{left:50%!important;top:12px!important;bottom:auto!important;transform:translateX(-50%)!important;font-size:25px!important;opacity:.7!important}
+ .grade .arrow{left:5px!important;top:5px!important;font-size:14px!important}
+ .arco-reference-dashboard{grid-template-columns:1fr!important;gap:9px!important;margin-top:14px!important}
+ .arco-ref-panel{padding:13px!important}
+ .arco-ref-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ .arco-ref-shortcut{min-width:0!important;min-height:82px!important;padding:8px 4px!important}
+ .arco-ref-shortcut b{font-size:22px!important}
+ .arco-ref-shortcut span{font-size:8px!important;line-height:1.6!important}
+ .arco-ref-tools h3{font-size:13px!important}
+ .arco-ref-consult-card{gap:8px!important;padding:8px!important}
+ .arco-ref-brain{font-size:39px!important;height:62px!important}
+ .arco-ref-consult-card b{font-size:10px!important}
+ .arco-ref-consult-card small{font-size:8px!important}
+}
+@media(max-width:360px){
+ .grade{min-height:135px!important;padding-inline:5px!important}
+ .grade h3{font-size:11px!important}
+ .grade p{font-size:7px!important}
+ .hero-copy{max-width:80%!important}
+ .hero-copy h2{font-size:20px!important}
+}
