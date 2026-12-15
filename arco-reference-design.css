@@ -461,3 +461,26 @@ body:after{opacity:.22!important;pointer-events:none!important}
  .arco-ref-center{grid-template-columns:90px minmax(0,1fr)!important}
  .arco-ref-microscope img{width:100px!important}
 }
+
+
+/* Reference screenshot alignment: compact header, cinematic hero and dashboard */
+.arco-reference-dashboard{direction:rtl!important;grid-template-columns:1fr 1fr!important;grid-template-areas:"tools tools" "consult extra"!important;gap:14px!important;margin:24px 0 28px!important}
+.arco-ref-tools{grid-area:tools!important;min-height:112px!important;padding:14px 18px!important}
+.arco-ref-tools h3{display:inline-flex!important;align-items:center;gap:7px;margin:0 18px 0 0!important;float:right;min-width:145px;min-height:76px}
+.arco-ref-tools .arco-ref-shortcuts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:560px;margin-right:auto!important}
+.arco-ref-tools .arco-ref-shortcut{min-height:76px!important;flex-direction:column!important}
+.arco-ref-consult{grid-area:consult!important;min-height:176px!important}
+.arco-ref-extra{grid-area:extra!important;min-height:176px!important}
+.arco-ref-consult-card{display:flex;align-items:center;gap:14px;min-height:102px;padding:12px;border:1px solid #293d62;border-radius:16px;background:linear-gradient(110deg,#0b1428,#171334);color:#eef2ff;text-decoration:none}
+.arco-ref-consult-card img{width:42%;max-width:165px;height:76px;object-fit:contain;filter:drop-shadow(0 0 12px #825cff88)}
+.arco-ref-consult-card span{display:grid;gap:8px}.arco-ref-consult-card b{font-size:13px}.arco-ref-consult-card small{font-size:10px;color:#aab8d2}
+.arco-ref-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}.arco-ref-dots i{width:8px;height:8px;border-radius:50%;background:#34415e}.arco-ref-dots i:first-child{background:#568cff;box-shadow:0 0 10px #568cff}
+.arco-ref-extra .arco-ref-shortcut{min-height:102px!important}
+.arco-ref-extra .arco-ref-shortcut b{font-size:25px!important}
+.arco-reference-cta{display:inline-flex!important;align-items:center;gap:9px;margin-top:20px;padding:10px 22px;border-radius:13px;background:linear-gradient(110deg,#9855f5,#4a9cff);color:#fff!important;text-decoration:none!important;font-size:13px;font-weight:800;box-shadow:0 8px 26px #794bdb55}
+@media(max-width:760px){
+ .arco-reference-dashboard{grid-template-columns:1fr!important;grid-template-areas:"tools" "extra" "consult"!important}
+ .arco-ref-tools{display:block!important}.arco-ref-tools h3{float:none;min-height:0;margin:0 0 12px!important}
+ .arco-ref-tools .arco-ref-shortcuts{max-width:none!important;margin:0!important}
+ .arco-ref-consult-card img{width:35%}
+}
