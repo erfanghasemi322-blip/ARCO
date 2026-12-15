@@ -666,3 +666,7 @@ body:before{content:""!important;display:block!important;position:fixed!importan
  .grade:after{width:62%!important;background-size:contain!important;background-position:left center!important;opacity:.9!important}
  .arco-ref-brain{height:88px!important}
 }
+
+/* Keep the cosmic texture in the page background layer, beneath all content */
+body{background-image:radial-gradient(ellipse at 8% 26%,#142d78a8 0,transparent 35%),radial-gradient(ellipse at 94% 54%,#48147d8c 0,transparent 36%),radial-gradient(ellipse at 48% 100%,#064c7188 0,transparent 36%),url("./assets/arco-cosmic-bg.svg?v=20261216i")!important;background-size:auto,auto,auto,cover!important;background-position:center,center,center,center top!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+body:before{background-image:radial-gradient(circle,#7e8dff66 1px,transparent 1.6px),radial-gradient(circle,#4adfff55 1px,transparent 1.5px)!important;background-size:76px 76px,113px 113px!important;opacity:.12!important}
