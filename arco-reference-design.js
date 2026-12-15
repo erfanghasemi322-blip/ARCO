@@ -43,7 +43,7 @@ function init(){
    '<a class="arco-ref-shortcut" href="#studyTools"><b>▦</b><span>ماشین‌حساب</span></a>'+
    '<a class="arco-ref-shortcut" href="#studyTools"><b>%</b><span>ماشین‌حساب درصد</span></a>'+
    '<a class="arco-ref-shortcut" href="#studyTools"><b>♧</b><span>اعلان‌ها</span></a></div></article>'+
-   '<article class="arco-ref-panel arco-ref-consult"><h3>مشاوره <span>●</span></h3><a class="arco-ref-consult-card" href="#arcoConsultationDahom"><img src="./assets/arco-brain.svg" alt="" onerror="this.style.display=\'none\'"><span><b>چگونه زیست را بخوانیم؟</b><small>بهترین روش مطالعه برای کنکور</small></span></a><div class="arco-ref-dots" aria-hidden="true"><i></i><i></i><i></i></div></article>'+
+   '<article class="arco-ref-panel arco-ref-consult"><h3>مشاوره <span>●</span></h3><a class="arco-ref-consult-card" href="#arcoConsultationDahom"><span class="arco-ref-brain" aria-hidden="true">🧠</span><span><b>چگونه زیست را بخوانیم؟</b><small>بهترین روش مطالعه برای کنکور</small></span></a><div class="arco-ref-dots" aria-hidden="true"><i></i><i></i><i></i></div></article>'+
    '<article class="arco-ref-panel arco-ref-extra"><h3>امکانات بیشتر <span>★</span></h3><div class="arco-ref-shortcuts">'+
    '<a class="arco-ref-shortcut" href="#learning"><b>▣</b><span>آزمون‌های نهایی</span></a>'+
    '<a class="arco-ref-shortcut" href="#learning"><b>▤</b><span>آزمون‌های شبه‌نهایی</span></a>'+
