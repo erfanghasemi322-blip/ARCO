@@ -62,6 +62,14 @@ function init(){
    setTimeout(()=>document.getElementById('arcoConsultation'+suffix)?.scrollIntoView({behavior:'smooth',block:'start'}),180);
   }
  }));
+ const footer=document.querySelector('.footer');
+ if(footer&&!footer.querySelector('.arco-ghadir-dedication')){
+  const dedication=document.createElement('div');
+  dedication.className='arco-ghadir-dedication';
+  dedication.textContent='تقدیم به همه بچه‌های تجربی مدرسه غدیر ❤️';
+  dedication.style.cssText='margin-top:12px;padding:12px 16px;border-top:1px solid #344765;color:#d9ccff;font-size:13px;font-weight:700;letter-spacing:0;line-height:2;text-align:center';
+  footer.appendChild(dedication);
+ }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
