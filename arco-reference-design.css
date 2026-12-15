@@ -486,3 +486,9 @@ body:after{opacity:.22!important;pointer-events:none!important}
 }
 
 .arco-ref-brain{display:grid;place-items:center;flex:0 0 42%;max-width:165px;height:76px;font-size:58px;line-height:1;filter:drop-shadow(0 0 14px #825cff88)}
+
+/* Grade accents follow the reference order: 10 blue, 11 green, 12 violet */
+.grade:nth-child(2){border-color:#278b9b!important;background:linear-gradient(120deg,#0b2a39,#0a172b)!important}
+.grade:nth-child(2):after{content:"🫧"!important;filter:drop-shadow(0 0 15px #4be6c5)!important}
+.grade:nth-child(3){border-color:#7651ba!important;background:linear-gradient(120deg,#1d123d,#0b142d)!important}
+.grade:nth-child(3):after{content:"🧬"!important;filter:drop-shadow(0 0 15px #9a55ff)!important}
