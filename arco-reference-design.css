@@ -484,3 +484,5 @@ body:after{opacity:.22!important;pointer-events:none!important}
  .arco-ref-tools .arco-ref-shortcuts{max-width:none!important;margin:0!important}
  .arco-ref-consult-card img{width:35%}
 }
+
+.arco-ref-brain{display:grid;place-items:center;flex:0 0 42%;max-width:165px;height:76px;font-size:58px;line-height:1;filter:drop-shadow(0 0 14px #825cff88)}
