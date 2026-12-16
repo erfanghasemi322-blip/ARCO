@@ -670,3 +670,90 @@ body:before{content:""!important;display:block!important;position:fixed!importan
 /* Keep the cosmic texture in the page background layer, beneath all content */
 body{background-image:radial-gradient(ellipse at 8% 26%,#142d78a8 0,transparent 35%),radial-gradient(ellipse at 94% 54%,#48147d8c 0,transparent 36%),radial-gradient(ellipse at 48% 100%,#064c7188 0,transparent 36%),url("./assets/arco-cosmic-bg.svg?v=20261216i")!important;background-size:auto,auto,auto,cover!important;background-position:center,center,center,center top!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
 body:before{background-image:radial-gradient(circle,#7e8dff66 1px,transparent 1.6px),radial-gradient(circle,#4adfff55 1px,transparent 1.5px)!important;background-size:76px 76px,113px 113px!important;opacity:.12!important}
+
+
+/* ARCO reference fidelity pass - December 2026 */
+:root{--arco-ink:#020611;--arco-cyan:#36dcf4;--arco-violet:#9b4dff}
+html,body{background-color:#020611!important}
+body{
+ background:
+ radial-gradient(ellipse at 9% 27%,rgba(38,39,153,.22),transparent 34%),
+ radial-gradient(ellipse at 92% 63%,rgba(88,20,154,.2),transparent 35%),
+ #020611!important;
+ color:#f4f6ff!important;
+}
+body:before{
+ opacity:.12!important;
+ background-image:url("./assets/arco-cosmic-bg.svg?v=20261216j"),radial-gradient(circle,#6f9dff88 1px,transparent 1.7px)!important;
+ background-size:cover,89px 89px!important;
+ background-position:center top,12px 17px!important;
+ background-repeat:no-repeat,repeat!important;
+}
+.shell{max-width:1180px!important;width:100%!important;padding-top:8px!important}
+.top{border-radius:0 0 24px 24px!important;background:rgba(3,8,22,.94)!important;border:1px solid #263451!important;border-top:0!important}
+.hero.hero-next,.hero.arco-reference-hero{
+ min-height:390px!important;border-radius:0 0 27px 27px!important;
+ background:linear-gradient(90deg,rgba(2,6,18,.1),rgba(2,6,18,.12) 48%,rgba(2,6,18,.76))!important;
+ border:1px solid #27395e!important;overflow:hidden!important;
+}
+.hero.hero-next:before,.hero.arco-reference-hero:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+ background-image:url("./arco-biology-hero.svg?v=20261216j")!important;
+ background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+ opacity:1!important;mask-image:linear-gradient(90deg,#000 0%,#000 100%)!important;
+}
+.hero-copy{position:relative!important;z-index:3!important;max-width:58%!important;text-shadow:0 2px 16px #020611!important}
+.hero-copy h2{font-size:clamp(25px,3.3vw,39px)!important;line-height:1.6!important}
+.arco-reference-cta{position:relative!important;z-index:4!important;display:inline-flex!important;align-items:center!important;gap:12px!important;margin-top:18px!important;padding:14px 28px!important;border-radius:30px!important;border:1px solid #a34fff!important;background:linear-gradient(110deg,#16104a,#481080)!important;color:#fff!important;text-decoration:none!important;box-shadow:0 0 24px #8e36ff88,inset 0 1px #fff3!important}
+.grade-grid{gap:13px!important}
+.grade{
+ min-height:176px!important;padding:20px 17px!important;border-radius:20px!important;
+ background:linear-gradient(130deg,rgba(8,17,40,.92),rgba(5,12,29,.97))!important;
+ border-color:#38558a!important;isolation:isolate!important;
+}
+.grade:after{
+ content:""!important;position:absolute!important;inset:0 auto 0 0!important;width:68%!important;height:100%!important;
+ background-repeat:no-repeat!important;background-position:left center!important;background-size:contain!important;
+ opacity:.92!important;z-index:0!important;pointer-events:none!important;
+}
+.grade:nth-child(1):after{background-image:url("./assets/arco-grade10-neuron.svg?v=20261216j")!important}
+.grade:nth-child(2):after{background-image:url("./assets/arco-grade11-cells.svg?v=20261216j")!important}
+.grade:nth-child(3):after{background-image:url("./assets/arco-grade12-dna.svg?v=20261216j")!important}
+.grade:nth-child(1){border-color:#276fa8!important}
+.grade:nth-child(2){border-color:#188c77!important}
+.grade:nth-child(3){border-color:#7041b5!important}
+.grade .num,.grade h3,.grade p,.grade .arrow{position:relative!important;z-index:2!important}
+.grade h3{font-size:19px!important;margin-top:25px!important}
+.arco-reference-dashboard{display:grid!important;grid-template-columns:1fr 1.12fr 1fr!important;gap:12px!important;margin:18px 0 22px!important}
+.arco-ref-panel{
+ min-height:174px!important;border-radius:21px!important;padding:15px!important;
+ background:linear-gradient(145deg,rgba(7,17,39,.94),rgba(3,9,24,.97))!important;
+ border-color:#2b3f69!important;box-shadow:0 12px 35px #0007,inset 0 1px #c5dfff18!important;
+}
+.arco-ref-panel h3{font-size:16px!important;margin-bottom:12px!important}
+.arco-ref-shortcuts{gap:8px!important}
+.arco-ref-shortcut{min-height:105px!important;border-radius:15px!important;background:linear-gradient(145deg,#10213f,#08142a)!important;border-color:#29466e!important}
+.arco-ref-consult-card{min-height:104px!important;border-radius:16px!important;overflow:hidden!important}
+.arco-ref-brain{height:94px!important}
+.arco-ref-brain img{object-fit:contain!important}
+.tools-section,.main-panel{background:rgba(5,12,28,.94)!important;border-color:#2b3e65!important}
+.footer{border-top:1px solid #29385d!important;background:linear-gradient(100deg,#030816,#080d21,#030816)!important}
+@media(max-width:700px){
+ .shell{padding:5px 10px 26px!important}
+ .top{min-height:62px!important;margin:0 -10px 8px!important;padding:7px 12px!important;border-radius:0 0 18px 18px!important}
+ .hero.hero-next,.hero.arco-reference-hero{min-height:285px!important;margin:0 -10px 13px!important;padding:18px 14px!important;border-radius:0 0 21px 21px!important}
+ .hero.hero-next:before,.hero.arco-reference-hero:before{background-size:auto 100%!important;background-position:43% center!important}
+ .hero-copy{max-width:76%!important;margin-right:auto!important}
+ .hero-copy h2{font-size:21px!important;line-height:1.6!important}
+ .hero-copy p{font-size:10px!important;line-height:2!important}
+ .grade-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+ .grade{min-height:155px!important;padding:11px 7px!important;border-radius:15px!important}
+ .grade:after{width:100%!important;background-size:cover!important;background-position:center!important;opacity:.5!important}
+ .grade h3{font-size:11px!important;margin:24px 0 5px!important}
+ .grade p{font-size:8px!important;line-height:1.7!important}
+ .grade .num{font-size:7px!important}
+ .arco-reference-dashboard{grid-template-columns:1fr!important;grid-template-areas:"tools" "extra" "consult"!important;gap:9px!important}
+ .arco-ref-tools{grid-area:tools!important}.arco-ref-extra{grid-area:extra!important}.arco-ref-consult{grid-area:consult!important}
+ .arco-ref-panel{min-height:0!important;padding:13px!important}
+ .arco-ref-shortcut{min-height:84px!important}
+}
