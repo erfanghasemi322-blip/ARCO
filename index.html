@@ -1729,12 +1729,10 @@ function render(){
  $("gradeTitle").textContent="زیست "+grade;
  $("resourceList").innerHTML="";
  if(kind==="آنلاین"){
-  $("countLabel").textContent="فضای اختصاصی زیست "+grade;
+  $("countLabel").textContent="آزمون ویژه ۲۵ آذر · ۲۵ سؤال · ۳۰ دقیقه";
   const wrap=document.createElement("section");wrap.className="online-exam-hub";
-  wrap.innerHTML='<div class="online-exam-orbit online-orbit-a"></div><div class="online-exam-orbit online-orbit-b"></div><div class="online-exam-head"><span class="online-exam-kicker">ARCO · ONLINE EXAM CENTER</span><span class="online-exam-status"><i></i> فضای در حال آماده‌سازی</span></div><div class="online-exam-main"><div class="online-exam-copy"><span class="online-exam-grade">GRADE '+(grade==="دهم"?"10":grade==="یازدهم"?"11":"12")+'</span><h3>مرکز آزمون آنلاین<br><b>زیست '+grade+'</b></h3><p>فضای اختصاصی آزمون‌های آنلاین این پایه در ARCO. ساختار این بخش آماده شده و آزمون‌ها در مرحله بعد به آن اضافه خواهند شد.</p></div><div class="online-exam-art" aria-hidden="true"><div class="online-exam-screen"><span>ARCO</span><i></i><i></i><i></i><b>✦</b></div><div class="online-exam-orb">⌁</div></div></div><div class="online-exam-divider"><span>زیرساخت این بخش</span><i></i></div><div class="online-exam-features"><div><span>01</span><b>فضای اختصاصی پایه</b><small>مجزا برای زیست '+grade+'</small></div><div><span>02</span><b>آماده اتصال آزمون‌ها</b><small>بدون محتوای آزمایشی</small></div><div><span>03</span><b>قابل توسعه</b><small>آماده تکمیل در مراحل بعد</small></div></div><section class="online-schedule" aria-label="برنامه زمان‌بندی آزمون‌ها"><div class="online-schedule-head"><strong>🗓️ برنامه آزمون‌های آنلاین</strong><span>همه تاریخ‌ها · ساعت ایران</span></div><div id="arcoOnlineSchedule"></div><p class="online-schedule-note">مهلت شرکت در هر آزمون از ساعت ۰۸:۳۰ تا ۲۰:۳۰ است. پس از پایان مهلت، وضعیت آن به‌صورت خودکار غیرفعال می‌شود.</p></section><div class="online-exam-empty"><span>✧</span><div><strong>هنوز آزمونی در این بخش قرار نگرفته است</strong><p>پس از آماده‌شدن آزمون‌ها، موارد مربوط به زیست '+grade+' در همین قسمت نمایش داده می‌شوند.</p></div></div>';
-  $("resourceList").append(wrap);
-  startArcoOnlineScheduleClock();
-  return;
+  wrap.innerHTML='<div class="online-exam-head"><span class="online-exam-kicker">ARCO · 25 AZAR</span><span class="online-exam-status"><i></i> آزمون ویژه</span></div><div class="online-exam-main"><div class="online-exam-copy"><h3>آزمون آنلاین زیست '+grade+'</h3><p>۲۵ سؤال چهارگزینه‌ای · زمان آزمون ۳۰ دقیقه · درصد و کارنامه تحلیلی بلافاصله پس از پایان</p></div></div><div id="arcoOnlineExamApp" data-grade="'+grade+'"></div>';
+  $("resourceList").append(wrap);return;
  }
  if(kind==="آموزشی"){
   const sections=[
@@ -2158,6 +2156,7 @@ try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{i
 <script src="./arco-feature-poster.js?v=20261126-poster2" defer></script>
 <script src="./arco-consultation.js?v=20261204c" defer></script>
 <script src="./arco-reference-design.js?v=20261216h" defer></script>
+<script src="./arco-online-exam-25azar.js?v=20261216a" defer></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
