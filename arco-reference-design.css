@@ -757,3 +757,23 @@ body:before{
  .arco-ref-panel{min-height:0!important;padding:13px!important}
  .arco-ref-shortcut{min-height:84px!important}
 }
+
+
+/* Neon dedication in the footer */
+.arco-ghadir-dedication{
+ margin:18px auto 4px!important;padding:17px 12px 10px!important;
+ border-top:1px solid rgba(63,190,255,.25)!important;
+ color:#dcecff!important;text-align:center!important;
+ font-family:inherit!important;font-size:clamp(15px,2.1vw,19px)!important;
+ font-weight:800!important;letter-spacing:0!important;line-height:2.1!important;
+ text-shadow:0 0 8px rgba(66,174,255,.3),0 0 22px rgba(119,76,255,.22)!important;
+}
+.arco-neon-heart{
+ display:inline-block!important;margin-inline-start:5px!important;
+ color:#45dfff!important;font-size:1.28em!important;line-height:1!important;
+ vertical-align:-.08em!important;
+ -webkit-text-stroke:.5px #b8f5ff!important;
+ text-shadow:0 0 4px #fff,0 0 9px #26dfff,0 0 18px #168cff,0 0 30px #714bff!important;
+ animation:arcoHeartGlow 2.4s ease-in-out infinite alternate!important;
+}
+@keyframes arcoHeartGlow{from{filter:brightness(.92);text-shadow:0 0 4px #fff,0 0 9px #26dfff,0 0 16px #168cff}to{filter:brightness(1.25);text-shadow:0 0 6px #fff,0 0 13px #26dfff,0 0 25px #168cff,0 0 35px #714bff}}
