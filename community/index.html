@@ -81,7 +81,7 @@
           <div><label class="label" for="qGrade">پایه تحصیلی</label><select id="qGrade" class="field" required><option>دهم</option><option>یازدهم</option><option>دوازدهم</option></select></div>
           <div><label class="label" for="qSubject">درس</label><select id="qSubject" class="field" required><option>زیست‌شناسی</option><option>شیمی</option><option>فیزیک</option><option>ریاضی</option><option>زمین‌شناسی</option><option>عمومی</option><option>سایر</option></select></div>
         </div>
-        <div><label class="label" for="qAuthor">نام نمایشی</label><input id="qAuthor" class="field" maxlength="40" minlength="2" required placeholder="نام یا لقب دلخواهت"></div>
+        <div><label class="label" for="qAuthor">نام نمایشی</label><input id="qAuthor" class="field" maxlength="40" readonly placeholder="نام پروفایل حساب ARCO"></div>
         <div><label class="label" for="qTitle">عنوان سؤال</label><input id="qTitle" class="field" maxlength="140" required placeholder="سؤالت رو کوتاه و واضح بنویس"></div>
         <div><label class="label" for="qBody">توضیحات سؤال</label><textarea id="qBody" class="field" rows="5" maxlength="5000" required placeholder="هرچی لازمه برای فهم سؤال توضیح بده…"></textarea></div>
         <div class="hint">سؤال‌ها برای همه قابل مشاهده‌اند. لطفاً فقط محتوای درسی و محترمانه منتشر کن.</div>
@@ -145,7 +145,7 @@
           currentProfile=created||{id:currentUser.id,display_name:fallback,avatar:'🧬'};
         }
         const label=currentProfile?.display_name||'حساب من';
-        btn.textContent='حساب من';
+        btn.textContent='خروج از حساب';
         chip.textContent='👤 '+label;chip.hidden=false;
       }
       async function requireCommunityUser() {
@@ -244,7 +244,7 @@
       $('gradeFilter').addEventListener('change',renderFeed);
       $('subjectFilter').addEventListener('change',renderFeed);
       $('browseBtn').addEventListener('click',()=>$('questionsSection').scrollIntoView({behavior:'smooth'}));
-      $('communityAuthBtn').addEventListener('click',async()=>{const {data}=await client.auth.getUser();if(data.user){await refreshCommunityUser(data.user);authStatus('');openAuth();setAuthMode('signin');$('communityAuthEmail').value='';}else{setAuthMode('signin');openAuth();}});
+      $('communityAuthBtn').addEventListener('click',async()=>{const {data}=await client.auth.getUser();if(data.user){const {error}=await client.auth.signOut();if(error){openAuth();authStatus('خروج انجام نشد. دوباره تلاش کن.','error');}else{await refreshCommunityUser(null);}}else{setAuthMode('signin');openAuth();}});
       $('communityAuthToggle').addEventListener('click',()=>setAuthMode(authMode==='signin'?'signup':'signin'));
       $('communityAuthForm').addEventListener('submit',async e=>{
         e.preventDefault();
@@ -254,7 +254,7 @@
         if(authMode==='signup'){
           const preferred_name=$('communityDisplayName').value.trim().slice(0,30);
           if(preferred_name.length<2){submit.disabled=false;authStatus('یک نام نمایشی حداقل ۲ حرفی وارد کن.','error');return;}
-          const {data,error}=await client.auth.signUp({email,password,options:{data:{preferred_name},emailRedirectTo:location.origin+'/ARCO/community/'}});
+          const {data,error}=await client.auth.signUp({email,password,options:{data:{preferred_name},emailRedirectTo:location.origin+'/ARCO/'}});
           submit.disabled=false;
           if(error){authStatus('ثبت‌نام انجام نشد: '+error.message,'error');return;}
           authStatus(data.session?'حساب ساخته شد و وارد شدی.':'حساب ثبت شد. ایمیلت را باز کن و پیوند تأیید را بزن؛ سپس وارد شو.','ok');
