@@ -36,7 +36,7 @@
         <span class="mark">🧬</span>
         <span>ARCO Community<small>انجمن پرسش و پاسخ دانش‌آموزی</small></span>
       </a>
-      <div class="actions"><span class="userchip">✦ انتشار آزاد · بدون ثبت‌نام</span></div>
+      <div class="actions"><span id="communityUserChip" class="userchip" hidden></span><button id="communityAuthBtn" class="btn small" type="button">ورود / ثبت‌نام</button></div>
     </div>
   </header>
 
@@ -98,6 +98,21 @@
     </div>
   </div>
 
+  <div id="authModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal">
+      <div class="modalHead"><h3 id="authTitle">ورود به حساب ARCO</h3><button class="close" data-close="authModal" aria-label="بستن">×</button></div>
+      <form id="communityAuthForm" class="formgrid">
+        <div id="communityNameWrap"><label class="label" for="communityDisplayName">نام نمایشی</label><input id="communityDisplayName" class="field" maxlength="30" placeholder="نامی که در انجمن دیده می‌شود"></div>
+        <div><label class="label" for="communityEmail">ایمیل</label><input id="communityEmail" class="field" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+        <div><label class="label" for="communityPassword">رمز عبور</label><input id="communityPassword" class="field" type="password" minlength="8" maxlength="72" autocomplete="current-password" required placeholder="حداقل ۸ کاراکتر"></div>
+        <button id="communityAuthSubmit" class="btn" type="submit">ورود</button>
+        <button id="communityAuthToggle" class="btn secondary" type="button">ساخت حساب جدید</button>
+        <button id="communityResetBtn" class="btn secondary" type="button">فراموشی رمز عبور</button>
+        <div id="communityAuthStatus" class="status" role="status"></div>
+      </form>
+    </div>
+  </div>
+
   <script>
     (() => {
       const SUPABASE_URL = 'https://addyhdpnbgmoderqlrka.supabase.co';
@@ -105,6 +120,39 @@
       const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       const $ = (id) => document.getElementById(id);
       const state = { questions:[], answerCounts:{}, activeQuestion:null };
+      let currentUser = null, currentProfile = null, authMode = 'signin';
+      function authStatus(message, kind='') { const el=$('communityAuthStatus'); if(el){el.textContent=message;el.className='status '+kind;} }
+      function openAuth() { show('authModal'); authStatus(''); }
+      function setAuthMode(mode) {
+        authMode=mode;
+        $('authTitle').textContent=mode==='signup'?'ساخت حساب ARCO':'ورود به حساب ARCO';
+        $('communityAuthSubmit').textContent=mode==='signup'?'ثبت‌نام و ارسال تأییدیه':'ورود';
+        $('communityAuthToggle').textContent=mode==='signup'?'قبلاً حساب دارم':'ساخت حساب جدید';
+        $('communityNameWrap').hidden=mode!=='signup';
+        $('communityResetBtn').hidden=mode==='signup';
+        $('communityPassword').autocomplete=mode==='signup'?'new-password':'current-password';
+        authStatus('');
+      }
+      async function refreshCommunityUser(user) {
+        currentUser=user||null; currentProfile=null;
+        const btn=$('communityAuthBtn'), chip=$('communityUserChip');
+        if(!currentUser){btn.textContent='ورود / ثبت‌نام';chip.hidden=true;return;}
+        const {data}=await client.from('profiles').select('id,display_name,avatar').eq('id',currentUser.id).maybeSingle();
+        if(data) currentProfile=data;
+        else {
+          const fallback=String(currentUser.user_metadata?.preferred_name||currentUser.email?.split('@')[0]||'دانش‌آموز').slice(0,30);
+          const {data:created}=await client.from('profiles').upsert({id:currentUser.id,display_name:fallback,avatar:'🧬'},{onConflict:'id'}).select('id,display_name,avatar').single();
+          currentProfile=created||{id:currentUser.id,display_name:fallback,avatar:'🧬'};
+        }
+        const label=currentProfile?.display_name||'حساب من';
+        btn.textContent='حساب من';
+        chip.textContent='👤 '+label;chip.hidden=false;
+      }
+      async function requireCommunityUser() {
+        const {data}=await client.auth.getUser();
+        if(!data.user){openAuth();authStatus('برای ثبت سؤال و پاسخ، ابتدا با ایمیل تأییدشده وارد حساب ARCO شو.');return false;}
+        await refreshCommunityUser(data.user);return true;
+      }
       const faDate = (value) => new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(new Date(value));
       const safe = (value='') => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       const initials = (name='؟') => [...name.trim()][0] || '؟';
@@ -162,31 +210,32 @@
           <div class="divider"></div>
           <h4 style="margin:0 0 8px">پاسخ‌ها · ${(answers||[]).length}</h4>
           <div id="answersList">${(answers||[]).length?(answers||[]).map(a=>`<div class="answer"><div class="answerHead"><span class="author"><span class="avatar">${safe(initials(a.author_name))}</span>${safe(a.author_name)}</span><span>${faDate(a.created_at)}</span></div><p>${safe(a.body)}</p><div class="hint">برای حفظ فضای دوستانه، پاسخ محترمانه بنویس.</div></div>`).join(''):'<div class="empty">هنوز پاسخی ثبت نشده؛ می‌تونی اولین نفر باشی.</div>'}</div>
-          <div class="answerForm"><h4>پاسخت رو بنویس</h4><div class="formgrid"><input id="answerAuthor" class="field" maxlength="40" minlength="2" placeholder="نام نمایشی یا لقب دلخواهت" aria-label="نام نمایشی"><textarea id="answerBody" class="field" rows="3" maxlength="3000" placeholder="پاسخ یا توضیحت رو اینجا بنویس…"></textarea><button id="sendAnswer" class="btn small" style="margin-top:9px">ثبت پاسخ</button><div id="answerStatus" class="status"></div></div></div>`;
+          <div class="answerForm"><h4>پاسخت رو بنویس</h4><div class="formgrid"><div class="hint">پاسخ با نام پروفایل حساب ARCO تو ثبت می‌شود.</div><textarea id="answerBody" class="field" rows="3" maxlength="3000" placeholder="پاسخ یا توضیحت رو اینجا بنویس…"></textarea><button id="sendAnswer" class="btn small" style="margin-top:9px">ثبت پاسخ</button><div id="answerStatus" class="status"></div></div></div>`;
       }
 
       async function sendAnswer(q) {
-        const author_name=$('answerAuthor').value.trim();
+        if(!await requireCommunityUser())return;
+        const author_name=String(currentProfile?.display_name||currentUser.email?.split('@')[0]||'دانش‌آموز').slice(0,40);
         const body=$('answerBody').value.trim();
-        if(author_name.length<2||author_name.length>40){status('answerStatus','یک نام نمایشی ۲ تا ۴۰ حرفی وارد کن.','error');return;}
         if(body.length<2||body.length>3000){status('answerStatus','متن پاسخ باید بین ۲ تا ۳۰۰۰ نویسه باشد.','error');return;}
         $('sendAnswer').disabled=true;
-        const {error}=await client.from('community_answers').insert({question_id:q.id,author_id:null,author_name,body});
+        const {error}=await client.from('community_answers').insert({question_id:q.id,author_id:currentUser.id,author_name,body});
         $('sendAnswer').disabled=false;
         if(error){status('answerStatus','ثبت پاسخ انجام نشد. دوباره تلاش کن.','error');return;}
         await openQuestion(q.id);await loadQuestions();
       }
 
-      $('askBtn').addEventListener('click',()=>{status('askStatus','');show('askModal');});
+      $('askBtn').addEventListener('click',async()=>{if(!await requireCommunityUser())return;status('askStatus','');$('qAuthor').value=String(currentProfile?.display_name||currentUser.email?.split('@')[0]||'دانش‌آموز').slice(0,40);show('askModal');});
       $('askForm').addEventListener('submit',async e=>{
         e.preventDefault();
-        const author_name=$('qAuthor').value.trim();
+        if(!await requireCommunityUser())return;
+        const author_name=String(currentProfile?.display_name||currentUser.email?.split('@')[0]||'دانش‌آموز').slice(0,40);
         const title=$('qTitle').value.trim(),body=$('qBody').value.trim();
         if(author_name.length<2||author_name.length>40){status('askStatus','یک نام نمایشی ۲ تا ۴۰ حرفی وارد کن.','error');return;}
         if(title.length<5||body.length<5){status('askStatus','عنوان و توضیحات رو کامل‌تر بنویس.','error');return;}
         const submit=$('askForm').querySelector('button[type="submit"]');
         submit.disabled=true;
-        const {error}=await client.from('community_questions').insert({author_id:null,author_name,grade:$('qGrade').value,subject:$('qSubject').value,title,body});
+        const {error}=await client.from('community_questions').insert({author_id:currentUser.id,author_name,grade:$('qGrade').value,subject:$('qSubject').value,title,body});
         submit.disabled=false;
         if(error){status('askStatus','انتشار سؤال انجام نشد. دوباره تلاش کن.','error');return;}
         $('askForm').reset();hide('askModal');await loadQuestions();$('questionsSection').scrollIntoView({behavior:'smooth'});
@@ -195,10 +244,42 @@
       $('gradeFilter').addEventListener('change',renderFeed);
       $('subjectFilter').addEventListener('change',renderFeed);
       $('browseBtn').addEventListener('click',()=>$('questionsSection').scrollIntoView({behavior:'smooth'}));
+      $('communityAuthBtn').addEventListener('click',async()=>{const {data}=await client.auth.getUser();if(data.user){await refreshCommunityUser(data.user);authStatus('');openAuth();setAuthMode('signin');$('communityAuthEmail').value='';}else{setAuthMode('signin');openAuth();}});
+      $('communityAuthToggle').addEventListener('click',()=>setAuthMode(authMode==='signin'?'signup':'signin'));
+      $('communityAuthForm').addEventListener('submit',async e=>{
+        e.preventDefault();
+        const email=$('communityEmail').value.trim().toLowerCase(),password=$('communityPassword').value;
+        if(password.length<8){authStatus('رمز عبور باید حداقل ۸ کاراکتر باشد.','error');return;}
+        const submit=$('communityAuthSubmit');submit.disabled=true;
+        if(authMode==='signup'){
+          const preferred_name=$('communityDisplayName').value.trim().slice(0,30);
+          if(preferred_name.length<2){submit.disabled=false;authStatus('یک نام نمایشی حداقل ۲ حرفی وارد کن.','error');return;}
+          const {data,error}=await client.auth.signUp({email,password,options:{data:{preferred_name},emailRedirectTo:location.origin+'/ARCO/community/'}});
+          submit.disabled=false;
+          if(error){authStatus('ثبت‌نام انجام نشد: '+error.message,'error');return;}
+          authStatus(data.session?'حساب ساخته شد و وارد شدی.':'حساب ثبت شد. ایمیلت را باز کن و پیوند تأیید را بزن؛ سپس وارد شو.','ok');
+          if(data.session){await refreshCommunityUser(data.user);setTimeout(()=>hide('authModal'),700);}
+        }else{
+          const {data,error}=await client.auth.signInWithPassword({email,password});
+          submit.disabled=false;
+          if(error){authStatus('ورود انجام نشد. ایمیل و رمز را بررسی کن و مطمئن شو ایمیل تأیید شده است.','error');return;}
+          await refreshCommunityUser(data.user);authStatus('با موفقیت وارد شدی.','ok');setTimeout(()=>hide('authModal'),700);
+        }
+      });
+      $('communityResetBtn').addEventListener('click',async()=>{
+        const email=$('communityEmail').value.trim().toLowerCase();
+        if(!email){authStatus('ابتدا ایمیلت را وارد کن.','error');return;}
+        const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/ARCO/community/'});
+        authStatus(error?'ارسال لینک بازیابی انجام نشد.':'اگر حسابی با این ایمیل باشد، لینک بازیابی ارسال می‌شود.',error?'error':'ok');
+      });
+      $('communityAuthBtn').dataset.initialized='1';
+      client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>refreshCommunityUser(session?.user||null),0);});
+      client.auth.getSession().then(({data})=>refreshCommunityUser(data.session?.user||null));
       document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>hide(b.dataset.close)));
       document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)hide(o.id);}));
       document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.show').forEach(o=>hide(o.id));});
 
+      setAuthMode('signin');
       loadQuestions();
     })();
   </script>
