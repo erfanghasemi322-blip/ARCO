@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111126">
+  <meta name="description" content="انجمن پرسش و پاسخ دانش‌آموزان آرکو؛ سؤال بپرس، تجربه‌ات را به اشتراک بگذار و از هم‌درس‌هایت یاد بگیر.">
+  <title>ARCO Community | انجمن دانش‌آموزی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#0d0d1b;--panel:#151529;--panel2:#1b1b34;--line:#292943;--text:#f4f3ff;--muted:#a4a3bd;--purple:#9165ff;--blue:#45a9ff;--good:#39c99a;--danger:#ff6b83}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -15%,#292052 0,transparent 36%),radial-gradient(ellipse at 0 25%,#101e3c 0,transparent 32%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+    .wrap{width:min(1060px,calc(100% - 32px));margin:auto}.top{height:74px;border-bottom:1px solid #ffffff12;background:#0d0d1bcc;backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}.topin{height:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px}.mark{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#8054ff,#247dce);box-shadow:0 7px 25px #744bff55;font-size:21px}
+    .brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:.3px}.actions{display:flex;gap:9px;align-items:center}
+    .btn{border:1px solid transparent;border-radius:12px;padding:10px 16px;font-weight:700;color:white;background:linear-gradient(115deg,#8154f6,#397ee8);box-shadow:0 5px 20px #6546d433}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.btn.secondary{background:#ffffff08;border-color:var(--line);box-shadow:none;color:var(--text)}.btn.small{padding:8px 12px;font-size:13px}.userchip{font-size:12px;color:#dcd8ff;background:#ffffff0b;border:1px solid var(--line);border-radius:30px;padding:8px 12px}
+    .hero{padding:47px 0 28px}.heroBox{position:relative;overflow:hidden;border:1px solid #7760bd55;border-radius:25px;padding:34px;background:linear-gradient(115deg,#201943e8,#111b35ed 70%);box-shadow:0 20px 70px #0003}.heroBox:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #9a7aff33;border-radius:50%;left:-70px;top:-100px;box-shadow:0 0 0 28px #9a7aff0b,0 0 0 58px #9a7aff08}.eyebrow{display:inline-flex;align-items:center;gap:7px;color:#c5b7ff;background:#9872ff18;border:1px solid #9872ff3b;border-radius:30px;padding:6px 11px;font-size:12px}.hero h1{font-size:clamp(25px,4vw,39px);line-height:1.55;margin:14px 0 8px;max-width:640px}.hero p{color:#c1bfd8;line-height:2;margin:0 0 20px;max-width:600px;font-size:14px}.heroBtns{display:flex;gap:10px;flex-wrap:wrap}
+    .sectionHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 17px}.sectionHead h2{font-size:18px;margin:0}.count{color:var(--muted);font-size:12px}
+    .filters{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10px;margin-bottom:18px}.field{width:100%;background:#111124;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 13px;outline:none;min-width:0}.field:focus{border-color:#8b6aff;box-shadow:0 0 0 3px #8b6aff20}.field::placeholder{color:#85839e}select.field{appearance:auto}
+    .feed{display:grid;gap:12px;padding-bottom:48px}.question{background:linear-gradient(145deg,#19192f,#131326);border:1px solid var(--line);border-radius:17px;padding:18px;transition:.18s}.question:hover{border-color:#6e5bb0;transform:translateY(-2px)}.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;color:#c7b9ff;background:#8b68ff17;border:1px solid #8b68ff35;border-radius:30px;padding:4px 9px}.tag.blue{color:#9ed7ff;background:#3499ff14;border-color:#3499ff35}.tag.green{color:#81e7c2;background:#36c99514;border-color:#36c99535}.qtitle{font-size:16px;font-weight:700;line-height:1.8;margin:0 0 7px}.qbody{font-size:13px;color:#b9b8ce;line-height:2;margin:0 0 13px;white-space:pre-wrap;overflow-wrap:anywhere}.qfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}.author{display:flex;align-items:center;gap:7px}.avatar{width:28px;height:28px;border-radius:10px;background:linear-gradient(140deg,#7450db,#217eb8);display:grid;place-items:center;font-size:13px;color:white;font-weight:800}.stats{display:flex;align-items:center;gap:13px}.openlink{color:#b9a5ff;font-weight:700}
+    .empty,.loading{border:1px dashed #46435f;border-radius:17px;text-align:center;padding:35px 18px;color:var(--muted);line-height:2}.empty strong{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
+    .footer{border-top:1px solid #ffffff12;color:#77768e;text-align:center;padding:22px;font-size:11px}
+    .overlay{position:fixed;inset:0;background:#050510c9;backdrop-filter:blur(7px);z-index:30;display:none;align-items:center;justify-content:center;padding:15px}.overlay.show{display:flex}.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#151529;border:1px solid #3c385c;border-radius:20px;padding:22px;box-shadow:0 25px 90px #0009}.modal.wide{width:min(760px,100%)}.modalHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.modalHead h3{margin:0;font-size:18px}.close{border:1px solid var(--line);background:#ffffff08;color:#c8c6dc;border-radius:10px;width:36px;height:36px;font-size:19px}.formgrid{display:grid;gap:12px}.label{display:block;color:#c9c7dc;font-size:12px;margin:0 0 6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:11px;color:var(--muted);line-height:1.8}.status{margin-top:12px;font-size:12px;color:#b9a5ff;min-height:20px;line-height:1.8}.status.error{color:#ff9baa}.status.ok{color:#77dfb9}
+    .detailText{white-space:pre-wrap;line-height:2.1;color:#d1cfe0;font-size:14px;overflow-wrap:anywhere}.answer{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px;background:#ffffff04}.answer p{white-space:pre-wrap;line-height:2;margin:9px 0;color:#d2d0e1;font-size:13px;overflow-wrap:anywhere}.answerHead{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}.answerForm{margin-top:17px;padding-top:15px;border-top:1px solid var(--line)}.answerForm h4{margin:0 0 10px;font-size:14px}.divider{height:1px;background:var(--line);margin:16px 0}
+    @media(max-width:650px){.top{height:65px}.brand{font-size:15px}.brand small{font-size:9px}.hero{padding-top:22px}.heroBox{padding:23px 19px;border-radius:19px}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.question{padding:15px}.qfoot{align-items:flex-start;flex-direction:column}.stats{width:100%;justify-content:space-between}.userchip{display:none}.two{grid-template-columns:1fr}.modal{padding:17px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topin">
+      <a class="brand" href="./" aria-label="صفحه اصلی انجمن">
+        <span class="mark">🧬</span>
+        <span>ARCO Community<small>انجمن پرسش و پاسخ دانش‌آموزی</small></span>
+      </a>
+      <div class="actions">
+        <span id="userChip" class="userchip" hidden></span>
+        <button id="authBtn" class="btn secondary small">ورود / ثبت‌نام</button>
+        <button id="logoutBtn" class="btn secondary small" hidden>خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="heroBox">
+        <span class="eyebrow">✦ کنار هم بهتر یاد می‌گیریم</span>
+        <h1>سؤالت رو بپرس؛<br>جوابش شاید همین‌جا باشه.</h1>
+        <p>اینجا دانش‌آموزها سؤال‌های درسی‌شون رو مطرح می‌کنن، تجربه‌هاشون رو به اشتراک می‌ذارن و به هم کمک می‌کنن. ساده، دوستانه و مخصوص بچه‌های تجربی.</p>
+        <div class="heroBtns">
+          <button id="askBtn" class="btn">＋ ثبت سؤال جدید</button>
+          <button id="browseBtn" class="btn secondary">دیدن سؤال‌ها</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="questionsSection">
+      <div class="sectionHead">
+        <h2>آخرین پرسش‌ها</h2>
+        <span id="questionCount" class="count">در حال دریافت…</span>
+      </div>
+      <div class="filters">
+        <input id="searchInput" class="field" type="search" placeholder="جست‌وجو در سؤال‌ها…" aria-label="جست‌وجو">
+        <select id="gradeFilter" class="field" aria-label="فیلتر پایه">
+          <option value="">همه پایه‌ها</option><option>دهم</option><option>یازدهم</option><option>دوازدهم</option>
+        </select>
+        <select id="subjectFilter" class="field" aria-label="فیلتر درس">
+          <option value="">همه درس‌ها</option><option>زیست‌شناسی</option><option>شیمی</option><option>فیزیک</option><option>ریاضی</option><option>زمین‌شناسی</option><option>عمومی</option><option>سایر</option>
+        </select>
+      </div>
+      <div id="feed" class="feed"><div class="loading">در حال بارگذاری پرسش‌ها…</div></div>
+    </section>
+  </main>
+
+  <footer class="footer">ARCO Community · بخشی از خانواده آموزشی ARCO</footer>
+
+  <div id="authModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal">
+      <div class="modalHead"><h3 id="authTitle">ورود به انجمن</h3><button class="close" data-close="authModal" aria-label="بستن">×</button></div>
+      <div class="formgrid">
+        <div id="nameWrap" hidden><label class="label" for="displayName">نام نمایشی (یک نام مستعار هم می‌تونی انتخاب کنی)</label><input id="displayName" class="field" maxlength="40" placeholder="مثلاً زیست‌دوست"></div>
+        <div><label class="label" for="email">ایمیل</label><input id="email" class="field" type="email" autocomplete="email" placeholder="name@example.com"></div>
+        <div><label class="label" for="password">رمز عبور</label><input id="password" class="field" type="password" autocomplete="current-password" minlength="8" placeholder="حداقل ۸ کاراکتر"></div>
+        <button id="authSubmit" class="btn">ورود</button>
+        <button id="authSwitch" class="btn secondary">حساب کاربری نداری؟ ثبت‌نام کن</button>
+        <div class="hint">برای حفظ حریم خصوصی، از نام مستعار استفاده کن و اطلاعات شخصی مثل شماره تلفن، نشانی یا رمز عبورت رو داخل سؤال‌ها ننویس.</div>
+        <div id="authStatus" class="status" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="askModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="askTitle">
+    <div class="modal">
+      <div class="modalHead"><h3 id="askTitle">ثبت پرسش جدید</h3><button class="close" data-close="askModal" aria-label="بستن">×</button></div>
+      <form id="askForm" class="formgrid">
+        <div class="two">
+          <div><label class="label" for="qGrade">پایه تحصیلی</label><select id="qGrade" class="field" required><option>دهم</option><option>یازدهم</option><option>دوازدهم</option></select></div>
+          <div><label class="label" for="qSubject">درس</label><select id="qSubject" class="field" required><option>زیست‌شناسی</option><option>شیمی</option><option>فیزیک</option><option>ریاضی</option><option>زمین‌شناسی</option><option>عمومی</option><option>سایر</option></select></div>
+        </div>
+        <div><label class="label" for="qTitle">عنوان سؤال</label><input id="qTitle" class="field" maxlength="140" required placeholder="سؤالت رو کوتاه و واضح بنویس"></div>
+        <div><label class="label" for="qBody">توضیحات سؤال</label><textarea id="qBody" class="field" rows="5" maxlength="5000" required placeholder="هرچی لازمه برای فهم سؤال توضیح بده…"></textarea></div>
+        <div class="hint">سؤال‌ها برای همه قابل مشاهده‌اند. لطفاً فقط محتوای درسی و محترمانه منتشر کن.</div>
+        <button class="btn" type="submit">انتشار سؤال</button>
+        <div id="askStatus" class="status" role="status"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="detailModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal wide">
+      <div class="modalHead"><h3 id="detailTitle">پرسش</h3><button class="close" data-close="detailModal" aria-label="بستن">×</button></div>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const SUPABASE_URL = 'https://addyhdpnbgmoderqlrka.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_cR0S1yDQe9QU8-kvh8MoqA_LBmtLS_E';
+      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      const $ = (id) => document.getElementById(id);
+      const state = { user:null, profileName:'', questions:[], answerCounts:{}, authMode:'login', activeQuestion:null };
+      const faDate = (value) => new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(new Date(value));
+      const safe = (value='') => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const initials = (name='؟') => [...name.trim()][0] || '؟';
+      const show = (id) => $(id).classList.add('show');
+      const hide = (id) => $(id).classList.remove('show');
+      const status = (id, message, kind='') => { const el=$(id); el.textContent=message; el.className='status '+kind; };
+      const displayName = () => state.profileName || state.user?.user_metadata?.display_name || (state.user?.email?.split('@')[0] || 'دانش‌آموز');
+
+      async function loadQuestions() {
+        $('feed').innerHTML = '<div class="loading">در حال بارگذاری پرسش‌ها…</div>';
+        const {data, error} = await client.from('community_questions').select('*').order('created_at',{ascending:false}).limit(100);
+        if(error){ $('feed').innerHTML='<div class="empty"><strong>دریافت سؤال‌ها انجام نشد</strong>اتصال انجمن را بررسی کن و دوباره تلاش کن.</div>'; $('questionCount').textContent=''; return; }
+        state.questions=data || [];
+        if(state.questions.length){
+          const ids=state.questions.map(q=>q.id);
+          const {data:answers}=await client.from('community_answers').select('question_id').in('question_id',ids);
+          state.answerCounts={};
+          (answers||[]).forEach(a=>state.answerCounts[a.question_id]=(state.answerCounts[a.question_id]||0)+1);
+        } else state.answerCounts={};
+        renderFeed();
+      }
+
+      function renderFeed() {
+        const term=$('searchInput').value.trim().toLocaleLowerCase('fa');
+        const grade=$('gradeFilter').value, subject=$('subjectFilter').value;
+        const items=state.questions.filter(q=>(!grade||q.grade===grade)&&(!subject||q.subject===subject)&&(!term||(q.title+' '+q.body).toLocaleLowerCase('fa').includes(term)));
+        $('questionCount').textContent=items.length+' پرسش';
+        if(!items.length){$('feed').innerHTML='<div class="empty"><strong>هنوز پرسشی پیدا نشد</strong>اولین سؤال این بخش رو تو ثبت کن! 🌱</div>';return;}
+        $('feed').innerHTML=items.map(q=>`
+          <article class="question" data-question="${safe(q.id)}" tabindex="0" role="button" aria-label="مشاهده پرسش ${safe(q.title)}">
+            <div class="qtop"><div class="tags"><span class="tag">${safe(q.grade)}</span><span class="tag blue">${safe(q.subject)}</span>${q.is_resolved?'<span class="tag green">پاسخ پیدا کرد</span>':''}</div><span class="count">${faDate(q.created_at)}</span></div>
+            <h3 class="qtitle">${safe(q.title)}</h3>
+            <p class="qbody">${safe(q.body.length>210?q.body.slice(0,210)+'…':q.body)}</p>
+            <div class="qfoot"><span class="author"><span class="avatar">${safe(initials(q.author_name))}</span>${safe(q.author_name)}</span><span class="stats"><span>◉ ${state.answerCounts[q.id]||0} پاسخ</span><span class="openlink">مشاهده و پاسخ ←</span></span></div>
+          </article>`).join('');
+        document.querySelectorAll('[data-question]').forEach(card=>{
+          const open=()=>openQuestion(card.dataset.question);
+          card.addEventListener('click',open);
+          card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+        });
+      }
+
+      async function openQuestion(id) {
+        const q=state.questions.find(item=>item.id===id);
+        if(!q)return;
+        state.activeQuestion=q;
+        $('detailTitle').textContent=q.title;
+        $('detailContent').innerHTML='<div class="loading">در حال دریافت پاسخ‌ها…</div>';
+        show('detailModal');
+        const {data:answers,error}=await client.from('community_answers').select('*').eq('question_id',id).order('created_at',{ascending:true});
+        if(error){$('detailContent').textContent='دریافت پاسخ‌ها با مشکل روبه‌رو شد.';return;}
+        const owner=state.user?.id===q.author_id;
+        $('detailContent').innerHTML=`
+          <div class="tags"><span class="tag">${safe(q.grade)}</span><span class="tag blue">${safe(q.subject)}</span>${q.is_resolved?'<span class="tag green">پاسخ پیدا کرد</span>':''}</div>
+          <div class="qfoot" style="margin:12px 0"><span class="author"><span class="avatar">${safe(initials(q.author_name))}</span>${safe(q.author_name)}</span><span>${faDate(q.created_at)}</span></div>
+          <div class="detailText">${safe(q.body)}</div>
+          <div class="qfoot" style="margin-top:14px"><span></span><span class="stats">${owner&&!q.is_resolved?'<button id="resolveBtn" class="btn secondary small">علامت‌گذاری به‌عنوان پاسخ‌گرفته</button>':''}<button id="reportQuestion" class="btn secondary small">گزارش</button>${owner?'<button id="deleteQuestion" class="btn secondary small">حذف سؤال</button>':''}</span></div>
+          <div class="divider"></div>
+          <h4 style="margin:0 0 8px">پاسخ‌ها · ${(answers||[]).length}</h4>
+          <div id="answersList">${(answers||[]).length?(answers||[]).map(a=>`<div class="answer"><div class="answerHead"><span class="author"><span class="avatar">${safe(initials(a.author_name))}</span>${safe(a.author_name)}</span><span>${faDate(a.created_at)}</span></div><p>${safe(a.body)}</p><div style="text-align:left"><button class="openlink reportAnswer" data-answer="${safe(a.id)}">گزارش پاسخ</button>${state.user?.id===a.author_id?' · <button class="openlink deleteAnswer" data-answer="'+safe(a.id)+'">حذف</button>':''}</div></div>`).join(''):'<div class="empty">هنوز پاسخی ثبت نشده؛ می‌تونی اولین نفر باشی.</div>'}</div>
+          <div class="answerForm"><h4>پاسخت رو بنویس</h4>${state.user?'<textarea id="answerBody" class="field" rows="3" maxlength="3000" placeholder="پاسخ یا توضیحت رو اینجا بنویس…"></textarea><button id="sendAnswer" class="btn small" style="margin-top:9px">ثبت پاسخ</button><div id="answerStatus" class="status"></div>':'<p class="hint">برای نوشتن پاسخ، ابتدا وارد حساب کاربری شو.</p><button id="detailLogin" class="btn small">ورود / ثبت‌نام</button>'}</div>`;
+        $('reportQuestion')?.addEventListener('click',()=>report('question',q.id));
+        $('resolveBtn')?.addEventListener('click',async()=>{const {error}=await client.from('community_questions').update({is_resolved:true}).eq('id',q.id);if(error)alert('ذخیره وضعیت انجام نشد.');else{q.is_resolved=true;renderFeed();openQuestion(q.id);}});
+        $('deleteQuestion')?.addEventListener('click',async()=>{if(!confirm('این سؤال و پاسخ‌هایش حذف شود؟'))return;const {error}=await client.from('community_questions').delete().eq('id',q.id);if(error)alert('حذف انجام نشد.');else{hide('detailModal');await loadQuestions();}});
+        $('sendAnswer')?.addEventListener('click',()=>sendAnswer(q));
+        $('detailLogin')?.addEventListener('click',()=>{hide('detailModal');openAuth();});
+        document.querySelectorAll('.reportAnswer').forEach(b=>b.addEventListener('click',()=>report('answer',b.dataset.answer)));
+        document.querySelectorAll('.deleteAnswer').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('این پاسخ حذف شود؟'))return;const {error}=await client.from('community_answers').delete().eq('id',b.dataset.answer);if(error)alert('حذف انجام نشد.');else openQuestion(q.id);}));
+      }
+
+      async function sendAnswer(q) {
+        if(!state.user)return;
+        const body=$('answerBody').value.trim();
+        if(body.length<2){status('answerStatus','پاسخ کوتاه‌تر از حد مجاز است.','error');return;}
+        const {error}=await client.from('community_answers').insert({question_id:q.id,author_id:state.user.id,author_name:displayName(),body});
+        if(error){status('answerStatus','ثبت پاسخ انجام نشد. دوباره تلاش کن.','error');return;}
+        await openQuestion(q.id);await loadQuestions();
+      }
+
+      async function report(kind,id) {
+        if(!state.user){openAuth();return;}
+        const reason=prompt('دلیل گزارش رو کوتاه بنویس:');
+        if(!reason||reason.trim().length<3)return;
+        const row={reporter_id:state.user.id,reason:reason.trim()};
+        if(kind==='question')row.question_id=id;else row.answer_id=id;
+        const {error}=await client.from('community_reports').insert(row);
+        alert(error?(error.code==='23505'?'این مورد رو قبلاً گزارش کرده‌ای.':'ثبت گزارش انجام نشد.'):'گزارشت ثبت شد. ممنون که به امن موندن انجمن کمک می‌کنی.');
+      }
+
+      function openAuth(){state.authMode='login';syncAuthMode();status('authStatus','');show('authModal');}
+      function syncAuthMode(){
+        const signup=state.authMode==='signup';
+        $('authTitle').textContent=signup?'ساخت حساب دانش‌آموزی':'ورود به انجمن';
+        $('nameWrap').hidden=!signup;
+        $('authSubmit').textContent=signup?'ثبت‌نام':'ورود';
+        $('authSwitch').textContent=signup?'قبلاً حساب ساختی؟ وارد شو':'حساب کاربری نداری؟ ثبت‌نام کن';
+        $('password').autocomplete=signup?'new-password':'current-password';
+      }
+
+      $('authSwitch').addEventListener('click',()=>{state.authMode=state.authMode==='login'?'signup':'login';syncAuthMode();status('authStatus','');});
+      $('authBtn').addEventListener('click',openAuth);
+      $('logoutBtn').addEventListener('click',async()=>{await client.auth.signOut();});
+      $('authSubmit').addEventListener('click',async()=>{
+        const email=$('email').value.trim(),password=$('password').value;
+        if(!email||password.length<8){status('authStatus','ایمیل و رمز عبور معتبر وارد کن.','error');return;}
+        $('authSubmit').disabled=true;status('authStatus','در حال بررسی…');
+        if(state.authMode==='signup'){
+          const name=$('displayName').value.trim();
+          if(name.length<2){status('authStatus','یک نام نمایشی حداقل دوحرفی وارد کن.','error');$('authSubmit').disabled=false;return;}
+          const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name}}});
+          if(error)status('authStatus','ثبت‌نام انجام نشد: '+error.message,'error');
+          else if(data.session) {status('authStatus','حساب ساخته شد. خوش اومدی!','ok');hide('authModal');}
+          else status('authStatus','حساب ساخته شد. اگر تأیید ایمیل فعال باشد، لینک تأیید را از ایمیلت باز کن؛ سپس وارد شو.','ok');
+        }else{
+          const {error}=await client.auth.signInWithPassword({email,password});
+          if(error)status('authStatus','ورود انجام نشد. ایمیل و رمز عبور رو بررسی کن.','error');
+          else{status('authStatus','خوش اومدی!','ok');hide('authModal');}
+        }
+        $('authSubmit').disabled=false;
+      });
+
+      $('askBtn').addEventListener('click',()=>{if(!state.user){openAuth();return;}status('askStatus','');show('askModal');});
+      $('askForm').addEventListener('submit',async e=>{
+        e.preventDefault();if(!state.user){openAuth();return;}
+        const title=$('qTitle').value.trim(),body=$('qBody').value.trim();
+        if(title.length<5||body.length<5){status('askStatus','عنوان و توضیحات رو کامل‌تر بنویس.','error');return;}
+        const {error}=await client.from('community_questions').insert({author_id:state.user.id,author_name:displayName(),grade:$('qGrade').value,subject:$('qSubject').value,title,body});
+        if(error){status('askStatus','انتشار سؤال انجام نشد. دوباره تلاش کن.','error');return;}
+        $('askForm').reset();hide('askModal');await loadQuestions();$('questionsSection').scrollIntoView({behavior:'smooth'});
+      });
+      $('searchInput').addEventListener('input',renderFeed);
+      $('gradeFilter').addEventListener('change',renderFeed);
+      $('subjectFilter').addEventListener('change',renderFeed);
+      $('browseBtn').addEventListener('click',()=>$('questionsSection').scrollIntoView({behavior:'smooth'}));
+      document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>hide(b.dataset.close)));
+      document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)hide(o.id);}));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.show').forEach(o=>hide(o.id));});
+
+      client.auth.onAuthStateChange((_event,session)=>{
+        state.user=session?.user||null;
+        state.profileName=state.user?.user_metadata?.display_name||'';
+        $('authBtn').hidden=!!state.user;$('logoutBtn').hidden=!state.user;
+        $('userChip').hidden=!state.user;$('userChip').textContent=state.user?'سلام، '+displayName():'';
+      });
+      (async()=>{const {data}=await client.auth.getSession();state.user=data.session?.user||null;state.profileName=state.user?.user_metadata?.display_name||'';$('authBtn').hidden=!!state.user;$('logoutBtn').hidden=!state.user;$('userChip').hidden=!state.user;$('userChip').textContent=state.user?'سلام، '+displayName():'';await loadQuestions();})();
+    })();
+  </script>
+</body>
+</html>
