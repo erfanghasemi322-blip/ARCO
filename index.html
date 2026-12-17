@@ -676,7 +676,7 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 .gpa-result small{display:block;color:#9daec6;font-size:9px;margin-top:3px}
 .gpa-footnote{font-size:10px;color:#9eacc2;line-height:1.9;margin-top:10px}
 @media(max-width:560px){.gpa-results{grid-template-columns:1fr}.gpa-result{display:flex;align-items:center;justify-content:space-between;text-align:right}.gpa-result strong{margin:0}.gpa-card{padding:14px}}
-</style>
+.hero-next .hero-copy,.hero-next .hero-copy>*{opacity:1!important;visibility:visible!important;transform:none!important;}</style>
 </head>
 <body>
 
@@ -2030,7 +2030,7 @@ load();render();
     resize();window.addEventListener('resize',resize);
     let frame=0;function animate(){requestAnimationFrame(animate);frame+=.003;group.rotation.y=Math.sin(frame)*.12;group.rotation.x=Math.cos(frame*.7)*.05;ring.rotation.z+=.0018;ring2.rotation.z-=.0012;renderer.render(scene,camera)}animate();
   }
-  if(window.gsap){gsap.from('.subject-card',{y:28,opacity:0,duration:.8,stagger:.12,ease:'power3.out',delay:.15});gsap.from('.hero-copy > *',{y:18,opacity:0,duration:.8,stagger:.12,ease:'power2.out'});}
+  if(window.gsap){gsap.from('.subject-card',{y:28,opacity:0,duration:.8,stagger:.12,ease:'power3.out',delay:.15});}
   if(window.Lenis){const lenis=new Lenis({duration:1.15,smoothWheel:true});function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);}
 })();
 </script>
@@ -2055,7 +2055,7 @@ load();render();
   paintProgress();
 
   const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const targets=document.querySelectorAll('.hero-next,.universe-heading,.subject-card,.section-title,.grade,.workspace,.tools-section,.footer');
+  const targets=document.querySelectorAll('.universe-heading,.subject-card,.section-title,.grade,.workspace,.tools-section,.footer');
   if(reduce||!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('arco-visible'));return;}
   const observer=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
