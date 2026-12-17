@@ -606,6 +606,53 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 @media(max-width:650px){.online-schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.online-schedule-day{display:flex;justify-content:space-between;align-items:center;text-align:right;padding:10px 12px}.online-schedule-day small{margin:0}}
 @media(max-width:650px){.online-exam-hub{padding:17px;border-radius:19px}.online-exam-main{grid-template-columns:1fr;gap:4px;padding:22px 0 18px}.online-exam-art{height:130px;order:-1}.online-exam-screen{transform:scale(.86) perspective(500px) rotateY(-12deg) rotateX(5deg)}.online-exam-features{grid-template-columns:1fr}.online-exam-features>div{display:grid;grid-template-columns:35px 1fr;align-items:center;gap:4px 8px}.online-exam-features small{grid-column:2}}
 </style>
+<style>
+/* ARCO Toolkit refresh: vivid glass cards, consistent hierarchy, mobile-first controls */
+.tools-section{position:relative;isolation:isolate;overflow:hidden;padding:clamp(18px,3vw,30px);border:1px solid #6d63ad88;border-radius:30px;background:radial-gradient(ellipse at 8% 0%,#7957d52b,transparent 34%),radial-gradient(ellipse at 100% 100%,#1ab6c326,transparent 36%),linear-gradient(145deg,#141a36f7,#091626f7);box-shadow:0 24px 75px #0006,inset 0 1px #ffffff12}
+.tools-section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.2;background-image:radial-gradient(#9b8cff 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(120deg,#000,transparent 65%)}
+.tools-heading{position:relative;padding:0 0 17px;border-bottom:1px solid #7184ad35}
+.tools-heading h2{font-size:clamp(22px,3vw,29px);letter-spacing:-.4px;text-shadow:0 0 25px #9a7aff55}
+.tools-heading .universe-kicker{display:inline-flex;color:#8cebf0;font-size:10px;font-weight:900;letter-spacing:2px}
+.tools-count{border-color:#a58aff77;background:linear-gradient(120deg,#7954d52a,#29c9d11c);box-shadow:0 0 24px #8c69ff1b}
+.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tool-card{position:relative;overflow:hidden;min-height:270px;padding:20px;border-radius:23px;border-color:#53668a88;background:linear-gradient(150deg,#1c2945ed,#0d172bed 76%);box-shadow:0 14px 35px #0003,inset 0 1px #ffffff10;transition:transform .25s,border-color .25s,box-shadow .25s}
+.tool-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#a58aff,#63e4e1,transparent);opacity:.55}
+.tool-card:after{content:"";position:absolute;width:150px;height:150px;left:-85px;bottom:-95px;border:1px solid #8e7aff33;border-radius:50%;box-shadow:0 0 0 15px #8e7aff0b,0 0 0 31px #55dfe90a;pointer-events:none}
+.tool-card:hover{transform:translateY(-6px);border-color:#8c83d6;box-shadow:0 22px 48px #0006,0 0 30px #806bff1d}
+.tool-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.tool-icon{width:54px;height:54px;margin:0;border-radius:18px;font-size:27px;background:linear-gradient(140deg,#8061d8,#168c9d);box-shadow:0 9px 24px #6b5ac044,inset 0 1px #ffffff55}
+.tool-mini-tag{font-size:8px;letter-spacing:1.2px;color:#a8e9f1;border:1px solid #6bdde344;border-radius:30px;padding:6px 8px;background:#48cbd00d}
+.tool-card>strong{font-size:16px;font-weight:900}
+.tool-card p{min-height:48px;font-size:12px;line-height:2;color:#b9c9df}
+.tool-card input,.tool-card .note-area{border-radius:13px;border-color:#455a7c;background:#091426cc;padding:12px;font-family:inherit;transition:border-color .2s,box-shadow .2s}
+.tool-card input:focus,.tool-card .note-area:focus{outline:none;border-color:#72dfe4;box-shadow:0 0 0 3px #55dce31a}
+.tool-card button{position:relative;z-index:1;align-self:stretch;margin-top:10px;border-radius:13px;padding:12px 15px;background:linear-gradient(105deg,#7354c4,#117b8c);box-shadow:0 8px 20px #4c55a833;transition:filter .2s,transform .2s}
+.tool-card button:hover{filter:brightness(1.16);transform:translateY(-2px)}
+.tool-card button span{margin-right:5px;color:#c5ffff}
+.tool-card .result,.tool-card .note-status{min-height:22px;font-size:12px;font-weight:700}
+.tool-input-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tool-input-grid input{min-width:0;text-align:center;padding:11px 6px;font-size:12px}
+.notes-card .note-area{min-height:105px}
+.reminder-card input{margin-top:5px}
+.focus-clock{direction:ltr;text-align:center;font-size:clamp(38px,5vw,52px);font-weight:900;letter-spacing:3px;color:#b8a7ff;text-shadow:0 0 25px #9877ff77;padding:10px 0 2px;font-variant-numeric:tabular-nums}
+.focus-phase{text-align:center;color:#a9dfe7;font-size:11px;min-height:24px}
+.focus-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool-card .focus-actions button{margin-top:8px}
+.tool-card .focus-actions .secondary-tool-btn{background:linear-gradient(110deg,#263650,#1b2940);border:1px solid #536486;box-shadow:none}
+.grade-card .tool-input-grid{grid-template-columns:1fr 1fr}
+.grade-card .result{color:#8ce9d2;font-size:15px}
+.calculator-card{border-color:#8171d0;background:radial-gradient(circle at 90% 0%,#8d70e344,transparent 42%),linear-gradient(150deg,#22264a,#0d192e)}
+.calculator-card .tool-icon{background:linear-gradient(135deg,#8965e5,#138e9d);box-shadow:0 8px 26px #8a65e555}
+.calculator-card .calculator-screen{border-color:#6e72a0;background:linear-gradient(145deg,#080f20,#121c35)}
+.percent-card{background:radial-gradient(circle at 100% 0%,#27b7c42b,transparent 48%),linear-gradient(150deg,#142c40,#10182b)}
+.notes-card{background:radial-gradient(circle at 100% 0%,#8d71df2c,transparent 48%),linear-gradient(150deg,#22203e,#10182b)}
+.reminder-card{background:radial-gradient(circle at 100% 0%,#d19c4b20,transparent 48%),linear-gradient(150deg,#30253a,#10182b)}
+.focus-card{border-color:#5b79b1;background:radial-gradient(circle at 50% 40%,#6e60d52b,transparent 58%),linear-gradient(150deg,#18294a,#10182b)}
+.grade-card{background:radial-gradient(circle at 100% 0%,#37c9a624,transparent 48%),linear-gradient(150deg,#15343c,#10182b)}
+@media(max-width:950px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tools-section{padding:16px;border-radius:23px}.tools-heading{align-items:flex-start}.tools-heading h2{font-size:21px}.tools-count{font-size:9px;padding:7px 9px}.tools-grid{grid-template-columns:1fr;gap:12px}.tool-card{min-height:0;padding:18px}.tool-card p{min-height:0}.tool-icon{width:49px;height:49px}.tool-input-grid{gap:6px}.tool-input-grid input{font-size:11px;padding:10px 5px}}
+@media(prefers-reduced-motion:reduce){.tool-card,.tool-card button{transition:none!important}.tool-card:hover{transform:none}}
+</style>
 </head>
 <body>
 
@@ -713,12 +760,14 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 </div>
 </section>
 <section class="tools-section" id="studyTools">
-<div class="tools-heading"><div><span class="universe-kicker">ARCO STUDY TOOLKIT</span><h2>🛠️ ابزارهای کاربردی</h2><p>جعبه‌ابزار مطالعه، محاسبه و برنامه‌ریزی تو</p></div><span class="tools-count">۴ ابزار مستقل</span></div>
+<div class="tools-heading"><div><span class="universe-kicker">ARCO STUDY TOOLKIT / 06</span><h2>🛠️ مرکز ابزارهای ARCO</h2><p>همه‌چیز برای یک مطالعه دقیق‌تر، منظم‌تر و حرفه‌ای‌تر</p></div><span class="tools-count">۶ ابزار هوشمند</span></div>
 <div class="tools-grid">
 <article class="tool tool-card calculator-card"><div class="calculator-heading"><div class="tool-icon">🧮</div><span class="calculator-tag">SMART CALC</span></div><strong>ماشین‌حساب هوشمند</strong><p>محاسباتت را سریع، دقیق و با صفحه‌کلید اختصاصی انجام بده.</p><div class="calculator-screen"><label for="calcInput">عبارت ریاضی</label><input id="calcInput" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="مثلاً 125 × 4 ÷ 2" aria-label="عبارت ریاضی"><div class="calculator-answer" id="calcResult" aria-live="polite">آماده محاسبه</div></div><div class="calculator-keys" id="calcKeys"><button type="button" data-calc="clear" class="calc-fn">AC</button><button type="button" data-calc="back" class="calc-fn">⌫</button><button type="button" data-value="(" class="calc-fn">(</button><button type="button" data-value=")" class="calc-fn">)</button><button type="button" data-value="7">۷</button><button type="button" data-value="8">۸</button><button type="button" data-value="9">۹</button><button type="button" data-value="/" class="calc-op">÷</button><button type="button" data-value="4">۴</button><button type="button" data-value="5">۵</button><button type="button" data-value="6">۶</button><button type="button" data-value="*" class="calc-op">×</button><button type="button" data-value="1">۱</button><button type="button" data-value="2">۲</button><button type="button" data-value="3">۳</button><button type="button" data-value="-" class="calc-op">−</button><button type="button" data-value="0">۰</button><button type="button" data-value=".">.</button><button type="button" data-value="%" class="calc-fn">%</button><button type="button" data-value="+" class="calc-op">+</button><button type="button" data-calc="equals" class="calc-equals">= محاسبه</button></div><small class="calculator-hint">از صفحه‌کلید گوشی هم می‌توانی استفاده کنی · Enter برای محاسبه</small></article>
-<article class="tool tool-card"><div class="tool-icon">📊</div><strong>درصدسنج آزمون</strong><p>تعداد درست، غلط و نزده را وارد کن.</p><input id="correct" type="number" min="0" placeholder="تعداد درست"><input id="wrong" type="number" min="0" placeholder="تعداد غلط"><input id="blank" type="number" min="0" placeholder="تعداد نزده"><button id="percentBtn">محاسبه درصد</button><div class="result" id="percentResult"></div></article>
-<article class="tool tool-card"><div class="tool-icon">📝</div><strong>دفترچه یادداشت</strong><p>یادداشت‌ها روی همین دستگاه ذخیره می‌شوند.</p><textarea class="note-area" id="notes" placeholder="نکته‌های مهم زیست..."></textarea><button class="save-note" id="saveNote">ذخیره یادداشت</button><div class="note-status" id="noteStatus"></div></article>
-<article class="tool tool-card"><div class="tool-icon">⏰</div><strong>یادآور مطالعه</strong><p>برای خودت یک پیام کوتاه یادآوری تنظیم کن.</p><input id="reminderText" placeholder="مثلاً مرور گفتار دوم"><button id="reminderBtn">نمایش یادآور</button><div class="result" id="reminderResult"></div></article>
+<article class="tool tool-card percent-card"><div class="tool-card-top"><div class="tool-icon">📊</div><span class="tool-mini-tag">EXAM ANALYZER</span></div><strong>درصدسنج آزمون</strong><p>درصد واقعی آزمون را با احتساب نمره منفی محاسبه کن.</p><div class="tool-input-grid"><input id="correct" type="number" min="0" placeholder="درست"><input id="wrong" type="number" min="0" placeholder="غلط"><input id="blank" type="number" min="0" placeholder="نزده"></div><button id="percentBtn">تحلیل پاسخ‌ها <span>↗</span></button><div class="result" id="percentResult" aria-live="polite"></div></article>
+<article class="tool tool-card notes-card"><div class="tool-card-top"><div class="tool-icon">📝</div><span class="tool-mini-tag">QUICK NOTES</span></div><strong>دفترچه یادداشت</strong><p>نکته‌ها و فرمول‌هایت را ذخیره کن تا بعداً مرورشان کنی.</p><textarea class="note-area" id="notes" placeholder="نکته‌های مهم زیست، فرمول‌ها و یادآوری‌ها..."></textarea><button class="save-note" id="saveNote">ذخیره در دفترچه <span>✓</span></button><div class="note-status" id="noteStatus"></div></article>
+<article class="tool tool-card reminder-card"><div class="tool-card-top"><div class="tool-icon">🔔</div><span class="tool-mini-tag">STUDY REMINDER</span></div><strong>یادآور مطالعه</strong><p>یک هدف کوتاه بنویس و آن را به یادآور امروزت تبدیل کن.</p><input id="reminderText" placeholder="مثلاً مرور گفتار دوم زیست"><button id="reminderBtn">ثبت یادآور <span>↗</span></button><div class="result" id="reminderResult" aria-live="polite"></div></article>
+<article class="tool tool-card focus-card"><div class="tool-card-top"><div class="tool-icon">⏳</div><span class="tool-mini-tag">FOCUS MODE</span></div><strong>تایمر تمرکز</strong><p>۲۵ دقیقه درس بخوان، ۵ دقیقه استراحت کن و ریتمت را حفظ کن.</p><div class="focus-clock" id="focusClock" role="timer" aria-live="off">۲۵:۰۰</div><div class="focus-phase" id="focusPhase">آماده شروع یک دور تمرکز</div><div class="focus-actions"><button id="focusStart">شروع</button><button id="focusReset" class="secondary-tool-btn">از نو</button></div></article>
+<article class="tool tool-card grade-card"><div class="tool-card-top"><div class="tool-icon">🎯</div><span class="tool-mini-tag">GRADE CONVERTER</span></div><strong>تبدیل نمره به ۲۰</strong><p>نمره هر آزمونی را متناسب با بارم آن به مقیاس ۲۰ تبدیل کن.</p><div class="tool-input-grid"><input id="gradeScore" type="number" min="0" step="0.25" placeholder="نمره کسب‌شده"><input id="gradeTotal" type="number" min="0.25" step="0.25" placeholder="بارم آزمون"></div><button id="gradeConvert">محاسبه نمره نهایی <span>↗</span></button><div class="result" id="gradeResult" aria-live="polite"></div></article>
 </div></section>
 <footer class="footer">🧬 ARCO Future Science Universe<br>ارائه شده توسط عرفان قاسمی<br><a class="telegram-link" href="https://t.me/Arcobloooge" target="_blank" rel="noopener noreferrer" aria-label="کانال تلگرام ARCO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.2 18.5 20c-.25 1.12-.92 1.4-1.87.88l-5.17-3.81-2.5 2.4c-.28.28-.52.52-1.07.52l.37-5.26 9.57-8.65c.42-.37-.09-.58-.65-.21L5.35 13.2.25 11.6c-1.1-.35-1.12-1.1.23-1.63L20.4 2.3c.92-.34 1.73.22 1.4 1.9Z"/></svg><span>کانال تلگرام ARCO</span></a><br><a class="eitaa-link" href="https://eitaa.com/ARCOBIOO" target="_blank" rel="noopener noreferrer" aria-label="کانال ایتا ARCO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.45 14.76L2.2 21.8l4.98-1.3A9.8 9.8 0 1 0 12 2.2Z" fill="currentColor"/><path d="M7.1 11.7c0-2.8 2-4.9 5-4.9 2.7 0 4.6 1.7 4.6 4.2 0 2.3-1.5 3.8-3.5 3.8-1 0-1.7-.4-2-1.1-.5.7-1.2 1.1-2 1.1-1.3 0-2.2-1-2.2-2.5 0-2 1.4-3.6 3.2-3.6 1 0 1.7.5 2 1.2l.2-1h1.5l-.7 3.5c-.1.5 0 .8.4.8.8 0 1.5-.9 1.5-2.2 0-1.9-1.5-3.1-3.5-3.1-2.2 0-3.8 1.6-3.8 3.8 0 2.2 1.5 3.7 3.8 3.7.9 0 1.7-.2 2.4-.6l.5 1.2c-.8.5-1.9.8-3 .8-3 0-5-2-5-5.1Z" fill="#071b16"/></svg><span>کانال ایتا ARCO</span></a><br><a class="support-link" href="https://t.me/ARCOBOLOGE" target="_blank" rel="noopener noreferrer" aria-label="پشتیبانی ARCO در تلگرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9v5a3 3 0 0 0 3 3h2v-8H6v-1a6 6 0 0 1 12 0v1h-2v8h2a3 3 0 0 0 3-3v-5a9 9 0 0 0-9-9ZM6 14h1v4H6a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Zm12 4h-1v-4h1a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1Zm-3 2a3 3 0 0 1-3 2h-2v-2h2a1 1 0 0 0 1-1h2Z" fill="currentColor"/></svg><span>پشتیبانی ARCO</span></a><br><span>© 2026</span></footer>
 </main><div class="toast" id="toast"></div>
@@ -1898,6 +1947,18 @@ $("percentBtn").addEventListener("click",()=>{let c=+$("correct").value||0,w=+$(
 $("saveNote").addEventListener("click",()=>{try{localStorage.setItem("arko-notes", $("notes").value);$("noteStatus").textContent="یادداشت روی این دستگاه ذخیره شد ✓"}catch{$("noteStatus").textContent="ذخیره‌سازی در این مرورگر در دسترس نیست."}});
 try{$("notes").value=localStorage.getItem("arko-notes")||""}catch{}
 $("reminderBtn").addEventListener("click",()=>{$("reminderResult").textContent=$("reminderText").value.trim()||"اول متن یادآور را بنویس.";if($("reminderText").value.trim())toast("یادآور: "+$("reminderText").value.trim())});
+/* ARCO Focus timer: 25-minute focus / 5-minute break */
+let focusSeconds=25*60,focusInterval=null,focusBreak=false;
+const focusClock=$("focusClock"),focusPhase=$("focusPhase"),focusStart=$("focusStart");
+function formatFocusTime(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function paintFocus(){focusClock.textContent=formatFocusTime(focusSeconds).replace(/\\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[+d]);}
+function stopFocus(){if(focusInterval){clearInterval(focusInterval);focusInterval=null}focusStart.textContent="ادامه"}
+function tickFocus(){if(focusSeconds>0){focusSeconds--;paintFocus();return}clearInterval(focusInterval);focusInterval=null;focusBreak=!focusBreak;focusSeconds=(focusBreak?5:25)*60;focusPhase.textContent=focusBreak?"زمان استراحت کوتاهه ☕":"استراحت تموم شد، آماده تمرکز؟";focusStart.textContent="شروع دور بعد";paintFocus();toast(focusBreak?"آفرین! ۲۵ دقیقه تمرکز کامل شد.":"استراحت تمام شد؛ بزن بریم!")}
+focusStart.addEventListener("click",()=>{if(focusInterval){stopFocus();return}focusStart.textContent="مکث";focusPhase.textContent=focusBreak?"در حال استراحت":"در حال تمرکز روی درس";focusInterval=setInterval(tickFocus,1000)});
+$("focusReset").addEventListener("click",()=>{stopFocus();focusBreak=false;focusSeconds=25*60;focusPhase.textContent="آماده شروع یک دور تمرکز";paintFocus();focusStart.textContent="شروع"});
+paintFocus();
+/* Convert any earned score to a 20-point scale */
+$("gradeConvert").addEventListener("click",()=>{const score=Number($("gradeScore").value),total=Number($("gradeTotal").value),out=$("gradeResult");if($("gradeScore").value===""||$("gradeTotal").value===""||!Number.isFinite(score)||!Number.isFinite(total)||total<=0||score<0||score>total){out.textContent="نمره و بارم را درست وارد کن.";out.style.color="#ff9cae";return}const result=score/total*20;out.textContent="نمره معادل: "+result.toLocaleString("fa-IR",{maximumFractionDigits:2})+" از ۲۰";out.style.color="#8ce9d2"});
 
 
 
