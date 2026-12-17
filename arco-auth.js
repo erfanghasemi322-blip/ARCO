@@ -114,6 +114,14 @@
     return true;
   }
 
+  async function signInWithGoogle() {
+    const btn = $('arcoGoogleSignInBtn');
+    if (btn) btn.disabled = true;
+    const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } });
+    if (btn) btn.disabled = false;
+    if (error) message('ورود با گوگل انجام نشد: ' + error.message, true);
+  }
+
   async function signUp() {
     if (!validCredentials()) return;
     const btn = $('arcoSignUpBtn');
@@ -200,6 +208,7 @@
   }
 
   $('arcoSignUpBtn').addEventListener('click', signUp);
+  $('arcoGoogleSignInBtn')?.addEventListener('click', signInWithGoogle);
   $('arcoSignInBtn').addEventListener('click', signIn);
   $('arcoForgotBtn').addEventListener('click', resetPassword);
   $('arcoPassword').addEventListener('keydown', e => { if (e.key === 'Enter') signIn(); });
