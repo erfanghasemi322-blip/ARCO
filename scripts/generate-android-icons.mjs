@@ -21,7 +21,7 @@ for (const [density, iconSize, adaptiveSize] of densities) {
   const dir = path.join(androidRes, `mipmap-${density}`);
   await mkdir(dir, { recursive: true });
   await sharp(iconPng).resize(iconSize, iconSize, { fit: "contain", background: "#000000" }).png().toFile(path.join(dir, "ic_launcher.png"));
-  await sharp(iconSvg).resize(iconSize, iconSize).png().toFile(path.join(dir, "ic_launcher_round.png"));
+  await sharp(foregroundSvg).resize(iconSize, iconSize).png().toFile(path.join(dir, "ic_launcher_round.png"));
   await sharp(iconPng).resize(adaptiveSize, adaptiveSize, { fit: "contain", background: "#000000" }).png().toFile(path.join(dir, "ic_launcher_foreground.png"));
 }
 
