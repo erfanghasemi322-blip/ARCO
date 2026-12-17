@@ -652,6 +652,30 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 @media(max-width:950px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tools-section{padding:16px;border-radius:23px}.tools-heading{align-items:flex-start}.tools-heading h2{font-size:21px}.tools-count{font-size:9px;padding:7px 9px}.tools-grid{grid-template-columns:1fr;gap:12px}.tool-card{min-height:0;padding:18px}.tool-card p{min-height:0}.tool-icon{width:49px;height:49px}.tool-input-grid{gap:6px}.tool-input-grid input{font-size:11px;padding:10px 5px}}
 @media(prefers-reduced-motion:reduce){.tool-card,.tool-card button{transition:none!important}.tool-card:hover{transform:none}}
+
+/* ARCO transcript-grade calculator */
+.gpa-card{grid-column:1/-1;border-color:#7567bd;background:radial-gradient(circle at 100% 0%,#6957b833,transparent 34%),linear-gradient(145deg,#171d39,#0b192c)}
+.gpa-card .gpa-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gpa-card .gpa-select{background:#091426;color:#fff;border:1px solid #53618a;border-radius:11px;padding:11px 14px;min-width:145px}
+.gpa-intro{font-size:11px;color:#b9c8df;line-height:1.9;margin:8px 0 14px}
+.gpa-table-wrap{overflow-x:auto;border:1px solid #344766;border-radius:13px}
+.gpa-table{width:100%;border-collapse:collapse;min-width:620px;font-size:11px}
+.gpa-table th,.gpa-table td{padding:8px 6px;border-bottom:1px solid #2a3c58;text-align:center}
+.gpa-table th{color:#a9e8ef;background:#14243b;font-weight:800}
+.gpa-table td:first-child{text-align:right;white-space:nowrap;color:#e6edff;font-weight:700}
+.gpa-table input{width:54px;max-width:100%;padding:7px 3px;text-align:center;border-radius:8px;border:1px solid #354b6c;background:#071323;color:#fff;font-size:12px}
+.gpa-table input:focus{outline:1px solid #8c7bff}
+.gpa-table .gpa-weight{color:#8fe5eb;font-weight:800}
+.gpa-actions{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}
+.gpa-actions button{margin:0!important;align-self:auto!important}
+.gpa-actions .gpa-secondary{background:#172b43;border:1px solid #405879}
+.gpa-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.gpa-result{padding:13px;border:1px solid #465b7c;border-radius:13px;background:#0a1729;text-align:center}
+.gpa-result span{display:block;color:#aabbd2;font-size:10px}
+.gpa-result strong{display:block;font-size:24px;color:#86e6ed;margin-top:5px;font-variant-numeric:tabular-nums}
+.gpa-result small{display:block;color:#9daec6;font-size:9px;margin-top:3px}
+.gpa-footnote{font-size:10px;color:#9eacc2;line-height:1.9;margin-top:10px}
+@media(max-width:560px){.gpa-results{grid-template-columns:1fr}.gpa-result{display:flex;align-items:center;justify-content:space-between;text-align:right}.gpa-result strong{margin:0}.gpa-card{padding:14px}}
 </style>
 </head>
 <body>
@@ -760,7 +784,7 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 </div>
 </section>
 <section class="tools-section" id="studyTools">
-<div class="tools-heading"><div><span class="universe-kicker">ARCO STUDY TOOLKIT / 06</span><h2>🛠️ مرکز ابزارهای ARCO</h2><p>همه‌چیز برای یک مطالعه دقیق‌تر، منظم‌تر و حرفه‌ای‌تر</p></div><span class="tools-count">۶ ابزار هوشمند</span></div>
+<div class="tools-heading"><div><span class="universe-kicker">ARCO STUDY TOOLKIT / 07</span><h2>🛠️ مرکز ابزارهای ARCO</h2><p>همه‌چیز برای یک مطالعه دقیق‌تر، منظم‌تر و حرفه‌ای‌تر</p></div><span class="tools-count">۷ ابزار هوشمند</span></div>
 <div class="tools-grid">
 <article class="tool tool-card calculator-card"><div class="calculator-heading"><div class="tool-icon">🧮</div><span class="calculator-tag">SMART CALC</span></div><strong>ماشین‌حساب هوشمند</strong><p>محاسباتت را سریع، دقیق و با صفحه‌کلید اختصاصی انجام بده.</p><div class="calculator-screen"><label for="calcInput">عبارت ریاضی</label><input id="calcInput" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="مثلاً 125 × 4 ÷ 2" aria-label="عبارت ریاضی"><div class="calculator-answer" id="calcResult" aria-live="polite">آماده محاسبه</div></div><div class="calculator-keys" id="calcKeys"><button type="button" data-calc="clear" class="calc-fn">AC</button><button type="button" data-calc="back" class="calc-fn">⌫</button><button type="button" data-value="(" class="calc-fn">(</button><button type="button" data-value=")" class="calc-fn">)</button><button type="button" data-value="7">۷</button><button type="button" data-value="8">۸</button><button type="button" data-value="9">۹</button><button type="button" data-value="/" class="calc-op">÷</button><button type="button" data-value="4">۴</button><button type="button" data-value="5">۵</button><button type="button" data-value="6">۶</button><button type="button" data-value="*" class="calc-op">×</button><button type="button" data-value="1">۱</button><button type="button" data-value="2">۲</button><button type="button" data-value="3">۳</button><button type="button" data-value="-" class="calc-op">−</button><button type="button" data-value="0">۰</button><button type="button" data-value=".">.</button><button type="button" data-value="%" class="calc-fn">%</button><button type="button" data-value="+" class="calc-op">+</button><button type="button" data-calc="equals" class="calc-equals">= محاسبه</button></div><small class="calculator-hint">از صفحه‌کلید گوشی هم می‌توانی استفاده کنی · Enter برای محاسبه</small></article>
 <article class="tool tool-card percent-card"><div class="tool-card-top"><div class="tool-icon">📊</div><span class="tool-mini-tag">EXAM ANALYZER</span></div><strong>درصدسنج آزمون</strong><p>درصد واقعی آزمون را با احتساب نمره منفی محاسبه کن.</p><div class="tool-input-grid"><input id="correct" type="number" min="0" placeholder="درست"><input id="wrong" type="number" min="0" placeholder="غلط"><input id="blank" type="number" min="0" placeholder="نزده"></div><button id="percentBtn">تحلیل پاسخ‌ها <span>↗</span></button><div class="result" id="percentResult" aria-live="polite"></div></article>
@@ -768,6 +792,17 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 <article class="tool tool-card reminder-card"><div class="tool-card-top"><div class="tool-icon">🔔</div><span class="tool-mini-tag">STUDY REMINDER</span></div><strong>یادآور مطالعه</strong><p>یک هدف کوتاه بنویس و آن را به یادآور امروزت تبدیل کن.</p><input id="reminderText" placeholder="مثلاً مرور گفتار دوم زیست"><button id="reminderBtn">ثبت یادآور <span>↗</span></button><div class="result" id="reminderResult" aria-live="polite"></div></article>
 <article class="tool tool-card focus-card"><div class="tool-card-top"><div class="tool-icon">⏳</div><span class="tool-mini-tag">FOCUS MODE</span></div><strong>تایمر تمرکز</strong><p>۲۵ دقیقه درس بخوان، ۵ دقیقه استراحت کن و ریتمت را حفظ کن.</p><div class="focus-clock" id="focusClock" role="timer" aria-live="off">۲۵:۰۰</div><div class="focus-phase" id="focusPhase">آماده شروع یک دور تمرکز</div><div class="focus-actions"><button id="focusStart">شروع</button><button id="focusReset" class="secondary-tool-btn">از نو</button></div></article>
 <article class="tool tool-card grade-card"><div class="tool-card-top"><div class="tool-icon">🎯</div><span class="tool-mini-tag">GRADE CONVERTER</span></div><strong>تبدیل نمره به ۲۰</strong><p>نمره هر آزمونی را متناسب با بارم آن به مقیاس ۲۰ تبدیل کن.</p><div class="tool-input-grid"><input id="gradeScore" type="number" min="0" step="0.25" placeholder="نمره کسب‌شده"><input id="gradeTotal" type="number" min="0.25" step="0.25" placeholder="بارم آزمون"></div><button id="gradeConvert">محاسبه نمره نهایی <span>↗</span></button><div class="result" id="gradeResult" aria-live="polite"></div></article>
+
+<article class="tool tool-card gpa-card" id="arcoGpaTool">
+ <div class="gpa-top"><div><div class="tool-icon">🎓</div><strong>معدل‌ساز هوشمند ARCO</strong><p>کارنامهٔ رشتهٔ علوم تجربی با درس‌های عمومی و تخصصی هر پایه.</p></div><span class="calculator-tag">SMART REPORT</span></div>
+ <div class="gpa-intro">پایه را انتخاب کن و نمره‌های مستمر و پایانی هر درس را وارد کن. می‌توانی معدل هر نوبت را جداگانه یا هر سه معدل را با هم حساب کنی. درس‌های عمومی و تخصصی متناسب با پایه نمایش داده می‌شوند.</div>
+ <label style="display:block;font-size:11px;color:#c5d5e9;margin:8px 0">پایهٔ تحصیلی</label>
+ <select id="gpaGrade" class="gpa-select" aria-label="انتخاب پایه"><option value="10">دهم تجربی</option><option value="11">یازدهم تجربی</option><option value="12">دوازدهم تجربی</option></select>
+ <div class="gpa-table-wrap" style="margin-top:13px"><table class="gpa-table"><thead><tr><th>نام درس</th><th>ضریب</th><th>مستمر ۱</th><th>پایانی ۱</th><th>مستمر ۲</th><th>پایانی ۲</th></tr></thead><tbody id="gpaRows"></tbody></table></div>
+ <div class="gpa-actions"><button type="button" id="gpaAll">محاسبهٔ هر سه معدل ✦</button><button type="button" class="gpa-secondary" id="gpaTerm1">معدل نوبت اول</button><button type="button" class="gpa-secondary" id="gpaTerm2">معدل نوبت دوم</button><button type="button" class="gpa-secondary" id="gpaAnnual">معدل سالانه</button><button type="button" class="gpa-secondary" id="gpaClear">پاک‌کردن نمره‌ها</button></div>
+ <div class="gpa-results" id="gpaResults" aria-live="polite"><div class="gpa-result"><span>نوبت اول</span><strong>--</strong><small>از ۲۰</small></div><div class="gpa-result"><span>نوبت دوم</span><strong>--</strong><small>از ۲۰</small></div><div class="gpa-result"><span>سالانه</span><strong>--</strong><small>از ۲۰</small></div></div>
+ <div class="gpa-footnote">فرمول نمرهٔ سالانهٔ هر درس در متوسطهٔ دوم: (مستمر اول + ۲ × پایانی اول + مستمر دوم + ۴ × پایانی دوم) ÷ ۸. نوبت اول با ضرایب ۱ و ۲ و نوبت دوم با ضرایب ۱ و ۴ محاسبه می‌شود. ضرایب نمایش‌داده‌شده بر پایهٔ جدول ساعات/واحدهای مصوب دروس رشته تنظیم شده‌اند. درس‌های انتخابی و موارد خاص ممکن است با برنامهٔ مدرسه تفاوت داشته باشند؛ برای کارنامهٔ رسمی، نمره و ضریب ثبت‌شده در مدرسه ملاک است.</div>
+</article>
 </div></section>
 <footer class="footer">🧬 ARCO Future Science Universe<br>ارائه شده توسط عرفان قاسمی<br><a class="telegram-link" href="https://t.me/Arcobloooge" target="_blank" rel="noopener noreferrer" aria-label="کانال تلگرام ARCO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.2 18.5 20c-.25 1.12-.92 1.4-1.87.88l-5.17-3.81-2.5 2.4c-.28.28-.52.52-1.07.52l.37-5.26 9.57-8.65c.42-.37-.09-.58-.65-.21L5.35 13.2.25 11.6c-1.1-.35-1.12-1.1.23-1.63L20.4 2.3c.92-.34 1.73.22 1.4 1.9Z"/></svg><span>کانال تلگرام ARCO</span></a><br><a class="eitaa-link" href="https://eitaa.com/ARCOBIOO" target="_blank" rel="noopener noreferrer" aria-label="کانال ایتا ARCO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.45 14.76L2.2 21.8l4.98-1.3A9.8 9.8 0 1 0 12 2.2Z" fill="currentColor"/><path d="M7.1 11.7c0-2.8 2-4.9 5-4.9 2.7 0 4.6 1.7 4.6 4.2 0 2.3-1.5 3.8-3.5 3.8-1 0-1.7-.4-2-1.1-.5.7-1.2 1.1-2 1.1-1.3 0-2.2-1-2.2-2.5 0-2 1.4-3.6 3.2-3.6 1 0 1.7.5 2 1.2l.2-1h1.5l-.7 3.5c-.1.5 0 .8.4.8.8 0 1.5-.9 1.5-2.2 0-1.9-1.5-3.1-3.5-3.1-2.2 0-3.8 1.6-3.8 3.8 0 2.2 1.5 3.7 3.8 3.7.9 0 1.7-.2 2.4-.6l.5 1.2c-.8.5-1.9.8-3 .8-3 0-5-2-5-5.1Z" fill="#071b16"/></svg><span>کانال ایتا ARCO</span></a><br><a class="support-link" href="https://t.me/ARCOBOLOGE" target="_blank" rel="noopener noreferrer" aria-label="پشتیبانی ARCO در تلگرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9v5a3 3 0 0 0 3 3h2v-8H6v-1a6 6 0 0 1 12 0v1h-2v8h2a3 3 0 0 0 3-3v-5a9 9 0 0 0-9-9ZM6 14h1v4H6a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Zm12 4h-1v-4h1a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1Zm-3 2a3 3 0 0 1-3 2h-2v-2h2a1 1 0 0 0 1-1h2Z" fill="currentColor"/></svg><span>پشتیبانی ARCO</span></a><br><span>© 2026</span></footer>
 </main><div class="toast" id="toast"></div>
@@ -2251,4 +2286,87 @@ if ('serviceWorker' in navigator) {
  render();timer=setInterval(()=>{if(current<slides.length-1)go(current+1);else stop()},5200);
 })();
 </script>
+
+<script>
+(function(){
+ const root=document.getElementById('arcoGpaTool');if(!root)return;
+ const $=id=>document.getElementById(id);
+ // ضریب‌ها از جدول رسمی مواد درسی و ساعات هفتگی رشته علوم تجربی گرفته شده‌اند.
+ const courses={
+  10:[
+   ['دین و زندگی ۱',2],['عربی، زبان قرآن ۱',2],['فارسی ۱',2],['نگارش ۱',2],['زبان خارجی ۱',3],
+   ['جغرافیای عمومی و استان‌شناسی',2],['تربیت بدنی ۱',2],['آمادگی دفاعی',3],['درس انتخابی',2],
+   ['ریاضی ۱',4],['فیزیک ۱',3],['شیمی ۱',3],['زیست‌شناسی ۱',3],['آزمایشگاه علوم تجربی ۱',2]
+  ],
+  11:[
+   ['دین و زندگی ۲',2],['عربی، زبان قرآن ۲',2],['فارسی ۲',2],['نگارش ۲',1],['زبان خارجی ۲',3],
+   ['تاریخ معاصر ایران',2],['تربیت بدنی ۲',2],['انسان و محیط زیست',2],['درس انتخابی',2],
+   ['ریاضی ۲',4],['فیزیک ۲',3],['شیمی ۲',3],['زیست‌شناسی ۲',4],['آزمایشگاه علوم تجربی ۲',1],['زمین‌شناسی',2]
+  ],
+  12:[
+   ['دین و زندگی ۳',2],['عربی، زبان قرآن ۳',2],['فارسی ۳',2],['نگارش ۳',2],['زبان خارجی ۳',4],
+   ['هویت اجتماعی',2],['تربیت بدنی ۳',2],['سلامت و بهداشت',2],['مدیریت خانواده و سبک زندگی',2],
+   ['ریاضی ۳',4],['فیزیک ۳',3],['شیمی ۳',4],['زیست‌شناسی ۳',4],['زمین‌شناسی',2]
+  ]
+ };
+ const digits=s=>String(s??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/,/g,'.');
+ function show(rows){
+  const labels=[['نوبت اول','t1'],['نوبت دوم','t2'],['سالانه','annual']];
+  $('gpaResults').innerHTML=labels.map(([name,key])=>{
+   const r=rows?average(rows,key):null;
+   return '<div class="gpa-result"><span>'+name+'</span><strong>'+(r?r.value.toFixed(2).replace('.', '٫'):'--')+'</strong><small>'+(r?'از ۲۰ · '+r.weight+' ضریب واردشده':'از ۲۰')+'</small></div>';
+  }).join('');
+ }
+ function render(){
+  $('gpaRows').innerHTML=courses[$('gpaGrade').value].map((c,i)=>
+   '<tr><td>'+c[0]+'</td><td class="gpa-weight">'+c[1]+'</td>'+
+   ['m1','f1','m2','f2'].map(k=>'<td><input type="number" min="0" max="20" step="0.25" inputmode="decimal" data-course="'+i+'" data-field="'+k+'" aria-label="'+c[0]+' '+k+'"></td>').join('')+'</tr>'
+  ).join('');
+  show(null);
+ }
+ function read(){
+  const rows=courses[$('gpaGrade').value];
+  const vals=rows.map((c,i)=>{
+   const o={};
+   root.querySelectorAll('[data-course="'+i+'"]').forEach(el=>{
+    const v=digits(el.value).trim();o[el.dataset.field]=v===''?null:Number(v);
+   });
+   return {weight:c[1],...o};
+  });
+  for(const r of vals)for(const k of ['m1','f1','m2','f2']){
+   if(r[k]!==null&&(!Number.isFinite(r[k])||r[k]<0||r[k]>20))throw new Error('همهٔ نمره‌ها باید بین ۰ تا ۲۰ باشند.');
+  }
+  return vals;
+ }
+ function average(rows,which){
+  let sum=0,w=0;
+  rows.forEach(r=>{
+   let n=null;
+   if(which==='t1'&&r.m1!==null&&r.f1!==null)n=(r.m1+2*r.f1)/3;
+   if(which==='t2'&&r.m2!==null&&r.f2!==null)n=(r.m2+4*r.f2)/5;
+   if(which==='annual'&&[r.m1,r.f1,r.m2,r.f2].every(v=>v!==null))n=(r.m1+2*r.f1+r.m2+4*r.f2)/8;
+   if(n!==null){sum+=n*r.weight;w+=r.weight;}
+  });
+  return w?{value:sum/w,weight:w}:null;
+ }
+ function calc(which){
+  try{
+   const rows=read();
+   if(which==='all'){show(rows);return;}
+   const map={t1:'نوبت اول',t2:'نوبت دوم',annual:'سالانه'};
+   const out=average(rows,which);
+   if(!out)throw new Error('برای محاسبه، نمره‌های لازم را دست‌کم برای یک درس کامل وارد کن.');
+   $('gpaResults').innerHTML='<div class="gpa-result" style="grid-column:1/-1"><span>معدل '+map[which]+'</span><strong>'+out.value.toFixed(2).replace('.', '٫')+'</strong><small>از ۲۰ · بر اساس '+out.weight+' ضریب واردشده</small></div>';
+  }catch(e){$('gpaResults').innerHTML='<div class="gpa-footnote" style="grid-column:1/-1;color:#ffb5c2">'+e.message+'</div>';}
+ }
+ $('gpaGrade').addEventListener('change',render);
+ $('gpaAll').addEventListener('click',()=>calc('all'));
+ $('gpaTerm1').addEventListener('click',()=>calc('t1'));
+ $('gpaTerm2').addEventListener('click',()=>calc('t2'));
+ $('gpaAnnual').addEventListener('click',()=>calc('annual'));
+ $('gpaClear').addEventListener('click',()=>{root.querySelectorAll('.gpa-table input').forEach(el=>el.value='');show(null);});
+ render();
+})();
+</script>
+
 </body></html>
