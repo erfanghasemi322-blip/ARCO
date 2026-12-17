@@ -686,6 +686,24 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 </style>
 </head>
 <body>
+<script>window.__arcoIntroStarted=Date.now();</script>
+<div id="arcoIntro" role="status" aria-label="در حال آماده‌سازی آرکو">
+ <div class="arco-intro-stars" aria-hidden="true"></div>
+ <div class="arco-intro-content">
+  <div class="arco-intro-dna" aria-hidden="true">
+   <svg viewBox="0 0 160 160" role="presentation">
+    <defs><linearGradient id="arcoDnaGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a27aff"/><stop offset=".52" stop-color="#66cfff"/><stop offset="1" stop-color="#9a6cff"/></linearGradient></defs>
+    <path class="dna-main" d="M42 12 C132 35 28 58 118 80 S28 125 118 148"/>
+    <path class="dna-main" d="M118 12 C28 35 132 58 42 80 S132 125 42 148"/>
+    <g class="dna-rung"><path d="M53 17L107 17 M43 34L117 34 M45 52L115 52 M61 69L99 69 M61 91L99 91 M45 108L115 108 M43 126L117 126 M53 143L107 143"/></g>
+   </svg>
+  </div>
+  <div class="arco-intro-word" aria-label="ARCO"><span>A</span><span>R</span><span>C</span><span>O</span></div>
+  <div class="arco-intro-tagline">زیست‌شناسی، فراتر از کلاس درس</div>
+  <div class="arco-intro-loading"><span class="arco-intro-pulse"></span><span>در حال آماده‌سازی</span><span class="arco-intro-track"></span></div>
+ </div>
+</div>
+
 
 <div id="arcoLaunchIntro" aria-hidden="true" dir="rtl">
  <div class="arco-intro-noise"></div>
@@ -2513,38 +2531,36 @@ if ('serviceWorker' in navigator) {
 @keyframes arcoIntroProgress{0%{transform:translateX(-115%)}100%{transform:translateX(260%)}}
 @keyframes arcoIntroPulse{50%{opacity:.35;transform:scale(.72)}}
 @media(prefers-reduced-motion:reduce){#arcoIntro:before,#arcoIntro:after,.arco-intro-stars,.arco-intro-dna,.arco-intro-dna svg,.arco-intro-dna .dna-main,.arco-intro-word span,.arco-intro-tagline,.arco-intro-track:after,.arco-intro-pulse{animation:none!important}.arco-intro-word span,.arco-intro-tagline{opacity:1;transform:none}}
+
+/* Cinematic sequence: DNA first, ARCO letters second, then reveal */
+.arco-intro-dna{width:clamp(138px,31vw,190px);height:clamp(138px,31vw,190px);margin-bottom:25px;filter:drop-shadow(0 0 18px #4edcffaa) drop-shadow(0 0 42px #865cff88);animation:arcoIntroFloat 3.2s ease-in-out infinite}
+.arco-intro-word{gap:clamp(8px,2.4vw,17px);font-size:clamp(56px,14vw,92px);letter-spacing:clamp(7px,2.8vw,17px)}
+.arco-intro-word span{animation-duration:.9s;animation-delay:var(--letter-delay,0s)}
+.arco-intro-word span:nth-child(1){--letter-delay:.75s}.arco-intro-word span:nth-child(2){--letter-delay:1.02s}.arco-intro-word span:nth-child(3){--letter-delay:1.29s}.arco-intro-word span:nth-child(4){--letter-delay:1.56s}
+.arco-intro-tagline{margin-top:19px;animation-delay:2.05s}
+.arco-intro-loading{margin-top:45px;opacity:0;animation:arcoIntroFade .65s ease 2.45s forwards}
+#arcoIntro{background:radial-gradient(ellipse at 50% 40%,#251354 0%,#10102b 40%,#03040c 100%)}
+#arcoIntro:before{width:min(92vw,790px);border-color:#9c79ff35;box-shadow:0 0 110px #7448ff24,inset 0 0 95px #7448ff17}
+#arcoIntro:after{width:min(72vw,610px);border-color:#48dfff30;box-shadow:0 0 90px #48dfff19}
+@media(max-width:480px){.arco-intro-dna{width:158px;height:158px;margin-bottom:22px}.arco-intro-word{font-size:62px}}
+@media(prefers-reduced-motion:reduce){.arco-intro-loading{opacity:1}}
 </style>
-<div id="arcoIntro" role="status" aria-label="در حال آماده‌سازی آرکو">
- <div class="arco-intro-stars" aria-hidden="true"></div>
- <div class="arco-intro-content">
-  <div class="arco-intro-dna" aria-hidden="true">
-   <svg viewBox="0 0 160 160" role="presentation">
-    <defs><linearGradient id="arcoDnaGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a27aff"/><stop offset=".52" stop-color="#66cfff"/><stop offset="1" stop-color="#9a6cff"/></linearGradient></defs>
-    <path class="dna-main" d="M42 12 C132 35 28 58 118 80 S28 125 118 148"/>
-    <path class="dna-main" d="M118 12 C28 35 132 58 42 80 S132 125 42 148"/>
-    <g class="dna-rung"><path d="M53 17L107 17 M43 34L117 34 M45 52L115 52 M61 69L99 69 M61 91L99 91 M45 108L115 108 M43 126L117 126 M53 143L107 143"/></g>
-   </svg>
-  </div>
-  <div class="arco-intro-word" aria-label="ARCO"><span>A</span><span>R</span><span>C</span><span>O</span></div>
-  <div class="arco-intro-tagline">زیست‌شناسی، فراتر از کلاس درس</div>
-  <div class="arco-intro-loading"><span class="arco-intro-pulse"></span><span>در حال آماده‌سازی</span><span class="arco-intro-track"></span></div>
- </div>
-</div>
+
 <script id="arco-cinematic-intro-controller">
 (function(){
  const intro=document.getElementById('arcoIntro');
  if(!intro)return;
  let finished=false;
- const started=Date.now();
+ const started=window.__arcoIntroStarted||Date.now();
  function hide(){
   if(finished)return;
   finished=true;
-  const wait=Math.max(0,1650-(Date.now()-started));
+  const wait=Math.max(0,5000-(Date.now()-started));
   setTimeout(function(){intro.classList.add('arco-intro-out');setTimeout(function(){intro.remove()},800)},wait);
  }
  if(document.readyState==='complete')hide();
  else window.addEventListener('load',hide,{once:true});
- setTimeout(hide,4300);
+ setTimeout(hide,8500);
 })();
 </script>
 
