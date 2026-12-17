@@ -1951,7 +1951,7 @@ $("reminderBtn").addEventListener("click",()=>{$("reminderResult").textContent=$
 let focusSeconds=25*60,focusInterval=null,focusBreak=false;
 const focusClock=$("focusClock"),focusPhase=$("focusPhase"),focusStart=$("focusStart");
 function formatFocusTime(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
-function paintFocus(){focusClock.textContent=formatFocusTime(focusSeconds).replace(/\\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[+d]);}
+function paintFocus(){focusClock.textContent=formatFocusTime(focusSeconds).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[+d]);}
 function stopFocus(){if(focusInterval){clearInterval(focusInterval);focusInterval=null}focusStart.textContent="ادامه"}
 function tickFocus(){if(focusSeconds>0){focusSeconds--;paintFocus();return}clearInterval(focusInterval);focusInterval=null;focusBreak=!focusBreak;focusSeconds=(focusBreak?5:25)*60;focusPhase.textContent=focusBreak?"زمان استراحت کوتاهه ☕":"استراحت تموم شد، آماده تمرکز؟";focusStart.textContent="شروع دور بعد";paintFocus();toast(focusBreak?"آفرین! ۲۵ دقیقه تمرکز کامل شد.":"استراحت تمام شد؛ بزن بریم!")}
 focusStart.addEventListener("click",()=>{if(focusInterval){stopFocus();return}focusStart.textContent="مکث";focusPhase.textContent=focusBreak?"در حال استراحت":"در حال تمرکز روی درس";focusInterval=setInterval(tickFocus,1000)});
