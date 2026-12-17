@@ -779,7 +779,7 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
  <div class="afp-bottom"><span>🧬 زیست دهم · یازدهم · دوازدهم</span><span class="afp-tagline">یادگیری، تمرین و تسلط در ARCO</span></div>
 </section>
 <section class="community-launch" aria-label="انجمن پرسش و پاسخ ARCO">
-  <div class="community-orbit" aria-hidden="true">✦</div>
+  <div class="community-orbit" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M8 11.5A5.5 5.5 0 0 1 13.5 6h21A5.5 5.5 0 0 1 40 11.5v15a5.5 5.5 0 0 1-5.5 5.5H23l-9.5 8v-8h0A5.5 5.5 0 0 1 8 26.5v-15Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 17h16M16 23h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="36.5" cy="36.5" r="5.5" fill="#10172b" stroke="#8f7aff" stroke-width="1.8"/><path d="M36.5 33.8v5.4M33.8 36.5h5.4" stroke="#b9a7ff" stroke-width="1.5" stroke-linecap="round"/></svg></div>
   <div class="community-copy"><span class="community-kicker">ARCO COMMUNITY · STUDENT SPACE</span><h2>سؤال داری؟ اینجا تنها نیستی.</h2><p>در انجمن دانش‌آموزی آرکو سؤال بپرس، به پرسش‌های بقیه جواب بده و با هم‌درس‌هات یاد بگیر. بدون ثبت‌نام و کاملاً رایگان برای استفاده.</p></div>
   <a class="community-open" href="./community/">ورود به انجمن <span>↗</span></a>
 </section>
@@ -2426,6 +2426,34 @@ if ('serviceWorker' in navigator) {
 @media(prefers-reduced-motion:reduce){
  #resourceTabs .tab.online-tab,#resourceTabs .tab.video-tab,
  #resourceTabs .tab .tab-neon-icon{transition:none!important}
+}
+</style>
+
+
+<style id="arco-community-neon-icon">
+/* ARCO community: translucent neon discussion icon */
+.community-launch{isolation:isolate}
+.community-orbit{
+ position:absolute;z-index:0;left:28px;top:50%;transform:translateY(-50%);
+ width:76px;height:76px;display:grid;place-items:center;border-radius:23px;
+ color:#6cecff;background:linear-gradient(145deg,#ffffff12,#8b78ff12);
+ border:1px solid #77dfff66;
+ box-shadow:0 0 0 5px #69dfff0a,0 0 24px #38dfff35,inset 0 1px #ffffff22;
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ pointer-events:none;transition:box-shadow .25s ease,transform .25s ease;
+}
+.community-orbit:before,.community-orbit:after{
+ content:"";position:absolute;border:1px solid #8e80ff38;border-radius:50%;inset:-8px;pointer-events:none
+}
+.community-orbit:after{inset:-15px;border-color:#52e3ff20}
+.community-orbit svg{width:43px;height:43px;filter:drop-shadow(0 0 7px #49dcff99)}
+.community-launch:hover .community-orbit{transform:translateY(-50%) scale(1.05);box-shadow:0 0 0 5px #69dfff12,0 0 32px #38dfff66,inset 0 1px #ffffff33}
+.community-copy{padding-left:105px}
+@media(max-width:650px){
+ .community-orbit{left:20px;top:20px;transform:none;width:56px;height:56px;border-radius:17px}
+ .community-orbit svg{width:34px;height:34px}
+ .community-launch:hover .community-orbit{transform:scale(1.04)}
+ .community-copy{padding-left:68px;min-height:58px}
 }
 </style>
 
