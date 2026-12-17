@@ -676,7 +676,14 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 .gpa-result small{display:block;color:#9daec6;font-size:9px;margin-top:3px}
 .gpa-footnote{font-size:10px;color:#9eacc2;line-height:1.9;margin-top:10px}
 @media(max-width:560px){.gpa-results{grid-template-columns:1fr}.gpa-result{display:flex;align-items:center;justify-content:space-between;text-align:right}.gpa-result strong{margin:0}.gpa-card{padding:14px}}
-.hero-next .hero-copy,.hero-next .hero-copy>*{opacity:1!important;visibility:visible!important;transform:none!important;}</style>
+.hero-next .hero-copy,.hero-next .hero-copy>*{opacity:1!important;visibility:visible!important;transform:none!important;}
+/* ARCO Community entry */
+.community-launch{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;margin:26px 0 34px;padding:25px 29px;border:1px solid #8065ff66;border-radius:22px;background:linear-gradient(112deg,#151b35 0%,#211744 55%,#102d40 100%);box-shadow:0 16px 48px #0005,0 0 35px #7655ff18}
+.community-launch:before{content:"";position:absolute;inset:auto auto -100px -50px;width:230px;height:230px;border:1px solid #65dfe455;border-radius:50%;box-shadow:0 0 0 24px #65dfe40b,0 0 0 52px #a58aff0a;pointer-events:none}
+.community-copy{position:relative;z-index:1}.community-kicker{font-size:10px;letter-spacing:1.6px;color:#8ce8ef;font-weight:800}.community-copy h2{margin:8px 0;font-size:clamp(20px,3vw,27px);color:#f4f1ff}.community-copy p{margin:0;max-width:680px;color:#b9c7dc;font-size:13px;line-height:2.1}
+.community-open{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;gap:12px;padding:13px 19px;border-radius:13px;background:linear-gradient(110deg,#8c5cff,#258ecb);color:white;font-weight:800;text-decoration:none;box-shadow:0 8px 26px #7958ff55;transition:.2s}.community-open:hover{transform:translateY(-3px);filter:brightness(1.12)}.community-open span{font-size:19px}
+@media(max-width:650px){.community-launch{align-items:flex-start;flex-direction:column;padding:21px}.community-open{width:100%;justify-content:center}}
+</style>
 </head>
 <body>
 
@@ -770,6 +777,11 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
   <div class="afp-feature afp-finals"><span class="afp-feature-icon">▣</span><span class="afp-feature-text"><b>بانک امتحانات نهایی</b><small>دسترسی به مجموعه آزمون‌های سال‌های گذشته</small></span></div>
  </div>
  <div class="afp-bottom"><span>🧬 زیست دهم · یازدهم · دوازدهم</span><span class="afp-tagline">یادگیری، تمرین و تسلط در ARCO</span></div>
+</section>
+<section class="community-launch" aria-label="انجمن پرسش و پاسخ ARCO">
+  <div class="community-orbit" aria-hidden="true">✦</div>
+  <div class="community-copy"><span class="community-kicker">ARCO COMMUNITY · STUDENT SPACE</span><h2>سؤال داری؟ اینجا تنها نیستی.</h2><p>در انجمن دانش‌آموزی آرکو سؤال بپرس، به پرسش‌های بقیه جواب بده و با هم‌درس‌هات یاد بگیر. بدون ثبت‌نام و کاملاً رایگان برای استفاده.</p></div>
+  <a class="community-open" href="./community/">ورود به انجمن <span>↗</span></a>
 </section>
 <div class="section-title"><div><h2>مسیر یادگیری زیست‌شناسی</h2><p>پایه تحصیلی موردنظرت را انتخاب کن</p></div></div>
 <section class="grade-grid">
