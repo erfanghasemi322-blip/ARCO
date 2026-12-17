@@ -2483,4 +2483,69 @@ if ('serviceWorker' in navigator) {
 
 </style>
 
+
+<style id="arco-cinematic-intro">
+#arcoIntro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#21134b 0%,#0b0b20 42%,#03040c 100%);color:#f7f5ff;opacity:1;visibility:visible;transition:opacity .72s ease,visibility .72s ease}
+#arcoIntro.arco-intro-out{opacity:0;visibility:hidden;pointer-events:none}
+#arcoIntro:before,#arcoIntro:after{content:"";position:absolute;width:min(82vw,720px);aspect-ratio:1;border:1px solid #8c69ff20;border-radius:50%;box-shadow:0 0 75px #7448ff16,inset 0 0 75px #7448ff0c;animation:arcoIntroOrbit 18s linear infinite}
+#arcoIntro:after{width:min(64vw,550px);border-color:#48dfff1b;animation-duration:13s;animation-direction:reverse}
+.arco-intro-stars{position:absolute;inset:0;opacity:.38;background-image:radial-gradient(1px 1px at 12% 22%,#fff 98%,transparent),radial-gradient(2px 2px at 78% 18%,#75dfff 98%,transparent),radial-gradient(1px 1px at 86% 72%,#fff 98%,transparent),radial-gradient(2px 2px at 23% 81%,#a88aff 98%,transparent),radial-gradient(1px 1px at 53% 12%,#fff 98%,transparent),radial-gradient(1px 1px at 66% 88%,#8c79ff 98%,transparent);background-size:100% 100%;animation:arcoIntroTwinkle 4s ease-in-out infinite alternate}
+.arco-intro-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px;width:min(92vw,560px)}
+.arco-intro-dna{width:clamp(112px,25vw,164px);height:clamp(112px,25vw,164px);margin-bottom:17px;filter:drop-shadow(0 0 12px #4edcff88) drop-shadow(0 0 28px #865cff66);animation:arcoIntroFloat 3.6s ease-in-out infinite}
+.arco-intro-dna svg{width:100%;height:100%;overflow:visible;animation:arcoIntroSpin 14s linear infinite;transform-origin:50% 50%}
+.arco-intro-dna .dna-main{fill:none;stroke:url(#arcoDnaGradient);stroke-width:4.2;stroke-linecap:round;stroke-dasharray:8 5;animation:arcoDnaFlow 2.8s linear infinite}
+.arco-intro-dna .dna-rung{stroke:#91eaff;stroke-width:2;stroke-linecap:round;opacity:.72;filter:drop-shadow(0 0 4px #54dcff)}
+.arco-intro-word{display:flex;direction:ltr;align-items:center;justify-content:center;gap:clamp(5px,2vw,13px);font-family:inherit;font-size:clamp(43px,11vw,72px);font-weight:900;letter-spacing:clamp(5px,2vw,12px);line-height:1.1;text-shadow:0 0 12px #a68affaa,0 0 35px #6848ff99}
+.arco-intro-word span{display:inline-block;opacity:0;transform:translateY(22px) scale(.8);background:linear-gradient(145deg,#fff 12%,#b8a2ff 48%,#55e4ff 92%);background-clip:text;-webkit-background-clip:text;color:transparent;animation:arcoIntroLetter .72s cubic-bezier(.2,.8,.2,1) forwards}
+.arco-intro-word span:nth-child(1){animation-delay:.12s}.arco-intro-word span:nth-child(2){animation-delay:.25s}.arco-intro-word span:nth-child(3){animation-delay:.38s}.arco-intro-word span:nth-child(4){animation-delay:.51s}
+.arco-intro-tagline{margin-top:13px;color:#d5d0f4;font-size:clamp(12px,3vw,15px);letter-spacing:.3px;text-shadow:0 0 14px #8a72ff66;opacity:0;animation:arcoIntroFade .8s ease .85s forwards}
+.arco-intro-loading{display:flex;align-items:center;gap:10px;margin-top:37px;color:#9da8ca;font-size:10px;letter-spacing:2px}
+.arco-intro-track{width:min(48vw,190px);height:3px;overflow:hidden;border-radius:9px;background:#ffffff18;box-shadow:0 0 12px #8a6aff22}
+.arco-intro-track:after{content:"";display:block;width:42%;height:100%;border-radius:9px;background:linear-gradient(90deg,#8c65ff,#52e4ff);box-shadow:0 0 12px #5bdfff;animation:arcoIntroProgress 1.65s ease-in-out infinite}
+.arco-intro-pulse{width:6px;height:6px;border-radius:50%;background:#65eaff;box-shadow:0 0 12px #65eaff;animation:arcoIntroPulse 1.2s ease-in-out infinite}
+@keyframes arcoIntroLetter{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes arcoIntroFade{to{opacity:1}}
+@keyframes arcoIntroSpin{to{transform:rotate(360deg)}}
+@keyframes arcoIntroOrbit{to{transform:rotate(360deg) scale(1.04)}}
+@keyframes arcoIntroFloat{50%{transform:translateY(-8px)}}
+@keyframes arcoIntroTwinkle{to{opacity:.72;transform:scale(1.025)}}
+@keyframes arcoDnaFlow{to{stroke-dashoffset:-52}}
+@keyframes arcoIntroProgress{0%{transform:translateX(-115%)}100%{transform:translateX(260%)}}
+@keyframes arcoIntroPulse{50%{opacity:.35;transform:scale(.72)}}
+@media(prefers-reduced-motion:reduce){#arcoIntro:before,#arcoIntro:after,.arco-intro-stars,.arco-intro-dna,.arco-intro-dna svg,.arco-intro-dna .dna-main,.arco-intro-word span,.arco-intro-tagline,.arco-intro-track:after,.arco-intro-pulse{animation:none!important}.arco-intro-word span,.arco-intro-tagline{opacity:1;transform:none}}
+</style>
+<div id="arcoIntro" role="status" aria-label="در حال آماده‌سازی آرکو">
+ <div class="arco-intro-stars" aria-hidden="true"></div>
+ <div class="arco-intro-content">
+  <div class="arco-intro-dna" aria-hidden="true">
+   <svg viewBox="0 0 160 160" role="presentation">
+    <defs><linearGradient id="arcoDnaGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a27aff"/><stop offset=".52" stop-color="#66cfff"/><stop offset="1" stop-color="#9a6cff"/></linearGradient></defs>
+    <path class="dna-main" d="M42 12 C132 35 28 58 118 80 S28 125 118 148"/>
+    <path class="dna-main" d="M118 12 C28 35 132 58 42 80 S132 125 42 148"/>
+    <g class="dna-rung"><path d="M53 17L107 17 M43 34L117 34 M45 52L115 52 M61 69L99 69 M61 91L99 91 M45 108L115 108 M43 126L117 126 M53 143L107 143"/></g>
+   </svg>
+  </div>
+  <div class="arco-intro-word" aria-label="ARCO"><span>A</span><span>R</span><span>C</span><span>O</span></div>
+  <div class="arco-intro-tagline">زیست‌شناسی، فراتر از کلاس درس</div>
+  <div class="arco-intro-loading"><span class="arco-intro-pulse"></span><span>در حال آماده‌سازی</span><span class="arco-intro-track"></span></div>
+ </div>
+</div>
+<script id="arco-cinematic-intro-controller">
+(function(){
+ const intro=document.getElementById('arcoIntro');
+ if(!intro)return;
+ let finished=false;
+ const started=Date.now();
+ function hide(){
+  if(finished)return;
+  finished=true;
+  const wait=Math.max(0,1650-(Date.now()-started));
+  setTimeout(function(){intro.classList.add('arco-intro-out');setTimeout(function(){intro.remove()},800)},wait);
+ }
+ if(document.readyState==='complete')hide();
+ else window.addEventListener('load',hide,{once:true});
+ setTimeout(hide,4300);
+})();
+</script>
+
 </body></html>
