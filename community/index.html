@@ -83,8 +83,9 @@
       <div class="formgrid">
         <div id="nameWrap" hidden><label class="label" for="displayName">نام نمایشی (یک نام مستعار هم می‌تونی انتخاب کنی)</label><input id="displayName" class="field" maxlength="40" placeholder="مثلاً زیست‌دوست"></div>
         <div><label class="label" for="email">ایمیل</label><input id="email" class="field" type="email" autocomplete="email" placeholder="name@example.com"></div>
-        <div><label class="label" for="password">رمز عبور</label><input id="password" class="field" type="password" autocomplete="current-password" minlength="8" placeholder="حداقل ۸ کاراکتر"></div>
-        <button id="authSubmit" class="btn">ورود</button>
+        <div id="otpWrap" hidden><label class="label" for="emailCode">کد ۶ رقمی ارسال‌شده به ایمیلت</label><input id="emailCode" class="field" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="مثلاً ۱۲۳۴۵۶"></div>
+        <button id="authSubmit" class="btn">ارسال کد ورود</button>
+        <button id="resendCode" class="btn secondary" hidden>ارسال دوباره کد</button>
         <button id="authSwitch" class="btn secondary">حساب کاربری نداری؟ ثبت‌نام کن</button>
         <div class="hint">برای حفظ حریم خصوصی، از نام مستعار استفاده کن و اطلاعات شخصی مثل شماره تلفن، نشانی یا رمز عبورت رو داخل سؤال‌ها ننویس.</div>
         <div id="authStatus" class="status" role="status"></div>
@@ -122,7 +123,7 @@
       const SUPABASE_KEY = 'sb_publishable_cR0S1yDQe9QU8-kvh8MoqA_LBmtLS_E';
       const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       const $ = (id) => document.getElementById(id);
-      const state = { user:null, profileName:'', questions:[], answerCounts:{}, authMode:'login', activeQuestion:null };
+      const state = { user:null, profileName:'', questions:[], answerCounts:{}, authMode:'login', pendingEmail:'', pendingName:'', codeSent:false, activeQuestion:null };
       const faDate = (value) => new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(new Date(value));
       const safe = (value='') => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       const initials = (name='؟') => [...name.trim()][0] || '؟';
@@ -212,37 +213,56 @@
         alert(error?(error.code==='23505'?'این مورد رو قبلاً گزارش کرده‌ای.':'ثبت گزارش انجام نشد.'):'گزارشت ثبت شد. ممنون که به امن موندن انجمن کمک می‌کنی.');
       }
 
-      function openAuth(){state.authMode='login';syncAuthMode();status('authStatus','');show('authModal');}
+      function openAuth(){state.authMode='login';state.codeSent=false;state.pendingEmail='';$('email').disabled=false;$('emailCode').value='';syncAuthMode();status('authStatus','');show('authModal');}
       function syncAuthMode(){
         const signup=state.authMode==='signup';
         $('authTitle').textContent=signup?'ساخت حساب دانش‌آموزی':'ورود به انجمن';
-        $('nameWrap').hidden=!signup;
-        $('authSubmit').textContent=signup?'ثبت‌نام':'ورود';
-        $('authSwitch').textContent=signup?'قبلاً حساب ساختی؟ وارد شو':'حساب کاربری نداری؟ ثبت‌نام کن';
-        $('password').autocomplete=signup?'new-password':'current-password';
+        $('nameWrap').hidden=!signup || state.codeSent;
+        $('email').disabled=state.codeSent;
+        $('otpWrap').hidden=!state.codeSent;
+        $('authSubmit').textContent=state.codeSent?'تأیید کد و ورود':(signup?'ارسال کد ثبت‌نام':'ارسال کد ورود');
+        $('authSwitch').hidden=state.codeSent;
+        $('resendCode').hidden=!state.codeSent;
       }
 
-      $('authSwitch').addEventListener('click',()=>{state.authMode=state.authMode==='login'?'signup':'login';syncAuthMode();status('authStatus','');});
-      $('authBtn').addEventListener('click',openAuth);
-      $('logoutBtn').addEventListener('click',async()=>{await client.auth.signOut();});
-      $('authSubmit').addEventListener('click',async()=>{
-        const email=$('email').value.trim(),password=$('password').value;
-        if(!email||password.length<8){status('authStatus','ایمیل و رمز عبور معتبر وارد کن.','error');return;}
-        $('authSubmit').disabled=true;status('authStatus','در حال بررسی…');
-        if(state.authMode==='signup'){
-          const name=$('displayName').value.trim();
-          if(name.length<2){status('authStatus','یک نام نمایشی حداقل دوحرفی وارد کن.','error');$('authSubmit').disabled=false;return;}
-          const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name}}});
-          if(error)status('authStatus','ثبت‌نام انجام نشد: '+error.message,'error');
-          else if(data.session) {status('authStatus','حساب ساخته شد. خوش اومدی!','ok');hide('authModal');}
-          else status('authStatus','حساب ساخته شد. اگر تأیید ایمیل فعال باشد، لینک تأیید را از ایمیلت باز کن؛ سپس وارد شو.','ok');
-        }else{
-          const {error}=await client.auth.signInWithPassword({email,password});
-          if(error)status('authStatus','ورود انجام نشد. ایمیل و رمز عبور رو بررسی کن.','error');
-          else{status('authStatus','خوش اومدی!','ok');hide('authModal');}
+      async function sendEmailCode(){
+        const email=$('email').value.trim();
+        const signup=state.authMode==='signup';
+        const name=$('displayName').value.trim();
+        if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){status('authStatus','یک آدرس ایمیل معتبر وارد کن.','error');return;}
+        if(signup&&name.length<2){status('authStatus','یک نام نمایشی حداقل دوحرفی وارد کن.','error');return;}
+        $('authSubmit').disabled=true;$('resendCode').disabled=true;status('authStatus','در حال ارسال کد به ایمیلت…');
+        const options=signup?{shouldCreateUser:true,data:{display_name:name}}:{shouldCreateUser:false};
+        const {error}=await client.auth.signInWithOtp({email,options});
+        if(error){status('authStatus','ارسال کد انجام نشد: '+error.message,'error');}
+        else{
+          state.pendingEmail=email;state.pendingName=name;state.codeSent=true;
+          syncAuthMode();status('authStatus','کد ۶ رقمی ارسال شد. پوشه‌های Inbox و Spam ایمیلت رو بررسی کن.','ok');
+          $('emailCode').focus();
+        }
+        $('authSubmit').disabled=false;$('resendCode').disabled=false;
+      }
+
+      async function verifyEmailCode(){
+        const token=$('emailCode').value.trim();
+        if(!/^\\d{6}$/.test(token)){status('authStatus','کد باید دقیقاً ۶ رقم باشد.','error');return;}
+        $('authSubmit').disabled=true;status('authStatus','در حال بررسی کد…');
+        const {error}=await client.auth.verifyOtp({email:state.pendingEmail,token,type:'email'});
+        if(error){status('authStatus','کد معتبر نیست یا زمانش تمام شده؛ دوباره بررسی کن.','error');}
+        else{
+          if(state.pendingName) await client.auth.updateUser({data:{display_name:state.pendingName}});
+          status('authStatus','ورود با موفقیت انجام شد. خوش اومدی!','ok');
+          hide('authModal');state.codeSent=false;state.pendingEmail='';state.pendingName='';
+          $('email').disabled=false;$('emailCode').value='';
         }
         $('authSubmit').disabled=false;
-      });
+      }
+
+      $('authSwitch').addEventListener('click',()=>{state.authMode=state.authMode==='login'?'signup':'login';state.codeSent=false;state.pendingEmail='';$('email').disabled=false;$('emailCode').value='';syncAuthMode();status('authStatus','');});
+      $('authBtn').addEventListener('click',openAuth);
+      $('logoutBtn').addEventListener('click',async()=>{await client.auth.signOut();});
+      $('authSubmit').addEventListener('click',()=>state.codeSent?verifyEmailCode():sendEmailCode());
+      $('resendCode').addEventListener('click',sendEmailCode);
 
       $('askBtn').addEventListener('click',()=>{if(!state.user){openAuth();return;}status('askStatus','');show('askModal');});
       $('askForm').addEventListener('submit',async e=>{
