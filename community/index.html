@@ -287,6 +287,7 @@
 
       setAuthMode('signin');
       loadQuestions();
+      if (new URLSearchParams(location.search).get('auth') === '1') openAuth();
     })();
   </script>
 </body>
