@@ -105,6 +105,7 @@
         <div id="communityNameWrap"><label class="label" for="communityDisplayName">نام نمایشی</label><input id="communityDisplayName" class="field" maxlength="30" placeholder="نامی که در انجمن دیده می‌شود"></div>
         <div><label class="label" for="communityEmail">ایمیل</label><input id="communityEmail" class="field" type="email" autocomplete="email" required placeholder="name@example.com"></div>
         <div><label class="label" for="communityPassword">رمز عبور</label><input id="communityPassword" class="field" type="password" minlength="8" maxlength="72" autocomplete="current-password" required placeholder="حداقل ۸ کاراکتر"></div>
+        <button id="communityGoogleBtn" class="btn" type="button">🌐 ورود با گوگل</button>
         <button id="communityAuthSubmit" class="btn" type="submit">ورود</button>
         <button id="communityAuthToggle" class="btn secondary" type="button">ساخت حساب جدید</button>
         <button id="communityResetBtn" class="btn secondary" type="button">فراموشی رمز عبور</button>
@@ -245,6 +246,11 @@
       $('subjectFilter').addEventListener('change',renderFeed);
       $('browseBtn').addEventListener('click',()=>$('questionsSection').scrollIntoView({behavior:'smooth'}));
       $('communityAuthBtn').addEventListener('click',async()=>{const {data}=await client.auth.getUser();if(data.user){const {error}=await client.auth.signOut();if(error){openAuth();authStatus('خروج انجام نشد. دوباره تلاش کن.','error');}else{await refreshCommunityUser(null);}}else{setAuthMode('signin');openAuth();}});
+      $('communityGoogleBtn').addEventListener('click',async()=>{
+        const btn=$('communityGoogleBtn');btn.disabled=true;
+        const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});
+        btn.disabled=false;if(error)authStatus('ورود با گوگل انجام نشد: '+error.message,'error');
+      });
       $('communityAuthToggle').addEventListener('click',()=>setAuthMode(authMode==='signin'?'signup':'signin'));
       $('communityAuthForm').addEventListener('submit',async e=>{
         e.preventDefault();
