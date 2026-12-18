@@ -70,7 +70,7 @@ function questionMarkup(n){
 function dashboard(){
  app.innerHTML=`<section class="hero"><span class="kicker">TEACHER DASHBOARD</span><h1>داشبورد معلم</h1><p>آزمون جدید بسازید و کارنامه دانش‌آموزان را مدیریت کنید.</p><div class="actions"><button class="btn secondary" id="logout">خروج از پنل</button></div></section>
  <section class="panel"><div class="panel-head"><div><span class="kicker">NEW EXAM</span><h2>ساخت آزمون جدید</h2></div><span class="muted">تا ۱۰۰ سؤال در هر آزمون</span></div>
- <div class="grid"><label class="field"><span>عنوان آزمون</span><input id="exam-title" maxlength="120" placeholder="مثلاً آزمون فصل اول زیست دهم"></label><label class="field"><span>مدت آزمون به دقیقه (اختیاری، صفر یعنی بدون محدودیت)</span><input id="exam-duration" type="number" min="0" max="600" value="0"></label></div>
+ <label class="field"><span>عنوان آزمون</span><input id="exam-title" maxlength="120" placeholder="مثلاً آزمون فصل اول زیست دهم"></label>
  <label class="field"><span>توضیحات (اختیاری)</span><textarea id="exam-description" maxlength="1000" placeholder="توضیح کوتاه برای دانش‌آموزان..."></textarea></label>
  <div class="panel-head"><h3>سؤال‌ها</h3><span class="muted" id="q-count">۱ سؤال</span></div><div id="questions">${questionMarkup(1)}</div>
  <div class="actions"><button class="btn secondary" id="add-q">+ افزودن سؤال</button><button class="btn" id="save-exam">ساخت آزمون و دریافت لینک</button></div><div id="create-msg"></div><div id="share-result"></div></section>
@@ -86,10 +86,10 @@ function dashboard(){
 function updateQCount(){const n=document.querySelectorAll("[data-question]").length;document.getElementById("q-count").textContent=n+" سؤال";}
 function renumber(){document.querySelectorAll("[data-question]").forEach((q,i)=>q.querySelector(".question-head b").textContent="سؤال "+(i+1));updateQCount();}
 async function createExam(){
- const title=document.getElementById("exam-title").value.trim(), duration=Number(document.getElementById("exam-duration").value||0);
+ const title=document.getElementById("exam-title").value.trim();
  const questions=[...document.querySelectorAll("[data-question]")].map(q=>({prompt:q.querySelector(".q-prompt").value,options:[...q.querySelectorAll(".q-option")].map(x=>x.value),correctIndex:Number(q.querySelector(".q-correct").value),explanation:q.querySelector(".q-explanation").value}));
  try{document.getElementById("save-exam").disabled=true;
- const d=await api("create_exam",{title,description:document.getElementById("exam-description").value,durationMinutes:duration,questions});
+ const d=await api("create_exam",{title,description:document.getElementById("exam-description").value,durationMinutes:0,questions});
  document.getElementById("share-result").innerHTML=`<div class="share-box"><strong>آزمون ساخته شد! کد و لینک را برای دانش‌آموزان بفرستید.</strong><p>کد ورود آزمون</p><code>${esc(d.accessCode)}</code><p>لینک اختصاصی</p><code>${esc(d.link)}</code><div class="actions"><button class="btn" id="copy-share">کپی لینک آزمون</button><button class="btn secondary" id="copy-code">کپی کد آزمون</button></div><p class="muted">کد آزمون را جدا از لینک برای دانش‌آموزان ارسال کنید. این کد پس از ساخت فقط همین‌جا نمایش داده می‌شود.</p></div>`;
  document.getElementById("copy-share").onclick=()=>navigator.clipboard.writeText(d.link).then(()=>message("create-msg","لینک کپی شد.","success")).catch(()=>message("create-msg","کپی خودکار ممکن نشد؛ لینک را دستی کپی کنید."));
  document.getElementById("copy-code").onclick=()=>navigator.clipboard.writeText(d.accessCode).then(()=>message("create-msg","کد کپی شد.","success"));
