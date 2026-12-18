@@ -2302,7 +2302,7 @@ if ('serviceWorker' in navigator) {
  if(!root)return;
  const nativeApp=!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform());
  const appLaunch=new URLSearchParams(location.search).get('source')==='app';
- if(!nativeApp&&!appLaunch)return;
+ return; // معرفی اولیه در نسخه اندروید غیرفعال شد.
  root.classList.add('is-open');root.setAttribute('aria-hidden','false');
  document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
  const slides=[...root.querySelectorAll('[data-intro-slide]')],dots=[...root.querySelectorAll('.arco-intro-dot')];
