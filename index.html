@@ -1983,7 +1983,7 @@ function render(){
 };
 const arr=kind==="کتاب"&&officialTextbooks[grade]?[officialTextbooks[grade]]:resources.filter(x=>x.grade===grade&&x.kind===kind);
  $("countLabel").textContent=arr.length+(kind==="فیلم"?" فیلم آموزشی":" منبع");
- if(kind==="فیلم"){$("countLabel").textContent="آرشیو ویدئوها";$("resourceList").innerHTML='<div class="video-library-intro"><span class="video-library-icon">▶</span><div><span class="edu-kicker">ARCO · VIDEO ACADEMY</span><h3>فیلم‌های آموزشی زیست '+grade+'</h3><p>ویدئوهای آموزشی این پایه به‌زودی در همین بخش قرار می‌گیرند.</p></div></div><div class="written-empty video-empty"><span class="written-empty-icon">🎬</span><strong>آرشیو ویدئوها</strong><p>هنوز ویدئویی برای این پایه منتشر نشده است.</p></div>';return}
+
  if(!arr.length){
   if(kind==="فیلم"){$("resourceList").innerHTML='<div class="video-library-intro"><span class="video-library-icon">▶</span><div><span class="edu-kicker">ARCO · VIDEO ACADEMY</span><h3>آکادمی فیلم‌های آموزشی زیست '+grade+'</h3><p>آموزش تصویری فصل‌ها و گفتارهای کتاب، با آرشیو اختصاصی همین پایه.</p></div></div><div class="written-empty video-empty"><span class="written-empty-icon">🎬</span><strong>استودیو آموزشی این پایه آماده است</strong><p>به‌زودی ویدئوهای آموزشی مرتبط با زیست '+grade+' در این قسمت قرار می‌گیرند.</p><span class="written-empty-note">هنوز فیلمی به این آرشیو اضافه نشده است</span></div>';return}
   $("resourceList").innerHTML='<div class="empty">این قفسه فعلاً خالی است 🌱<br>به‌زودی منابع این بخش اینجا قرار می‌گیرند.</div>';return
@@ -2030,7 +2030,10 @@ $("gradeConvert").addEventListener("click",()=>{const score=Number($("gradeScore
 
 
 
-load();render();
+load();
+const farahmandniaVideo={grade:"دوازدهم",kind:"فیلم",title:"نکته و تست استاد فرهمندنیا",url:"https://www.aparat.com/v/xjgrwlu",sourceLabel:"فیلم آموزشی زیست دوازدهم"};
+if(!resources.some(x=>x.grade===farahmandniaVideo.grade&&x.kind===farahmandniaVideo.kind&&x.url===farahmandniaVideo.url)){resources.push(farahmandniaVideo);persist()}
+render();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
