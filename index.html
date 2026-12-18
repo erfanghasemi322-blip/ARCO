@@ -809,7 +809,7 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 </section>
 <section class="workspace" id="learning">
 <div class="main-panel"><div class="resource-head"><h3 id="gradeTitle">زیست دهم</h3><span id="countLabel">۰ منبع</span></div>
-<div class="tabs" id="resourceTabs"><button class="tab active" data-kind="کتاب">کتاب درسی PDF</button><button class="tab" data-kind="آموزشی">کمک آموزشی</button><button class="tab" data-kind="تستی">آزمون تستی</button><button class="tab" data-kind="تشریحی">آزمون تشریحی</button><button class="tab online-tab" data-kind="آنلاین"><span class="tab-neon-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M8 9h8M8 13h4"/></svg></span><span>آزمون آنلاین</span></button><button class="tab video-tab" data-kind="فیلم"><span class="tab-neon-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg></span><span>فیلم‌های آموزشی</span></button></div>
+<div class="tabs" id="resourceTabs"><button class="tab active" data-kind="کتاب">کتاب درسی PDF</button><button class="tab" data-kind="آموزشی">کمک آموزشی</button><button class="tab" data-kind="تستی">آزمون تستی</button><button class="tab" data-kind="تشریحی">آزمون تشریحی</button><button class="tab online-tab" data-kind="آنلاین"><span class="tab-neon-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M8 9h8M8 13h4"/></svg></span><span>آزمون سالیانه ARCO</span></button><button class="tab video-tab" data-kind="فیلم"><span class="tab-neon-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg></span><span>فیلم‌های آموزشی</span></button></div>
 <div id="resourceList" class="resource-list"></div>
 </div>
 </section>
@@ -1846,9 +1846,9 @@ function render(){
  $("gradeTitle").textContent="زیست "+grade;
  $("resourceList").innerHTML="";
  if(kind==="آنلاین"){
-  $("countLabel").textContent="آزمون ویژه ۲۵ آذر · ۲۵ سؤال · ۳۰ دقیقه";
+  $("countLabel").textContent="آزمون سالیانه ARCO · ۲۵ سؤال · ۳۰ دقیقه";
   const wrap=document.createElement("section");wrap.className="online-exam-hub";
-  wrap.innerHTML='<div class="online-exam-head"><span class="online-exam-kicker">ARCO · 25 AZAR</span><span class="online-exam-status"><i></i> آزمون ویژه</span></div><div class="online-exam-main"><div class="online-exam-copy"><h3>آزمون آنلاین زیست '+grade+'</h3><p>۲۵ سؤال چهارگزینه‌ای · زمان آزمون ۳۰ دقیقه · درصد و کارنامه تحلیلی بلافاصله پس از پایان</p></div></div><div id="arcoOnlineExamApp" data-grade="'+grade+'"></div>';
+  wrap.innerHTML='<div class="online-exam-head"><span class="online-exam-kicker">ARCO · ANNUAL BIOLOGY EXAM</span><span class="online-exam-status"><i></i> آزمون ویژه</span></div><div class="online-exam-main"><div class="online-exam-copy"><h3>آزمون سالیانه زیست '+grade+'</h3><p>۲۵ سؤال چهارگزینه‌ای · زمان آزمون ۳۰ دقیقه · درصد و کارنامه تحلیلی بلافاصله پس از پایان</p></div></div><div id="arcoOnlineExamApp" data-grade="'+grade+'"></div>';
   $("resourceList").append(wrap);if(typeof window.mountArcoOnlineExam==="function")window.mountArcoOnlineExam();return;
  }
  if(kind==="آموزشی"){
