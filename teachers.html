@@ -58,6 +58,8 @@ async function teacherAuth(action){
  const code=document.getElementById("teacher-code").value;
  if(!/^\d{10}$/.test(code)){message("auth-msg","کد باید دقیقاً ۱۰ رقم باشد.");return;}
  try{const b=document.getElementById(action==="create_teacher"?"create-teacher":"login-teacher");b.disabled=true;
+ const teacherName=document.getElementById("teacher-name").value.trim();
+ if(action==="create_teacher" && teacherName.length<2){message("auth-msg","نام و نام خانوادگی معلم را وارد کنید.");return;}
  const d=await api(action,{code,...(action==="create_teacher"?{teacherName}:{})},false);token=d.token;localStorage.setItem(KEY,token);localStorage.setItem("arco_teacher_name",d.teacherName||"");dashboard();
  }catch(e){message("auth-msg",e.message);}finally{document.querySelectorAll(".auth-card button").forEach(x=>x.disabled=false);}
 }
