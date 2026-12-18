@@ -34,7 +34,7 @@ const examId=new URLSearchParams(location.search).get("exam");
 let token=localStorage.getItem(KEY)||"", draftCount=0, activeExam=null, examQuestions=[];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function api(action,data={},auth=true){
- const headers={"Content-Type":"application/json"};
+ const headers={"Content-Type":"application/json","apikey":"sb_publishable_cR0S1yDQe9QU8-kvh8MoqA_LBmtLS_E"};
  if(auth&&token)headers.Authorization="Bearer "+token;
  const r=await fetch(API,{method:"POST",headers,body:JSON.stringify({action,...data})});
  const d=await r.json().catch(()=>({error:"پاسخ سرور قابل خواندن نیست."}));
