@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>پنل معلمان | ARCO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070a17;--panel:#11182d;--panel2:#171d38;--line:#37365e;--text:#f4f3ff;--muted:#a9aac8;--violet:#a58aff;--cyan:#54dce7;--green:#65d9b2;--red:#ff829d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#4c318044,transparent 35%),radial-gradient(ellipse at 90% 25%,#087e9140,transparent 32%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}
+a{color:inherit}.wrap{max-width:1000px;margin:auto;padding:20px 15px 55px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 17px;border:1px solid #ffffff20;border-radius:18px;background:#0d1125d9;backdrop-filter:blur(16px);margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#a58aff,#3fcfe2);font-size:23px;box-shadow:0 0 25px #8f6aff66}.brand b{font-size:21px;letter-spacing:3px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:0}
+.btn,button{font:inherit;cursor:pointer}.btn{border:0;border-radius:11px;padding:11px 16px;color:#fff;background:linear-gradient(105deg,#7854c8,#16899a);font-weight:800}.btn.secondary{background:#1b2440;border:1px solid #44466e;color:#e5e3ff}.btn.danger{background:#51263e;border:1px solid #8e4263}.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero,.panel,.auth-card{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#141a32f2,#0c1427f2);box-shadow:0 18px 50px #0005}.hero{padding:27px;margin-bottom:16px}.kicker{color:var(--cyan);font-size:10px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(25px,4vw,36px);margin:8px 0}.hero p{color:var(--muted);line-height:2;font-size:13px;margin:0}
+.auth-card{max-width:520px;margin:30px auto;padding:24px}.auth-card h2{margin:5px 0 8px}.muted{color:var(--muted);font-size:12px;line-height:2}.field{display:block;margin:13px 0}.field span{display:block;color:#c9c8e3;font-size:12px;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid #41456c;background:#090f20;color:#fff;border-radius:11px;padding:12px;outline:none;font:inherit}.field textarea{min-height:78px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #54dce71a}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.notice{padding:12px 14px;border:1px solid #7864b8;border-radius:12px;background:#a58aff12;color:#d9d0ff;font-size:11px;line-height:2;margin:13px 0}.error{color:#ff9caf;font-size:12px;margin-top:10px}.success{color:var(--green);font-size:12px;margin-top:10px}.hidden{display:none!important}
+.panel{padding:20px;margin:16px 0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel h2,.panel h3{margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.question-card,.exam-card,.result-card{padding:15px;border:1px solid #353d60;border-radius:15px;background:#0d1529;margin:11px 0}.question-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.question-head b{color:#c4b5ff}.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.option-grid input{width:100%;min-width:0;border:1px solid #343d5e;border-radius:9px;background:#080f20;color:white;padding:10px;font:inherit;font-size:12px}.question-card .field{margin:9px 0}.question-card textarea{min-height:65px}.exam-card{display:flex;align-items:center;justify-content:space-between;gap:12px}.exam-card p{color:var(--muted);font-size:11px;margin:5px 0 0}.exam-actions{display:flex;gap:7px;flex-wrap:wrap}.exam-actions button{font-size:11px;padding:8px 11px}.share-box{padding:16px;border:1px solid #4d9b9f;border-radius:15px;background:#0b252e;margin:14px 0;overflow-wrap:anywhere}.share-box strong{color:#8ef0e5}.share-box code{direction:ltr;display:block;text-align:left;color:#fff;padding:8px 0;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:11px 8px;border-bottom:1px solid #303956;text-align:right}th{color:#a9dfe5;font-weight:700}.score{color:var(--green);font-weight:900}.student-q{padding:16px;border:1px solid #384061;border-radius:15px;background:#0d1529;margin:12px 0}.student-q h3{font-size:14px;line-height:2;margin:0 0 10px}.student-option{display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid #2e3858;border-radius:10px;margin:7px 0;font-size:12px;cursor:pointer}.student-option:has(input:checked){border-color:var(--violet);background:#a58aff18}.student-option input{accent-color:#a58aff;margin-top:4px}.result-hero{text-align:center;padding:26px}.result-hero .big{font-size:42px;font-weight:900;color:var(--green)}
+.footer{text-align:center;color:#777e9f;font-size:10px;margin-top:35px}
+@media(max-width:620px){.wrap{padding:12px 10px 40px}.top{padding:11px}.brand b{font-size:18px}.hero{padding:20px}.auth-card,.panel{padding:16px}.grid{grid-template-columns:1fr}.exam-card{align-items:flex-start;flex-direction:column}.exam-actions{width:100%}.exam-actions button{flex:1}.option-grid{grid-template-columns:1fr}.panel-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">🧬</div><div><b>ARCO</b><small>پنل اختصاصی معلمان</small></div></div><a class="btn secondary" href="./index.html">بازگشت به سایت</a></header>
+<main id="app"><section class="hero"><span class="kicker">ARCO TEACHER SPACE</span><h1>پنل معلمان</h1><p>آزمون بسازید، لینک اختصاصی را با دانش‌آموزان به اشتراک بگذارید و نتایج را یک‌جا ببینید.</p></section><div class="auth-card">در حال بارگذاری…</div></main>
+<div class="footer">ARCO Biology · سامانه آزمون آنلاین</div>
+</div>
+<script>
+(()=> {
+const API="https://addyhdpnbgmoderqlrka.supabase.co/functions/v1/arco-teacher-portal";
+const KEY="arco_teacher_session_v1";
+const app=document.getElementById("app");
+const examId=new URLSearchParams(location.search).get("exam");
+let token=localStorage.getItem(KEY)||"", draftCount=0, activeExam=null, examQuestions=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(action,data={},auth=true){
+ const headers={"Content-Type":"application/json"};
+ if(auth&&token)headers.Authorization="Bearer "+token;
+ const r=await fetch(API,{method:"POST",headers,body:JSON.stringify({action,...data})});
+ const d=await r.json().catch(()=>({error:"پاسخ سرور قابل خواندن نیست."}));
+ if(!r.ok)throw new Error(d.error||"ارتباط با سرور برقرار نشد.");
+ return d;
+}
+function message(id,text,type="error"){const el=document.getElementById(id);if(el){el.textContent=text;el.className=type;}}
+function authScreen(){
+ app.innerHTML=`<section class="hero"><span class="kicker">ARCO TEACHER SPACE</span><h1>پنل معلمان</h1><p>با یک کد ۱۰ رقمی، پنل اختصاصی خودتان را بسازید و آزمون‌هایتان را مدیریت کنید.</p></section>
+ <section class="auth-card"><h2>ورود یا ساخت پنل</h2><p class="muted">اگر برای اولین بار وارد می‌شوید، کد دلخواه ۱۰ رقمی خود را ثبت کنید. دفعات بعد با همان کد وارد شوید.</p>
+ <div class="notice">کد شما کلید ورود به پنل و نتایج دانش‌آموزان است. آن را در جای امن نگه دارید و با دیگران به اشتراک نگذارید. در صورت فراموشی، بازیابی خودکار وجود ندارد.</div>
+ <label class="field"><span>کد اختصاصی ۱۰ رقمی</span><input id="teacher-code" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="مثلاً 1738363990"></label>
+ <div class="actions"><button class="btn" id="create-teacher">ساخت پنل جدید</button><button class="btn secondary" id="login-teacher">ورود به پنل</button></div><div id="auth-msg"></div></section>`;
+ const input=document.getElementById("teacher-code");
+ input.addEventListener("input",()=>input.value=input.value.replace(/\D/g,"").slice(0,10));
+ document.getElementById("create-teacher").onclick=()=>teacherAuth("create_teacher");
+ document.getElementById("login-teacher").onclick=()=>teacherAuth("login_teacher");
+}
+async function teacherAuth(action){
+ const code=document.getElementById("teacher-code").value;
+ if(!/^\d{10}$/.test(code)){message("auth-msg","کد باید دقیقاً ۱۰ رقم باشد.");return;}
+ try{const b=document.getElementById(action==="create_teacher"?"create-teacher":"login-teacher");b.disabled=true;
+ const d=await api(action,{code},false);token=d.token;localStorage.setItem(KEY,token);dashboard();
+ }catch(e){message("auth-msg",e.message);}finally{document.querySelectorAll(".auth-card button").forEach(x=>x.disabled=false);}
+}
+function questionMarkup(n){
+ return `<div class="question-card" data-question><div class="question-head"><b>سؤال ${n}</b><button type="button" class="btn danger remove-q">حذف سؤال</button></div>
+ <label class="field"><span>متن سؤال</span><textarea class="q-prompt" placeholder="متن سؤال را بنویسید..."></textarea></label>
+ <div class="option-grid">${[1,2,3,4].map((x)=>`<input class="q-option" placeholder="گزینه ${x}">`).join("")}</div>
+ <label class="field"><span>پاسخ صحیح</span><select class="q-correct"><option value="0">گزینه ۱</option><option value="1">گزینه ۲</option><option value="2">گزینه ۳</option><option value="3">گزینه ۴</option></select></label>
+ <label class="field"><span>توضیح پاسخ (اختیاری)</span><textarea class="q-explanation" placeholder="توضیح کوتاه پاسخ صحیح..."></textarea></label></div>`;
+}
+function dashboard(){
+ app.innerHTML=`<section class="hero"><span class="kicker">TEACHER DASHBOARD</span><h1>داشبورد معلم</h1><p>آزمون جدید بسازید و کارنامه دانش‌آموزان را مدیریت کنید.</p><div class="actions"><button class="btn secondary" id="logout">خروج از پنل</button></div></section>
+ <section class="panel"><div class="panel-head"><div><span class="kicker">NEW EXAM</span><h2>ساخت آزمون جدید</h2></div><span class="muted">تا ۱۰۰ سؤال در هر آزمون</span></div>
+ <div class="grid"><label class="field"><span>عنوان آزمون</span><input id="exam-title" maxlength="120" placeholder="مثلاً آزمون فصل اول زیست دهم"></label><label class="field"><span>مدت آزمون به دقیقه (اختیاری، صفر یعنی بدون محدودیت)</span><input id="exam-duration" type="number" min="0" max="600" value="0"></label></div>
+ <label class="field"><span>توضیحات (اختیاری)</span><textarea id="exam-description" maxlength="1000" placeholder="توضیح کوتاه برای دانش‌آموزان..."></textarea></label>
+ <div class="panel-head"><h3>سؤال‌ها</h3><span class="muted" id="q-count">۱ سؤال</span></div><div id="questions">${questionMarkup(1)}</div>
+ <div class="actions"><button class="btn secondary" id="add-q">+ افزودن سؤال</button><button class="btn" id="save-exam">ساخت آزمون و دریافت لینک</button></div><div id="create-msg"></div><div id="share-result"></div></section>
+ <section class="panel"><div class="panel-head"><div><span class="kicker">MY EXAMS</span><h2>آزمون‌های من</h2></div><button class="btn secondary" id="refresh-exams">بروزرسانی</button></div><div id="exam-list" class="muted">در حال دریافت آزمون‌ها…</div></section>
+ <section id="results-panel" class="panel hidden"></section>`;
+ document.getElementById("logout").onclick=logout;
+ document.getElementById("add-q").onclick=()=>{const box=document.getElementById("questions");if(box.children.length>=100)return;box.insertAdjacentHTML("beforeend",questionMarkup(box.children.length+1));updateQCount();};
+ document.getElementById("questions").addEventListener("click",e=>{if(e.target.classList.contains("remove-q")){if(document.querySelectorAll("[data-question]").length<=1)return; e.target.closest("[data-question]").remove();renumber();}});
+ document.getElementById("save-exam").onclick=createExam;
+ document.getElementById("refresh-exams").onclick=loadExams;
+ loadExams();
+}
+function updateQCount(){const n=document.querySelectorAll("[data-question]").length;document.getElementById("q-count").textContent=n+" سؤال";}
+function renumber(){document.querySelectorAll("[data-question]").forEach((q,i)=>q.querySelector(".question-head b").textContent="سؤال "+(i+1));updateQCount();}
+async function createExam(){
+ const title=document.getElementById("exam-title").value.trim(), duration=Number(document.getElementById("exam-duration").value||0);
+ const questions=[...document.querySelectorAll("[data-question]")].map(q=>({prompt:q.querySelector(".q-prompt").value,options:[...q.querySelectorAll(".q-option")].map(x=>x.value),correctIndex:Number(q.querySelector(".q-correct").value),explanation:q.querySelector(".q-explanation").value}));
+ try{document.getElementById("save-exam").disabled=true;
+ const d=await api("create_exam",{title,description:document.getElementById("exam-description").value,durationMinutes:duration,questions});
+ document.getElementById("share-result").innerHTML=`<div class="share-box"><strong>آزمون ساخته شد! کد و لینک را برای دانش‌آموزان بفرستید.</strong><p>کد ورود آزمون</p><code>${esc(d.accessCode)}</code><p>لینک اختصاصی</p><code>${esc(d.link)}</code><div class="actions"><button class="btn" id="copy-share">کپی لینک آزمون</button><button class="btn secondary" id="copy-code">کپی کد آزمون</button></div><p class="muted">کد آزمون را جدا از لینک برای دانش‌آموزان ارسال کنید. این کد پس از ساخت فقط همین‌جا نمایش داده می‌شود.</p></div>`;
+ document.getElementById("copy-share").onclick=()=>navigator.clipboard.writeText(d.link).then(()=>message("create-msg","لینک کپی شد.","success")).catch(()=>message("create-msg","کپی خودکار ممکن نشد؛ لینک را دستی کپی کنید."));
+ document.getElementById("copy-code").onclick=()=>navigator.clipboard.writeText(d.accessCode).then(()=>message("create-msg","کد کپی شد.","success"));
+ message("create-msg","آزمون با موفقیت ذخیره شد.","success");loadExams();
+ }catch(e){message("create-msg",e.message);}finally{document.getElementById("save-exam").disabled=false;}
+}
+async function loadExams(){
+ const el=document.getElementById("exam-list");if(!el)return;el.textContent="در حال دریافت…";
+ try{const d=await api("list_exams");if(!d.exams.length){el.innerHTML='<div class="notice">هنوز آزمونی نساخته‌اید. اولین آزمون را از فرم بالا ایجاد کنید.</div>';return;}
+ el.innerHTML=d.exams.map(x=>`<div class="exam-card"><div><b>${esc(x.title)}</b><p>${x.question_count} سؤال · ${x.duration_minutes?x.duration_minutes+" دقیقه":"بدون محدودیت زمانی"} · ${new Date(x.created_at).toLocaleDateString("fa-IR")}</p></div><div class="exam-actions"><button class="btn secondary" data-results="${x.id}">مشاهده نتایج</button><button class="btn secondary" data-copy="${x.id}">کپی لینک</button></div></div>`).join("");
+ el.querySelectorAll("[data-results]").forEach(b=>b.onclick=()=>showResults(b.dataset.results));
+ el.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{const u=location.origin+location.pathname+"?exam="+b.dataset.copy;navigator.clipboard.writeText(u).then(()=>alert("لینک آزمون کپی شد؛ کد ورود را نیز جداگانه به دانش‌آموزان بدهید."));});
+ }catch(e){el.textContent=e.message;if(e.message.includes("نشست")){token="";localStorage.removeItem(KEY);authScreen();}}
+}
+async function showResults(id){
+ const p=document.getElementById("results-panel");p.classList.remove("hidden");p.innerHTML="در حال دریافت نتایج…";p.scrollIntoView({behavior:"smooth",block:"start"});
+ try{const d=await api("list_results",{examId:id});p.innerHTML=`<div class="panel-head"><div><span class="kicker">EXAM REPORT</span><h2>نتایج: ${esc(d.exam.title)}</h2></div><span class="muted">${d.results.length} شرکت‌کننده</span></div>`+(d.results.length?`<div style="overflow:auto"><table><thead><tr><th>نام و نام خانوادگی</th><th>پاسخ صحیح</th><th>درصد</th><th>زمان ثبت</th></tr></thead><tbody>${d.results.map(r=>`<tr><td>${esc(r.student_name)}</td><td>${r.correct_count} از ${r.total_count}</td><td class="score">${Number(r.percentage).toLocaleString("fa-IR")}%</td><td>${new Date(r.submitted_at).toLocaleString("fa-IR")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="notice">هنوز دانش‌آموزی در این آزمون شرکت نکرده است.</div>');
+ }catch(e){p.textContent=e.message;}
+}
+async function logout(){try{await api("logout");}catch{}token="";localStorage.removeItem(KEY);authScreen();}
+async function studentGate(){
+ app.innerHTML=`<section class="hero"><span class="kicker">ARCO ONLINE EXAM</span><h1>ورود به آزمون</h1><p>نام و نام خانوادگی و کد ۱۰ رقمی آزمون را وارد کنید.</p></section><section class="auth-card"><label class="field"><span>نام و نام خانوادگی</span><input id="student-name" maxlength="100" placeholder="نام کامل شما"></label><label class="field"><span>کد ۱۰ رقمی آزمون</span><input id="exam-code" inputmode="numeric" maxlength="10" placeholder="کد را از معلم دریافت کنید"></label><button class="btn" id="enter-exam">ورود به آزمون</button><div id="student-msg"></div></section>`;
+ document.getElementById("exam-code").addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,10));
+ document.getElementById("enter-exam").onclick=async()=>{const name=document.getElementById("student-name").value.trim(),code=document.getElementById("exam-code").value;if(name.length<2||!/^\d{10}$/.test(code)){message("student-msg","نام کامل و کد ۱۰ رقمی را وارد کنید.");return;}try{const d=await api("get_public_exam",{examId,code},false);activeExam=d.exam;renderStudentExam(name,code,d.exam);}catch(e){message("student-msg",e.message);}};
+}
+function renderStudentExam(name,code,exam){
+ examQuestions=exam.questions;
+ app.innerHTML=`<section class="hero"><span class="kicker">ARCO ONLINE EXAM</span><h1>${esc(exam.title)}</h1><p>${esc(exam.description||"با دقت به سؤال‌ها پاسخ دهید.")}</p><p class="muted">${exam.questions.length} سؤال · ${exam.duration_minutes?exam.duration_minutes+" دقیقه":"بدون محدودیت زمانی"}</p></section><form id="student-form"><div id="student-questions"></div><button class="btn" type="submit">ثبت نهایی پاسخ‌ها</button><div id="submit-msg"></div></form>`;
+ document.getElementById("student-questions").innerHTML=exam.questions.map((q,i)=>`<section class="student-q"><h3>${i+1}. ${esc(q.prompt)}</h3>${q.options.map((o,j)=>`<label class="student-option"><input type="radio" name="answer-${i}" value="${j}"><span>${esc(o)}</span></label>`).join("")}</section>`).join("");
+ document.getElementById("student-form").onsubmit=async e=>{e.preventDefault();const answers=exam.questions.map((_,i)=>{const a=document.querySelector('input[name="answer-'+i+'"]:checked');return a?Number(a.value):-1;});if(answers.some(x=>x<0)&&!confirm("بعضی سؤال‌ها بی‌پاسخ مانده‌اند. پاسخ‌ها ثبت شوند؟"))return;const b=e.target.querySelector("button[type=submit]");b.disabled=true;try{const d=await api("submit_exam",{examId,code,studentName:name,answers},false);showStudentResult(d.result,exam.questions.length);}catch(err){message("submit-msg",err.message);b.disabled=false;}};
+}
+function showStudentResult(r,total){app.innerHTML=`<section class="hero result-hero"><span class="kicker">YOUR RESULT</span><h1>آزمون ثبت شد</h1><div class="big">${Number(r.percentage).toLocaleString("fa-IR")}%</div><p>${r.correct_count} پاسخ صحیح از ${total} سؤال</p><p class="muted">نتیجه شما برای معلم ثبت شد.</p><a class="btn secondary" href="./index.html">بازگشت به ARCO</a></section>`;}
+if(examId)studentGate();else if(token)dashboard();else authScreen();
+})();
+</script>
+</body></html>
