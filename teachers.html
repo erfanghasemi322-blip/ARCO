@@ -59,7 +59,7 @@ async function teacherAuth(action){
  if(!/^[A-Za-z0-9]{10}$/.test(code)){message("auth-msg","کد باید دقیقاً ۱۰ نویسه و فقط شامل حروف انگلیسی یا عدد باشد.");return;}
  try{const b=document.getElementById(action==="create_teacher"?"create-teacher":"login-teacher");b.disabled=true;
  const teacherName=document.getElementById("teacher-name").value.trim();
- if(action==="create_teacher" && (!teacherName || !/^[\\p{Script=Arabic}\\p{M}\\s\\u200c]+$/u.test(teacherName))){message("auth-msg","نام معلم را فقط با حروف فارسی وارد کنید.");return;}
+ if(action==="create_teacher" && (!teacherName || !/^[\p{Script=Arabic}\p{M}\s\u200c]+$/u.test(teacherName))){message("auth-msg","نام معلم را فقط با حروف فارسی وارد کنید.");return;}
  const d=await api(action,{code,...(action==="create_teacher"?{teacherName}:{})},false);token=d.token;localStorage.setItem(KEY,token);localStorage.setItem("arco_teacher_name",d.teacherName||"");dashboard();
  }catch(e){message("auth-msg",e.message);}finally{document.querySelectorAll(".auth-card button").forEach(x=>x.disabled=false);}
 }
