@@ -43,20 +43,20 @@ async function api(action,data={},auth=true){
 }
 function message(id,text,type="error"){const el=document.getElementById(id);if(el){el.textContent=text;el.className=type;}}
 function authScreen(){
- app.innerHTML=`<section class="hero"><span class="kicker">ARCO TEACHER SPACE</span><h1>پنل معلمان</h1><p>با یک کد ۱۰ رقمی، پنل اختصاصی خودتان را بسازید و آزمون‌هایتان را مدیریت کنید.</p></section>
- <section class="auth-card"><h2>ورود یا ساخت پنل</h2><p class="muted">اگر برای اولین بار وارد می‌شوید، کد دلخواه ۱۰ رقمی خود را ثبت کنید. دفعات بعد با همان کد وارد شوید.</p>
+ app.innerHTML=`<section class="hero"><span class="kicker">ARCO TEACHER SPACE</span><h1>پنل معلمان</h1><p>با یک کد ۱۰ نویسه‌ای، پنل اختصاصی خودتان را بسازید و آزمون‌هایتان را مدیریت کنید.</p></section>
+ <section class="auth-card"><h2>ورود یا ساخت پنل</h2><p class="muted">اگر برای اولین بار وارد می‌شوید، یک کد دلخواه ۱۰ نویسه‌ای شامل حروف انگلیسی و عدد انتخاب کنید. دفعات بعد با همان کد وارد شوید.</p>
  <div class="notice">کد شما کلید ورود به پنل و نتایج دانش‌آموزان است. آن را در جای امن نگه دارید و با دیگران به اشتراک نگذارید. در صورت فراموشی، بازیابی خودکار وجود ندارد.</div>
  <label class="field"><span>نام و نام خانوادگی معلم (فقط هنگام ساخت پنل)</span><input id="teacher-name" maxlength="100" autocomplete="name" placeholder="مثلاً علی رضایی"></label>
- <label class="field"><span>کد اختصاصی ۱۰ رقمی</span><input id="teacher-code" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="مثلاً 1738363990"></label>
+ <label class="field"><span>کد اختصاصی ۱۰ نویسه‌ای</span><input id="teacher-code" dir="ltr" maxlength="10" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="مثلاً Arco26Bio1"></label>
  <div class="actions"><button class="btn" id="create-teacher">ساخت پنل جدید</button><button class="btn secondary" id="login-teacher">ورود به پنل</button></div><div id="auth-msg"></div></section>`;
  const input=document.getElementById("teacher-code");
- input.addEventListener("input",()=>input.value=input.value.replace(/\D/g,"").slice(0,10));
+ input.addEventListener("input",()=>input.value=input.value.replace(/[^A-Za-z0-9]/g,"").slice(0,10));
  document.getElementById("create-teacher").onclick=()=>teacherAuth("create_teacher");
  document.getElementById("login-teacher").onclick=()=>teacherAuth("login_teacher");
 }
 async function teacherAuth(action){
  const code=document.getElementById("teacher-code").value;
- if(!/^\d{10}$/.test(code)){message("auth-msg","کد باید دقیقاً ۱۰ رقم باشد.");return;}
+ if(!/^[A-Za-z0-9]{10}$/.test(code)){message("auth-msg","کد باید دقیقاً ۱۰ نویسه و فقط شامل حروف انگلیسی یا عدد باشد.");return;}
  try{const b=document.getElementById(action==="create_teacher"?"create-teacher":"login-teacher");b.disabled=true;
  const teacherName=document.getElementById("teacher-name").value.trim();
  if(action==="create_teacher" && teacherName.length<2){message("auth-msg","نام و نام خانوادگی معلم را وارد کنید.");return;}
