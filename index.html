@@ -440,6 +440,16 @@ body:after{
 @media(max-width:480px){.arco-intro-stage{padding-left:17px;padding-right:17px}.arco-intro-slide{inset:82px 8px 80px}.arco-intro-art{width:280px;height:225px;min-height:190px;margin-bottom:14px}.arco-intro-core{width:112px;height:112px}.arco-intro-nucleus{left:36px;top:36px;width:40px;height:40px}.arco-intro-ring{width:235px;height:88px}.arco-intro-ring.r2{width:250px;height:110px}.arco-intro-title{font-size:31px}.arco-intro-copy{font-size:11px;max-width:340px}.arco-intro-feature-grid{gap:7px;margin-top:20px}.arco-intro-feature{min-height:102px;padding:12px 5px}.arco-intro-feature strong{font-size:10px}.arco-intro-feature small{font-size:8px}.arco-intro-bottom{left:15px;right:15px}.arco-intro-next{padding:11px 15px}}
 @media(prefers-reduced-motion:reduce){#arcoLaunchIntro:before,.arco-intro-core,.arco-intro-node{animation:none!important}.arco-intro-slide{transition:none}}
 
+
+/* ARCO teacher portal entry */
+.teacher-launch{position:relative;display:flex;align-items:center;gap:18px;margin:22px 0;padding:20px 23px;border:1px solid #7962b866;border-radius:22px;background:linear-gradient(110deg,#17132df2,#101b31f5 65%,#0d2937f2);box-shadow:0 16px 42px #0005;overflow:hidden}
+.teacher-launch:after{content:"";position:absolute;width:170px;height:170px;left:15%;top:-110px;border:1px solid #63dce544;border-radius:50%;box-shadow:0 0 0 22px #a58aff0c,0 0 55px #4bd7e522;pointer-events:none}
+.teacher-launch-icon{width:54px;height:54px;flex:none;display:grid;place-items:center;border:1px solid #a58aff88;border-radius:17px;background:linear-gradient(140deg,#7654bd,#116b80);font-size:27px;box-shadow:0 0 25px #7956cf44}
+.teacher-launch-copy{min-width:0;flex:1}.teacher-launch-copy>span{font-size:9px;letter-spacing:2px;color:#75e4e9;font-weight:800}.teacher-launch-copy h2{font-size:19px;margin:4px 0 3px}.teacher-launch-copy p{font-size:11px;line-height:1.9;color:#b9bfd7;margin:0}
+.teacher-launch-open{position:relative;z-index:1;flex:none;text-decoration:none;border:1px solid #a58aff88;border-radius:12px;padding:11px 15px;background:linear-gradient(105deg,#6748ae,#126b7c);color:white;font-size:12px;font-weight:800;white-space:nowrap}
+.teacher-launch-open b{margin-right:7px;color:#a8f4f2}
+@media(max-width:600px){.teacher-launch{align-items:flex-start;flex-wrap:wrap;padding:16px;gap:12px}.teacher-launch-icon{width:45px;height:45px}.teacher-launch-copy{flex:1 1 calc(100% - 60px)}.teacher-launch-copy h2{font-size:16px}.teacher-launch-open{margin-right:57px;padding:9px 13px}}
+
 </style>
 <style>
 /* ARCO interactive textbook quizzes */
@@ -795,6 +805,11 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
   <div class="afp-feature afp-finals"><span class="afp-feature-icon">▣</span><span class="afp-feature-text"><b>بانک امتحانات نهایی</b><small>دسترسی به مجموعه آزمون‌های سال‌های گذشته</small></span></div>
  </div>
  <div class="afp-bottom"><span>🧬 زیست دهم · یازدهم · دوازدهم</span><span class="afp-tagline">یادگیری، تمرین و تسلط در ARCO</span></div>
+</section>
+<section class="teacher-launch" aria-label="پنل معلمان ARCO">
+  <div class="teacher-launch-icon" aria-hidden="true">✎</div>
+  <div class="teacher-launch-copy"><span>ARCO TEACHER SPACE</span><h2>پنل اختصاصی معلمان</h2><p>آزمون آنلاین طراحی کنید، لینک اختصاصی بسازید و نتیجه دانش‌آموزان را یک‌جا ببینید.</p></div>
+  <a href="./teachers.html" class="teacher-launch-open">ورود به پنل <b>↗</b></a>
 </section>
 <section class="community-launch" aria-label="انجمن پرسش و پاسخ ARCO">
   <div class="community-orbit" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M8 11.5A5.5 5.5 0 0 1 13.5 6h21A5.5 5.5 0 0 1 40 11.5v15a5.5 5.5 0 0 1-5.5 5.5H23l-9.5 8v-8h0A5.5 5.5 0 0 1 8 26.5v-15Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 17h16M16 23h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="36.5" cy="36.5" r="5.5" fill="#10172b" stroke="#8f7aff" stroke-width="1.8"/><path d="M36.5 33.8v5.4M33.8 36.5h5.4" stroke="#b9a7ff" stroke-width="1.5" stroke-linecap="round"/></svg></div>
