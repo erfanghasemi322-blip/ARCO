@@ -5,6 +5,7 @@ on:
       - 'capacitor.config.json'
       - 'package.json'
       - 'index.html'
+      - 'community/**'
       - 'assets/**'
       - '*.js'
       - '*.css'
@@ -48,19 +49,26 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import re
-          p=Path('www/index.html')
-          s=p.read_text(encoding='utf-8')
           replacements={
             'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js':'./vendor/three.min.js',
             'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js':'./vendor/gsap.min.js',
             'https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js':'./vendor/lenis.min.js',
-            'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2':'./vendor/supabase.js',
           }
-          for old,new in replacements.items():
-            s=s.replace(old,new)
-          s=re.sub(r'<link[^>]+fonts[.]googleapis[.]com[^>]*>', '', s, flags=re.I)
-          s=re.sub(r'<link[^>]+fonts[.]gstatic[.]com[^>]*>', '', s, flags=re.I)
-          p.write_text(s,encoding='utf-8')
+          pages=[
+            (Path('www/index.html'), './vendor/supabase.js'),
+            (Path('www/community/index.html'), '../vendor/supabase.js'),
+          ]
+          for p,supabase_path in pages:
+            if not p.exists():
+              continue
+            s=p.read_text(encoding='utf-8')
+            for old,new in replacements.items():
+              s=s.replace(old,new)
+            s=s.replace('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1',supabase_path)
+            s=s.replace('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',supabase_path)
+            s=re.sub(r'<link[^>]+fonts[.]googleapis[.]com[^>]*>', '', s, flags=re.I)
+            s=re.sub(r'<link[^>]+fonts[.]gstatic[.]com[^>]*>', '', s, flags=re.I)
+            p.write_text(s,encoding='utf-8')
           PY
       - name: Add Android platform
         run: npx cap add android
