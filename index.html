@@ -803,9 +803,9 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 </section>
 <div class="section-title"><div><h2>مسیر یادگیری زیست‌شناسی</h2><p>پایه تحصیلی موردنظرت را انتخاب کن</p></div></div>
 <section class="grade-grid">
-<button class="grade active" data-grade="دهم"><span class="num">GRADE 10</span><span class="arrow">↙</span><h3>زیست دهم</h3><p>از دنیای یاخته تا گوارش و گردش مواد</p></button>
-<button class="grade" data-grade="یازدهم"><span class="num">GRADE 11</span><span class="arrow">↙</span><h3>زیست یازدهم</h3><p>تنظیم عصبی، حواس و دستگاه‌های بدن</p></button>
-<button class="grade" data-grade="دوازدهم"><span class="num">GRADE 12</span><span class="arrow">↙</span><h3>زیست دوازدهم</h3><p>مولکول‌های اطلاعاتی، ژنتیک و تغییر</p></button>
+<button class="grade active" data-grade="دهم"><span class="num">GRADE 10</span><span class="arrow">↙</span><img class="grade-image" src="./J1jod8w8twiyA5PPss02A_lsPZ4-JSrsrZe4S26aU9wSoLvMHg.png" alt="تصویر یاخته برای زیست دهم"><h3>زیست دهم</h3><p>از دنیای یاخته تا گوارش و گردش مواد</p></button>
+<button class="grade" data-grade="یازدهم"><span class="num">GRADE 11</span><span class="arrow">↙</span><img class="grade-image" src="./UatX-uKXSzKWExyfxO62SKo-Oi8-648qF0ucSXqI7HHNnfn_1w.png" alt="تصویر یاخته عصبی برای زیست یازدهم"><h3>زیست یازدهم</h3><p>تنظیم عصبی، حواس و دستگاه‌های بدن</p></button>
+<button class="grade" data-grade="دوازدهم"><span class="num">GRADE 12</span><span class="arrow">↙</span><img class="grade-image" src="./pIZSqcUJMedBRP94oDxeBb4rg8U-8FHs5rBMQhyXRVT8Bz7y9g.png" alt="تصویر DNA برای زیست دوازدهم"><h3>زیست دوازدهم</h3><p>مولکول‌های اطلاعاتی، ژنتیک و تغییر</p></button>
 </section>
 <section class="workspace" id="learning">
 <div class="main-panel"><div class="resource-head"><h3 id="gradeTitle">زیست دهم</h3><span id="countLabel">۰ منبع</span></div>
@@ -2564,4 +2564,13 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 
+
+<style id="arco-grade-image-icons">
+.grade{padding-left:108px!important;min-height:174px!important}
+.grade .grade-image{position:absolute;left:15px;bottom:14px;width:82px;height:82px;object-fit:cover;border-radius:19px;border:1px solid #78dcff88;box-shadow:0 0 0 4px #75dfff0b,0 0 23px #5c7dff55;z-index:1;transition:transform .25s ease,filter .25s ease}
+.grade:hover .grade-image,.grade.active .grade-image{transform:translateY(-3px) scale(1.035);filter:saturate(1.12);box-shadow:0 0 0 4px #75dfff12,0 0 28px #8e73ff77}
+.grade .arrow{z-index:2}
+.grade h3,.grade p,.grade .num{position:relative;z-index:2}
+@media(max-width:560px){.grade{padding:15px 12px 15px 82px!important;min-height:148px!important}.grade .grade-image{left:9px;bottom:12px;width:66px;height:66px;border-radius:15px}.grade h3{font-size:19px!important}.grade p{font-size:10px;line-height:1.8;max-width:none}.grade .num{font-size:10px}}
+</style>
 </body></html>
