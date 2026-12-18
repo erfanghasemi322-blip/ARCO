@@ -46,6 +46,7 @@ function authScreen(){
  app.innerHTML=`<section class="hero"><span class="kicker">ARCO TEACHER SPACE</span><h1>پنل معلمان</h1><p>با یک کد ۱۰ رقمی، پنل اختصاصی خودتان را بسازید و آزمون‌هایتان را مدیریت کنید.</p></section>
  <section class="auth-card"><h2>ورود یا ساخت پنل</h2><p class="muted">اگر برای اولین بار وارد می‌شوید، کد دلخواه ۱۰ رقمی خود را ثبت کنید. دفعات بعد با همان کد وارد شوید.</p>
  <div class="notice">کد شما کلید ورود به پنل و نتایج دانش‌آموزان است. آن را در جای امن نگه دارید و با دیگران به اشتراک نگذارید. در صورت فراموشی، بازیابی خودکار وجود ندارد.</div>
+ <label class="field"><span>نام و نام خانوادگی معلم (فقط هنگام ساخت پنل)</span><input id="teacher-name" maxlength="100" autocomplete="name" placeholder="مثلاً علی رضایی"></label>
  <label class="field"><span>کد اختصاصی ۱۰ رقمی</span><input id="teacher-code" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="مثلاً 1738363990"></label>
  <div class="actions"><button class="btn" id="create-teacher">ساخت پنل جدید</button><button class="btn secondary" id="login-teacher">ورود به پنل</button></div><div id="auth-msg"></div></section>`;
  const input=document.getElementById("teacher-code");
@@ -57,7 +58,7 @@ async function teacherAuth(action){
  const code=document.getElementById("teacher-code").value;
  if(!/^\d{10}$/.test(code)){message("auth-msg","کد باید دقیقاً ۱۰ رقم باشد.");return;}
  try{const b=document.getElementById(action==="create_teacher"?"create-teacher":"login-teacher");b.disabled=true;
- const d=await api(action,{code},false);token=d.token;localStorage.setItem(KEY,token);dashboard();
+ const d=await api(action,{code,...(action==="create_teacher"?{teacherName}:{})},false);token=d.token;localStorage.setItem(KEY,token);localStorage.setItem("arco_teacher_name",d.teacherName||"");dashboard();
  }catch(e){message("auth-msg",e.message);}finally{document.querySelectorAll(".auth-card button").forEach(x=>x.disabled=false);}
 }
 function questionMarkup(n){
@@ -68,7 +69,7 @@ function questionMarkup(n){
  <label class="field"><span>توضیح پاسخ (اختیاری)</span><textarea class="q-explanation" placeholder="توضیح کوتاه پاسخ صحیح..."></textarea></label></div>`;
 }
 function dashboard(){
- app.innerHTML=`<section class="hero"><span class="kicker">TEACHER DASHBOARD</span><h1>داشبورد معلم</h1><p>آزمون جدید بسازید و کارنامه دانش‌آموزان را مدیریت کنید.</p><div class="actions"><button class="btn secondary" id="logout">خروج از پنل</button></div></section>
+ app.innerHTML=`<section class="hero"><span class="kicker">TEACHER DASHBOARD</span><h1>خوش آمدید، <span id="teacher-display-name">معلم ARCO</span></h1><p>آزمون جدید بسازید و کارنامه دانش‌آموزان را مدیریت کنید.</p><div class="actions"><button class="btn secondary" id="logout">خروج از پنل</button></div></section>
  <section class="panel"><div class="panel-head"><div><span class="kicker">NEW EXAM</span><h2>ساخت آزمون جدید</h2></div><span class="muted">تا ۱۰۰ سؤال در هر آزمون</span></div>
  <label class="field"><span>عنوان آزمون</span><input id="exam-title" maxlength="120" placeholder="مثلاً آزمون فصل اول زیست دهم"></label>
  <label class="field"><span>توضیحات (اختیاری)</span><textarea id="exam-description" maxlength="1000" placeholder="توضیح کوتاه برای دانش‌آموزان..."></textarea></label>
@@ -82,6 +83,7 @@ function dashboard(){
  document.getElementById("save-exam").onclick=createExam;
  document.getElementById("refresh-exams").onclick=loadExams;
  loadExams();
+ api("get_profile").then(d=>{localStorage.setItem("arco_teacher_name",d.teacherName);const n=document.getElementById("teacher-display-name");if(n)n.textContent=d.teacherName;}).catch(()=>{});
 }
 function updateQCount(){const n=document.querySelectorAll("[data-question]").length;document.getElementById("q-count").textContent=n+" سؤال";}
 function renumber(){document.querySelectorAll("[data-question]").forEach((q,i)=>q.querySelector(".question-head b").textContent="سؤال "+(i+1));updateQCount();}
@@ -102,7 +104,7 @@ async function loadExams(){
  el.innerHTML=d.exams.map(x=>`<div class="exam-card"><div><b>${esc(x.title)}</b><p>${x.question_count} سؤال · ${x.duration_minutes?x.duration_minutes+" دقیقه":"بدون محدودیت زمانی"} · ${new Date(x.created_at).toLocaleDateString("fa-IR")}</p></div><div class="exam-actions"><button class="btn secondary" data-results="${x.id}">مشاهده نتایج</button><button class="btn secondary" data-copy="${x.id}">کپی لینک</button></div></div>`).join("");
  el.querySelectorAll("[data-results]").forEach(b=>b.onclick=()=>showResults(b.dataset.results));
  el.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{const u=location.origin+location.pathname+"?exam="+b.dataset.copy;navigator.clipboard.writeText(u).then(()=>alert("لینک آزمون کپی شد؛ کد ورود را نیز جداگانه به دانش‌آموزان بدهید."));});
- }catch(e){el.textContent=e.message;if(e.message.includes("نشست")){token="";localStorage.removeItem(KEY);authScreen();}}
+ }catch(e){el.textContent=e.message;if(e.message.includes("نشست")){token="";localStorage.removeItem(KEY);localStorage.removeItem("arco_teacher_name");authScreen();}}
 }
 async function showResults(id){
  const p=document.getElementById("results-panel");p.classList.remove("hidden");p.innerHTML="در حال دریافت نتایج…";p.scrollIntoView({behavior:"smooth",block:"start"});
