@@ -1861,7 +1861,12 @@ function render(){
  $("gradeTitle").textContent="زیست "+grade;
  $("resourceList").innerHTML="";
  if(kind==="آنلاین"){
-  $("countLabel").textContent="آزمون سالیانه ARCO · ۲۵ سؤال · ۳۰ دقیقه";
+  if(grade!=="دهم"){
+   $("countLabel").textContent="فعلاً آزمون فعالی برای این پایه وجود ندارد";
+   const empty=document.createElement("div");empty.className="empty";empty.textContent="در بخش آزمون سالیانه، فعلاً فقط «آزمون ۱ · فصل اول زیست‌شناسی دهم» فعال است.";
+   $("resourceList").append(empty);return;
+  }
+  $("countLabel").textContent="آزمون سالیانه ARCO · آزمون ۱ دهم";
   const wrap=document.createElement("section");wrap.className="online-exam-hub";
   wrap.innerHTML='<div class="online-exam-head"><span class="online-exam-kicker">ARCO · ANNUAL BIOLOGY EXAM</span><span class="online-exam-status"><i></i> آزمون ویژه</span></div><div class="online-exam-main"><div class="online-exam-copy"><h3>آزمون سالیانه زیست '+grade+'</h3><p>۲۵ سؤال چهارگزینه‌ای · زمان آزمون ۳۰ دقیقه · درصد و کارنامه تحلیلی بلافاصله پس از پایان</p></div></div><div id="arcoOnlineExamApp" data-grade="'+grade+'"></div>';
   $("resourceList").append(wrap);if(typeof window.mountArcoOnlineExam==="function")window.mountArcoOnlineExam();return;
