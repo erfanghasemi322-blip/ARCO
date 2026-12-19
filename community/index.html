@@ -100,15 +100,13 @@
 
   <div id="authModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <div class="modal">
-      <div class="modalHead"><h3 id="authTitle">ورود به حساب ARCO</h3><button class="close" data-close="authModal" aria-label="بستن">×</button></div>
+      <div class="modalHead"><h3 id="authTitle">ثبت‌نام در انجمن ARCO</h3><button class="close" data-close="authModal" aria-label="بستن">×</button></div>
       <form id="communityAuthForm" class="formgrid">
-        <div id="communityNameWrap"><label class="label" for="communityDisplayName">نام نمایشی</label><input id="communityDisplayName" class="field" maxlength="30" placeholder="نامی که در انجمن دیده می‌شود"></div>
+        <div><label class="label" for="communityUsername">نام کاربری</label><input id="communityUsername" class="field" maxlength="24" required autocomplete="username" placeholder="مثلاً erfan_12"></div>
+        <div><label class="label" for="communityDisplayName">نام و نام خانوادگی</label><input id="communityDisplayName" class="field" maxlength="40" required autocomplete="name" placeholder="نامی که در انجمن دیده می‌شود"></div>
         <div><label class="label" for="communityEmail">ایمیل</label><input id="communityEmail" class="field" type="email" autocomplete="email" required placeholder="name@example.com"></div>
-        <div><label class="label" for="communityPassword">رمز عبور</label><input id="communityPassword" class="field" type="password" minlength="8" maxlength="72" autocomplete="current-password" required placeholder="حداقل ۸ کاراکتر"></div>
-        <button id="communityGoogleBtn" class="btn" type="button">🌐 ورود و ثبت‌نام با گوگل · بدون کد تأیید</button>
-        <button id="communityAuthSubmit" class="btn" type="submit">ورود</button>
-        <button id="communityAuthToggle" class="btn secondary" type="button">ساخت حساب جدید</button>
-        <button id="communityResetBtn" class="btn secondary" type="button">فراموشی رمز عبور</button>
+        <button id="communityAuthSubmit" class="btn" type="submit">ثبت‌نام و ورود به انجمن</button>
+        <div class="hint">رمز عبور و کد تأیید لازم نیست. با ثبت این سه مورد مستقیماً وارد انجمن می‌شوی.</div>
         <div id="communityAuthStatus" class="status" role="status"></div>
       </form>
     </div>
@@ -121,29 +119,21 @@
       const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       const $ = (id) => document.getElementById(id);
       const state = { questions:[], answerCounts:{}, activeQuestion:null };
-      let currentUser = null, currentProfile = null, authMode = 'signin';
+      let currentUser = null, currentProfile = null;
       function authStatus(message, kind='') { const el=$('communityAuthStatus'); if(el){el.textContent=message;el.className='status '+kind;} }
       function openAuth() { show('authModal'); authStatus(''); }
-      function setAuthMode(mode) {
-        authMode=mode;
-        $('authTitle').textContent=mode==='signup'?'ساخت حساب ARCO':'ورود به حساب ARCO';
-        $('communityAuthSubmit').textContent=mode==='signup'?'ثبت‌نام و ارسال تأییدیه':'ورود';
-        $('communityAuthToggle').textContent=mode==='signup'?'قبلاً حساب دارم':'ساخت حساب جدید';
-        $('communityNameWrap').hidden=mode!=='signup';
-        $('communityResetBtn').hidden=mode==='signup';
-        $('communityPassword').autocomplete=mode==='signup'?'new-password':'current-password';
-        authStatus('');
-      }
       async function refreshCommunityUser(user) {
         currentUser=user||null; currentProfile=null;
         const btn=$('communityAuthBtn'), chip=$('communityUserChip');
         if(!currentUser){btn.textContent='ورود / ثبت‌نام';chip.hidden=true;return;}
-        const {data}=await client.from('profiles').select('id,display_name,avatar').eq('id',currentUser.id).maybeSingle();
+        const {data}=await client.from('profiles').select('id,display_name,avatar,username,email').eq('id',currentUser.id).maybeSingle();
         if(data) currentProfile=data;
         else {
-          const fallback=String(currentUser.user_metadata?.preferred_name||currentUser.email?.split('@')[0]||'دانش‌آموز').slice(0,30);
-          const {data:created}=await client.from('profiles').upsert({id:currentUser.id,display_name:fallback,avatar:'🧬'},{onConflict:'id'}).select('id,display_name,avatar').single();
-          currentProfile=created||{id:currentUser.id,display_name:fallback,avatar:'🧬'};
+          const meta=currentUser.user_metadata||{};
+          const fallback=String(meta.preferred_name||'دانش‌آموز').slice(0,40);
+          const profile={id:currentUser.id,display_name:fallback,username:String(meta.username||''),email:String(meta.contact_email||''),avatar:'🧬'};
+          const {data:created}=await client.from('profiles').upsert(profile,{onConflict:'id'}).select('id,display_name,avatar,username,email').single();
+          currentProfile=created||profile;
         }
         const label=currentProfile?.display_name||'حساب من';
         btn.textContent='خروج از حساب';
@@ -151,7 +141,7 @@
       }
       async function requireCommunityUser() {
         const {data}=await client.auth.getUser();
-        if(!data.user){openAuth();authStatus('برای ثبت سؤال و پاسخ، ابتدا با ایمیل تأییدشده وارد حساب ARCO شو.');return false;}
+        if(!data.user){openAuth();authStatus('برای ثبت سؤال و پاسخ، ابتدا ثبت‌نام کن.');return false;}
         await refreshCommunityUser(data.user);return true;
       }
       const faDate = (value) => new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(new Date(value));
@@ -245,49 +235,44 @@
       $('gradeFilter').addEventListener('change',renderFeed);
       $('subjectFilter').addEventListener('change',renderFeed);
       $('browseBtn').addEventListener('click',()=>$('questionsSection').scrollIntoView({behavior:'smooth'}));
-      $('communityAuthBtn').addEventListener('click',async()=>{const {data}=await client.auth.getUser();if(data.user){const {error}=await client.auth.signOut();if(error){openAuth();authStatus('خروج انجام نشد. دوباره تلاش کن.','error');}else{await refreshCommunityUser(null);}}else{setAuthMode('signin');openAuth();}});
-      $('communityGoogleBtn').addEventListener('click',async()=>{
-        const btn=$('communityGoogleBtn');
-        btn.disabled=true;
-        authStatus('در حال انتقال به گوگل… بعد از انتخاب حساب، بدون واردکردن کد به انجمن برمی‌گردی.','');
-        const {error}=await client.auth.signInWithOAuth({
-          provider:'google',
-          options:{
-            redirectTo:new URL('./',location.href).href,
-            queryParams:{prompt:'select_account'}
-          }
-        });
-        if(error){
-          btn.disabled=false;
-          authStatus('ورود با گوگل انجام نشد. ممکن است ورود گوگل هنوز در تنظیمات Supabase فعال نشده باشد.','error');
-        }
+      $('communityAuthBtn').addEventListener('click',async()=>{
+        const {data}=await client.auth.getUser();
+        if(data.user){
+          const {error}=await client.auth.signOut();
+          if(error){openAuth();authStatus('خروج انجام نشد. دوباره تلاش کن.','error');}
+          else await refreshCommunityUser(null);
+        } else openAuth();
       });
-      $('communityAuthToggle').addEventListener('click',()=>setAuthMode(authMode==='signin'?'signup':'signin'));
       $('communityAuthForm').addEventListener('submit',async e=>{
         e.preventDefault();
-        const email=$('communityEmail').value.trim().toLowerCase(),password=$('communityPassword').value;
-        if(password.length<8){authStatus('رمز عبور باید حداقل ۸ کاراکتر باشد.','error');return;}
-        const submit=$('communityAuthSubmit');submit.disabled=true;
-        if(authMode==='signup'){
-          const preferred_name=$('communityDisplayName').value.trim().slice(0,30);
-          if(preferred_name.length<2){submit.disabled=false;authStatus('یک نام نمایشی حداقل ۲ حرفی وارد کن.','error');return;}
-          const {data,error}=await client.auth.signUp({email,password,options:{data:{preferred_name}}});
-          submit.disabled=false;
-          if(error){authStatus('ثبت‌نام انجام نشد: '+error.message,'error');return;}
-          authStatus(data.session?'حساب ساخته شد و وارد شدی.':'حساب ثبت شد. ایمیلت را باز کن و پیوند تأیید را بزن؛ سپس وارد شو.','ok');
-          if(data.session){await refreshCommunityUser(data.user);setTimeout(()=>hide('authModal'),700);}
-        }else{
-          const {data,error}=await client.auth.signInWithPassword({email,password});
-          submit.disabled=false;
-          if(error){authStatus('ورود انجام نشد. ایمیل و رمز را بررسی کن و مطمئن شو ایمیل تأیید شده است.','error');return;}
-          await refreshCommunityUser(data.user);authStatus('با موفقیت وارد شدی.','ok');setTimeout(()=>hide('authModal'),700);
-        }
-      });
-      $('communityResetBtn').addEventListener('click',async()=>{
+        const username=$('communityUsername').value.trim();
+        const preferred_name=$('communityDisplayName').value.trim();
         const email=$('communityEmail').value.trim().toLowerCase();
-        if(!email){authStatus('ابتدا ایمیلت را وارد کن.','error');return;}
-        const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/ARCO/community/'});
-        authStatus(error?'ارسال لینک بازیابی انجام نشد.':'اگر حسابی با این ایمیل باشد، لینک بازیابی ارسال می‌شود.',error?'error':'ok');
+        if(!/^[a-zA-Z0-9_]{3,24}$/.test(username)){authStatus('نام کاربری باید ۳ تا ۲۴ حرف انگلیسی، عدد یا زیرخط باشد.','error');return;}
+        if(preferred_name.length<2||preferred_name.length>40){authStatus('نام و نام خانوادگی را کامل وارد کن.','error');return;}
+        if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){authStatus('یک ایمیل معتبر وارد کن.','error');return;}
+        const submit=$('communityAuthSubmit');submit.disabled=true;
+        authStatus('در حال ساخت حساب…');
+        const {data,error}=await client.auth.signInAnonymously({options:{data:{preferred_name,username,contact_email:email}}});
+        if(error){
+          submit.disabled=false;
+          authStatus(error.message?.toLowerCase().includes('anonymous')?'ثبت‌نام مهمان در تنظیمات سرویس هنوز فعال نیست. باید Anonymous Sign-ins در Supabase روشن شود.':'ثبت‌نام انجام نشد. اتصال انجمن را بررسی کن و دوباره تلاش کن.','error');
+          return;
+        }
+        const user=data.user;
+        const {data:profile,error:profileError}=await client.from('profiles').upsert({
+          id:user.id,display_name:preferred_name,username,email,avatar:'🧬'
+        },{onConflict:'id'}).select('id,display_name,avatar,username,email').single();
+        submit.disabled=false;
+        if(profileError){
+          await client.auth.signOut();
+          const msg=profileError.code==='23505'?'این نام کاربری یا ایمیل قبلاً در انجمن ثبت شده است.':'حساب ساخته شد اما ذخیره پروفایل انجام نشد. دوباره تلاش کن.';
+          authStatus(msg,'error');return;
+        }
+        currentUser=user;currentProfile=profile;
+        await refreshCommunityUser(user);
+        authStatus('ثبت‌نام با موفقیت انجام شد! خوش اومدی 🌱','ok');
+        setTimeout(()=>hide('authModal'),700);
       });
       $('communityAuthBtn').dataset.initialized='1';
       client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>refreshCommunityUser(session?.user||null),0);});
@@ -296,7 +281,6 @@
       document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)hide(o.id);}));
       document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.show').forEach(o=>hide(o.id));});
 
-      setAuthMode('signin');
       loadQuestions();
       if (new URLSearchParams(location.search).get('auth') === '1') openAuth();
     })();
