@@ -2695,7 +2695,7 @@ if ('serviceWorker' in navigator) {
 .arco-day-head h3{margin:0;font-size:17px;color:#f0edff}
 .arco-day-head small{font-size:9px;color:#8fe8ec;border:1px solid #56dce455;border-radius:20px;padding:5px 8px}
 .arco-morning{padding:10px 12px;margin-bottom:9px;border-radius:12px;background:#0b3040aa;border:1px solid #2e7180;color:#d6f8f6;font-size:11px;line-height:1.9}
-.arco-morning strong{color:#75e8e4;display:block;font-size:10px}
+.arco-morning strong{color:#75e8e4;display:block;font-size:10px}.arco-morning-slots{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}.arco-morning-slots span{padding:5px 8px;border-radius:8px;background:#ffffff0b;border:1px solid #ffffff16;font-size:10px;color:#e0f5f4}
 .arco-session{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:9px;padding:10px 1px;border-bottom:1px solid #ffffff10}
 .arco-session:last-child{border-bottom:0}
 .arco-session time{direction:ltr;text-align:right;color:#9eacd0;font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -2727,7 +2727,8 @@ if ('serviceWorker' in navigator) {
  function renderPlan(){
   const cards=days.map(day=>{
    const sessions=day.sessions.map(row=>'<div class="arco-session '+row[3]+'"><time>'+row[0]+'</time><div class="arco-session-info"><b>'+row[1]+'</b><small>'+row[2]+'</small></div></div>').join('');
-   return '<article class="arco-day '+(day.friday?'friday':'')+'"><div class="arco-day-head"><h3>'+day.name+'</h3><small>'+(day.friday?'روز جمع‌بندی':'برنامه روزانه')+'</small></div>'+(day.morning?'<div class="arco-morning"><strong>کلاس صبح · ۷ تا ۱۲</strong>'+day.morning+'</div>':'')+sessions+'</article>';
+   const morningSlots=day.morning?day.morning.split(' / ').map((subject,index)=>'<span>'+(day.morning.includes(' / ')?(index===0?'۷ تا ۹':'۹ تا ۱۲')+' · ':'۷ تا ۱۲ · ')+subject+'</span>').join(''):'';
+   return '<article class="arco-day '+(day.friday?'friday':'')+'"><div class="arco-day-head"><h3>'+day.name+'</h3><small>'+(day.friday?'روز جمع‌بندی':'برنامه روزانه')+'</small></div>'+(day.morning?'<div class="arco-morning"><strong>کلاس صبح</strong><div class="arco-morning-slots">'+morningSlots+'</div></div>':'')+sessions+'</article>';
   }).join('');
   list.innerHTML='<section class="arco-study"><header class="arco-study-hero"><div><span class="arco-study-kicker">ARCO+ / STUDY SYSTEM</span><h2>نقشه راه مطالعاتی دوازدهم</h2><p>برنامه هفتگی منظم برای تعادل بین مطالعه تشریحی، تستی و کلاس‌ها</p></div><div class="arco-study-emblem">✦</div></header><div class="arco-study-legend"><span><i style="background:#a78bfa"></i>مطالعه تشریحی</span><span><i style="background:#55dfe0"></i>جلسه تستی</span><span>⏱️ زمان‌بندی هفتگی</span></div><div class="arco-study-days">'+cards+'</div><div class="arco-study-note">جمعه به‌صورت ویژه برای جمع‌بندی هفتگی در نظر گرفته شده است. ساعت کلاس‌های صبح در روزهای شنبه تا پنج‌شنبه طبق برنامه اعلام‌شده است.</div></section>';
   if(count)count.textContent='برنامه هفتگی دوازدهم';
