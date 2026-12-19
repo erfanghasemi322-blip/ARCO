@@ -2708,6 +2708,32 @@ if ('serviceWorker' in navigator) {
 @media(max-width:620px){.arco-study-days{grid-template-columns:1fr}.arco-day.friday{grid-column:auto}.arco-study-hero{padding:17px}.arco-study-emblem{width:57px;height:57px;border-radius:18px;font-size:26px}.arco-session{grid-template-columns:94px minmax(0,1fr);gap:7px}.arco-session-info b{font-size:11px}.arco-session-info small{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.arco-day{transition:none}}
 </style>
+<style id="arco-strategic-calendar-style">
+.arco-strategy{direction:rtl;position:relative;overflow:hidden;margin-top:22px;padding:clamp(16px,3vw,28px);border:1px solid #5364a0;border-radius:25px;background:radial-gradient(ellipse at 92% 0%,#795bff30,transparent 38%),radial-gradient(ellipse at 0% 100%,#1bd5d022,transparent 42%),linear-gradient(145deg,#101b35,#0b1428);box-shadow:0 20px 60px #0005}
+.arco-strategy-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px;border:1px solid #8172c777;border-radius:19px;background:linear-gradient(110deg,#30245aaa,#103c50aa)}
+.arco-strategy-kicker{font-size:10px;letter-spacing:1.8px;color:#75e8e5;font-weight:900}
+.arco-strategy-head h2{margin:8px 0 5px;color:#f3efff;font-size:clamp(21px,4vw,30px);font-weight:900}
+.arco-strategy-head p{margin:0;color:#bdcbe0;font-size:12px;line-height:2}
+.arco-strategy-orbit{width:66px;height:66px;flex:none;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#7257ce,#137b91);border:1px solid #b6a4ff99;box-shadow:0 0 30px #8768f366;font-size:30px}
+.arco-strategy-summary{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.arco-strategy-summary span{padding:8px 11px;border:1px solid #354c70;border-radius:30px;background:#101e34;color:#cbd9ee;font-size:10px}
+.arco-strategy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.arco-strategy-card{position:relative;min-width:0;padding:15px;border:1px solid #344a70;border-radius:17px;background:linear-gradient(145deg,#172744,#10182d);box-shadow:0 10px 28px #0003;transition:transform .2s,border-color .2s,box-shadow .2s}
+.arco-strategy-card:hover{transform:translateY(-3px);border-color:#9c8bff;box-shadow:0 12px 30px #8065ff25}
+.arco-strategy-card.is-current{border-color:#69dfe2;box-shadow:0 0 0 1px #69dfe244,0 0 25px #36cbd222;background:linear-gradient(145deg,#16364a,#171b38)}
+.arco-strategy-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.arco-strategy-week{font-size:9px;color:#a8f3ed;background:#1b777344;border:1px solid #5bded866;border-radius:20px;padding:5px 8px}
+.arco-strategy-chapter{font-size:10px;color:#c8baff;font-weight:800}
+.arco-strategy-card h3{margin:13px 0 15px;min-height:42px;color:#f0f4ff;font-size:14px;line-height:1.9}
+.arco-strategy-date{display:flex;align-items:center;gap:8px;padding:10px;border-radius:11px;background:#0b1528;border:1px solid #2b3d5d;color:#81e7e5;font-size:11px}
+.arco-strategy-date span{font-size:17px}
+.arco-strategy-date b{font-weight:700}
+.arco-strategy-card-foot{display:flex;align-items:center;gap:8px;margin-top:12px;color:#94a9c7;font-size:9px}
+.arco-strategy-dot{width:6px;height:6px;border-radius:50%;background:#a78bfa;box-shadow:0 0 8px #a78bfa}
+.arco-strategy-footer{margin-top:15px;padding:11px 14px;border-right:3px solid #a58aff;border-radius:10px;background:#17223c;color:#b9c9e2;font-size:10px;line-height:2}
+@media(max-width:780px){.arco-strategy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.arco-strategy-grid{grid-template-columns:1fr}.arco-strategy-head{padding:15px}.arco-strategy-orbit{width:52px;height:52px;font-size:24px}.arco-strategy-card h3{min-height:0}}
+</style>
 <style id="arco-junior-study-style">
 .arco-timeline .arco-session.break{margin:3px 0;padding:7px 10px;border:1px dashed #b88d4938;border-radius:10px;background:#a77b2510}
 .arco-timeline .arco-session.break time,.arco-timeline .arco-session.break .arco-session-info b{color:#d9b979}
@@ -2743,13 +2769,30 @@ if ('serviceWorker' in navigator) {
   {day:'جمعه',kind:'آزمون و جمع‌بندی هفتگی · ۶ صبح تا ۸ شب',long:true,items:[['۰۶:۰۰ – ۰۷:۲۰','مرور زیست','مرور نکات و شکل‌های هفته','review'],['۰۷:۲۰ – ۰۷:۵۰','صبحانه و استراحت','','break'],['۰۷:۵۰ – ۰۹:۱۰','آزمون هفتگی','آزمون ترکیبی از درس‌های خوانده‌شده','test'],['۰۹:۱۰ – ۰۹:۳۰','استراحت','','break'],['۰۹:۳۰ – ۱۰:۵۰','تحلیل آزمون','بررسی پاسخ‌ها و علت اشتباه‌ها','review'],['۱۰:۵۰ – ۱۱:۱۰','استراحت','','break'],['۱۱:۱۰ – ۱۲:۲۰','ریاضی و فیزیک','رفع اشکال سؤال‌های آزمون','study'],['۱۲:۲۰ – ۱۳:۳۰','ناهار و استراحت','','break'],['۱۳:۳۰ – ۱۴:۵۰','شیمی و زمین‌شناسی','مرور و تمرین منتخب','study'],['۱۴:۵۰ – ۱۵:۱۰','استراحت','','break'],['۱۵:۱۰ – ۱۶:۳۰','زیست‌شناسی ۲','تست ترکیبی و تحلیل','test'],['۱۶:۳۰ – ۱۷:۰۰','استراحت و میان‌وعده','','break'],['۱۷:۰۰ – ۱۸:۱۰','دروس عمومی','فارسی، عربی، دینی و زبان','study'],['۱۸:۱۰ – ۱۸:۴۰','استراحت','','break'],['۱۸:۴۰ – ۱۹:۳۰','مرور هفتگی','تکمیل دفتر اشتباهات','review'],['۱۹:۳۰ – ۲۰:۰۰','برنامه هفته بعد','مشخص‌کردن مباحث عقب‌مانده','review']]}
  ]
  };
+ const strategicChapters={
+  'دهم':['دنیای زنده','گوارش و جذب مواد','تبادلات گازی','گردش مواد در بدن','تنظیم اسمزی و دفع مواد زائد','از یاخته تا گیاه','جذب و انتقال مواد در گیاهان'],
+  'یازدهم':['تنظیم عصبی','حواس','دستگاه حرکتی','تنظیم شیمیایی','ایمنی','تقسیم یاخته','تولیدمثل','تولیدمثل نهاندانگان','پاسخ گیاهان به محرک‌ها'],
+  'دوازدهم':['مولکول‌های اطلاعاتی','جریان اطلاعات در یاخته','انتقال اطلاعات در نسل‌ها','تغییر در اطلاعات وراثتی','از ماده به انرژی','از انرژی به ماده','فناوری‌های نوین زیستی','رفتارهای جانوران']
+ };
+ function renderStrategicPlan(grade){
+  const chapters=strategicChapters[grade]||[];
+  const start=new Date(Date.UTC(2026,11,20,12,0,0));
+  const dateFmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long',year:'numeric'});
+  const cards=chapters.map((chapter,index)=>{
+   const date=new Date(start.getTime()+index*7*86400000);
+   const dateText=dateFmt.format(date);
+   const status=index===0?'هفته جاری':index===1?'هفته بعد':'هفته '+(index+1);
+   return '<article class="arco-strategy-card '+(index===0?'is-current':'')+'"><div class="arco-strategy-card-top"><span class="arco-strategy-week">'+status+'</span><span class="arco-strategy-chapter">فصل '+(index+1)+'</span></div><h3>'+chapter+'</h3><div class="arco-strategy-date"><span>◷</span><b>یکشنبه · '+dateText+'</b></div><div class="arco-strategy-card-foot"><span>آزمون هفتگی زیست '+grade+'</span><span class="arco-strategy-dot"></span></div></article>';
+  }).join('');
+  return '<section class="arco-strategy"><header class="arco-strategy-head"><div><span class="arco-strategy-kicker">ARCO / WEEKLY EXAM ROADMAP</span><h2>تقویم آزمون‌های راهبردی '+grade+'</h2><p>هر یکشنبه، یک فصل جلوتر؛ قدم‌به‌قدم تا تسلط کامل بر کتاب درسی</p></div><div class="arco-strategy-orbit">🧬</div></header><div class="arco-strategy-summary"><span>⚡ آزمون ثابت: هر یکشنبه</span><span>📚 فصل‌بندی مطابق کتاب درسی</span><span>🗓️ شروع برنامه: ۲۹ آذر ۱۴۰۵</span></div><div class="arco-strategy-grid">'+cards+'</div><div class="arco-strategy-footer">ترتیب فصل‌ها مطابق فهرست کتاب رسمی زیست‌شناسی این پایه تنظیم شده است. تاریخ‌ها به‌صورت هفتگی و خودکار از تاریخ شروع محاسبه می‌شوند.</div></section>';
+ }
  function renderDay(day){
   const rows=day.items.map(x=>'<div class="arco-session '+x[3]+'"><time>'+x[0]+'</time><div class="arco-session-info"><b>'+x[1]+'</b><small>'+x[2]+'</small></div></div>').join('');
   return '<article class="arco-day '+(day.long?'friday arco-long-day':'')+'"><div class="arco-day-head"><h3>'+day.day+'</h3><small>'+day.kind+'</small></div><div class="arco-timeline">'+rows+'</div></article>';
  }
  function renderPlan(grade){
   const days=plans[grade],cards=days.map(renderDay).join('');
-  list.innerHTML='<section class="arco-study"><header class="arco-study-hero"><div><span class="arco-study-kicker">ARCO+ / STUDY SYSTEM</span><h2>برنامه مطالعاتی زیست '+grade+'</h2><p>برنامه هفتگی فشرده و متعادل، با زمان مشخص برای درس، تست، مرور و استراحت</p></div><div class="arco-study-emblem">✦</div></header><div class="arco-study-legend"><span><i style="background:#a78bfa"></i>مطالعه و تمرین</span><span><i style="background:#55dfe0"></i>تست و آزمون</span><span><i style="background:#e5b86b"></i>استراحت و وعده غذایی</span><span>⏱️ پنج‌شنبه و جمعه: ۶ تا ۲۰</span></div><div class="arco-study-days">'+cards+'</div><div class="arco-study-note">برنامه برای رشته تجربی چیده شده و درس‌های تخصصی و عمومی را پوشش می‌دهد. زمان‌های استراحت، وعده‌های غذایی و تحلیل آزمون را حذف نکن. اگر به‌خاطر مدرسه یا کلاس از برنامه عقب افتادی، اولویت با خواب کافی و جابه‌جایی منطقی مباحث است، نه فشرده‌تر کردن شب.</div></section>';
+  list.innerHTML='<section class="arco-study"><header class="arco-study-hero"><div><span class="arco-study-kicker">ARCO+ / STUDY SYSTEM</span><h2>برنامه مطالعاتی زیست '+grade+'</h2><p>برنامه هفتگی فشرده و متعادل، با زمان مشخص برای درس، تست، مرور و استراحت</p></div><div class="arco-study-emblem">✦</div></header><div class="arco-study-legend"><span><i style="background:#a78bfa"></i>مطالعه و تمرین</span><span><i style="background:#55dfe0"></i>تست و آزمون</span><span><i style="background:#e5b86b"></i>استراحت و وعده غذایی</span><span>⏱️ پنج‌شنبه و جمعه: ۶ تا ۲۰</span></div><div class="arco-study-days">'+cards+'</div><div class="arco-study-note">برنامه برای رشته تجربی چیده شده و درس‌های تخصصی و عمومی را پوشش می‌دهد. زمان‌های استراحت، وعده‌های غذایی و تحلیل آزمون را حذف نکن. اگر به‌خاطر مدرسه یا کلاس از برنامه عقب افتادی، اولویت با خواب کافی و جابه‌جایی منطقی مباحث است، نه فشرده‌تر کردن شب.</div></section>'+renderStrategicPlan(grade);
   if(count)count.textContent='برنامه هفتگی '+grade;
  }
  tabs.addEventListener('click',function(event){
@@ -2776,7 +2819,7 @@ if ('serviceWorker' in navigator) {
    const morningSlots=day.morning?day.morning.split(' / ').map((subject,index)=>'<span>'+(day.morning.includes(' / ')?(index===0?'۷ تا ۹':'۹ تا ۱۲')+' · ':'۷ تا ۱۲ · ')+subject+'</span>').join(''):'';
    return '<article class="arco-day '+(day.friday?'friday':'')+'"><div class="arco-day-head"><h3>'+day.name+'</h3><small>'+(day.friday?'روز جمع‌بندی':'برنامه روزانه')+'</small></div>'+(day.morning?'<div class="arco-morning"><strong>کلاس صبح</strong><div class="arco-morning-slots">'+morningSlots+'</div></div>':'')+sessions+'</article>';
   }).join('');
-  list.innerHTML='<section class="arco-study"><header class="arco-study-hero"><div><span class="arco-study-kicker">ARCO+ / STUDY SYSTEM</span><h2>نقشه راه مطالعاتی دوازدهم</h2><p>برنامه هفتگی منظم برای تعادل بین مطالعه تشریحی، تستی و کلاس‌ها</p></div><div class="arco-study-emblem">✦</div></header><div class="arco-study-legend"><span><i style="background:#a78bfa"></i>مطالعه تشریحی</span><span><i style="background:#55dfe0"></i>جلسه تستی</span><span>⏱️ زمان‌بندی هفتگی</span></div><div class="arco-study-days">'+cards+'</div><div class="arco-study-note">جمعه به‌صورت ویژه برای جمع‌بندی هفتگی در نظر گرفته شده است. ساعت کلاس‌های صبح در روزهای شنبه تا پنج‌شنبه طبق برنامه اعلام‌شده است.</div></section>';
+  list.innerHTML='<section class="arco-study"><header class="arco-study-hero"><div><span class="arco-study-kicker">ARCO+ / STUDY SYSTEM</span><h2>نقشه راه مطالعاتی دوازدهم</h2><p>برنامه هفتگی منظم برای تعادل بین مطالعه تشریحی، تستی و کلاس‌ها</p></div><div class="arco-study-emblem">✦</div></header><div class="arco-study-legend"><span><i style="background:#a78bfa"></i>مطالعه تشریحی</span><span><i style="background:#55dfe0"></i>جلسه تستی</span><span>⏱️ زمان‌بندی هفتگی</span></div><div class="arco-study-days">'+cards+'</div><div class="arco-study-note">جمعه به‌صورت ویژه برای جمع‌بندی هفتگی در نظر گرفته شده است. ساعت کلاس‌های صبح در روزهای شنبه تا پنج‌شنبه طبق برنامه اعلام‌شده است.</div></section>'+renderStrategicPlan('دوازدهم');
   if(count)count.textContent='برنامه هفتگی دوازدهم';
  }
 })();
