@@ -1861,22 +1861,19 @@ function render(){
  $("gradeTitle").textContent="زیست "+grade;
  $("resourceList").innerHTML="";
  if(kind==="آنلاین"){
-  const strategy=document.createElement("section");strategy.className="online-exam-hub";
-  strategy.innerHTML='<div class="online-exam-head"><span class="online-exam-kicker">ARCO · EXAM ROADMAP</span><span class="online-exam-status"><i></i> به‌زودی تکمیل می‌شود</span></div><div class="online-exam-main"><div class="online-exam-copy"><h3>🧭 برنامه راهبردی آزمون</h3><p>نقشه راه مطالعه، بودجه‌بندی مباحث و برنامه‌ریزی برای آزمون‌های سالیانه ARCO</p></div></div><div class="strategy-placeholder" style="padding:16px 20px;border-top:1px solid rgba(130,150,255,.16);color:var(--muted,#aab1c8);font-size:13px">محتوای این بخش به‌زودی اضافه می‌شود. فعلاً این قسمت برای تکمیل برنامه راهبردی آماده شده است.</div>';
-  $("resourceList").append(strategy);
   if(grade!=="دهم"&&grade!=="یازدهم"){
-   $("countLabel").textContent="برنامه راهبردی آزمون";
-   const empty=document.createElement("div");empty.className="empty";empty.textContent="برنامه راهبردی آزمون در حال آماده‌سازی است.";
-   $("resourceList").append(empty);return;
-  }
-   $("countLabel").textContent="فعلاً آزمون فعالی برای این پایه وجود ندارد";
-   const empty=document.createElement("div");empty.className="empty";empty.textContent="در بخش آزمون سالیانه، فعلاً آزمون پایه‌های دهم و یازدهم فعال است.";
+   $("countLabel").textContent="آزمون سالیانه";
+   const empty=document.createElement("div");empty.className="empty";
+   empty.textContent="آزمون سالیانه در حال حاضر برای پایه‌های دهم و یازدهم فعال است.";
    $("resourceList").append(empty);return;
   }
   $("countLabel").textContent=grade==="یازدهم"?"آزمون سالیانه ARCO · آزمون ۱ یازدهم":"آزمون سالیانه ARCO · آزمون ۱ دهم";
   const wrap=document.createElement("section");wrap.className="online-exam-hub";
-  wrap.innerHTML='<div class="online-exam-head"><span class="online-exam-kicker">ARCO · ANNUAL BIOLOGY EXAM</span><span class="online-exam-status"><i></i> آزمون ویژه</span></div><div class="online-exam-main"><div class="online-exam-copy"><h3>آزمون سالیانه زیست '+grade+'</h3><p>'+(grade==="یازدهم"?"۱۴ سؤال چهارگزینه‌ای · زمان آزمون ۲۷ دقیقه":"۲۵ سؤال چهارگزینه‌ای · زمان آزمون ۳۰ دقیقه")+' · درصد و کارنامه تحلیلی بلافاصله پس از پایان</p></div></div><div id="arcoOnlineExamApp" data-grade="'+grade+'"></div>';
-  $("resourceList").append(wrap);if(typeof window.mountArcoOnlineExam==="function")window.mountArcoOnlineExam();return;
+  wrap.innerHTML='<div class="online-exam-head"><span class="online-exam-kicker">ARCO · ANNUAL BIOLOGY EXAM</span><span class="online-exam-status"><i></i> آزمون ویژه</span></div><div class="online-exam-main"><div class="online-exam-copy"><h3>آزمون سالیانه زیست '+grade+'</h3><p>'+(grade==="یازدهم"?"۱۴ سؤال چهارگزینه‌ای · زمان آزمون ۲۰ دقیقه":"۲۵ سؤال چهارگزینه‌ای · زمان آزمون ۲۰ دقیقه")+' · درصد و کارنامه تحلیلی بلافاصله پس از پایان</p></div></div><div id="arcoOnlineExamApp" data-grade="'+grade+'"></div>';
+  $("resourceList").append(wrap);
+  if(typeof window.mountArcoOnlineExam==="function")window.mountArcoOnlineExam();
+  else {const wait=document.createElement("div");wait.className="empty";wait.textContent="در حال بارگذاری آزمون؛ لطفاً چند لحظه دیگر تلاش کن.";wrap.append(wait);}
+  return;
  }
  if(kind==="آموزشی"){
   const sections=[
@@ -2371,11 +2368,11 @@ try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{i
 <script src="./arco-supabase-config.js?v=20261204a"></script>
 <script src="./arco-auth.js?v=20261204-email1" defer></script>
 
-<script src="./arco-experience.js?v=20261125b" defer></script>
+<script src="./arco-experience.js?v=20261219a" defer></script>
 <script src="./arco-feature-poster.js?v=20261126-poster2" defer></script>
 <script src="./arco-consultation.js?v=20261204c" defer></script>
 <script src="./arco-reference-design.js?v=20261216h" defer></script>
-<script src="./arco-online-exam-25azar.js?v=20261218-exam5" defer></script>
+<script src="./arco-online-exam-25azar.js?v=20261219a" defer></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
