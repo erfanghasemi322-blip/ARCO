@@ -824,7 +824,7 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 </section>
 <section class="workspace" id="learning">
 <div class="main-panel"><div class="resource-head"><h3 id="gradeTitle">زیست دهم</h3><span id="countLabel">۰ منبع</span></div>
-<div class="tabs" id="resourceTabs"><button class="tab active" data-kind="کتاب">کتاب درسی PDF</button><button class="tab" data-kind="آموزشی">کمک آموزشی</button><button class="tab" data-kind="تستی">آزمون تستی</button><button class="tab" data-kind="تشریحی">آزمون تشریحی</button><button class="tab online-tab" data-kind="آنلاین"><span class="tab-neon-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M8 9h8M8 13h4"/></svg></span><span>آزمون سالیانه ARCO</span></button><button class="tab video-tab" data-kind="فیلم"><span class="tab-neon-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg></span><span>فیلم‌های آموزشی</span></button><button class="tab arco-plus-tab" type="button" data-kind="arco-plus"><span class="tab-neon-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span>ARCO+</span></button></div>
+<div class="tabs" id="resourceTabs"><button class="tab active" data-kind="کتاب">کتاب درسی PDF</button><button class="tab" data-kind="آموزشی">کمک آموزشی</button><button class="tab" data-kind="تستی">آزمون تستی</button><button class="tab" data-kind="تشریحی">آزمون تشریحی</button><button class="tab online-tab" data-kind="آنلاین"><span class="tab-neon-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M8 9h8M8 13h4"/></svg></span><span>آزمون سالیانه ARCO</span></button><button class="tab strategy-tab" data-kind="راهبردی"><span class="tab-neon-icon" aria-hidden="true">🧬</span><span>برنامه راهبردی آزمون</span></button><button class="tab video-tab" data-kind="فیلم"><span class="tab-neon-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg></span><span>فیلم‌های آموزشی</span></button><button class="tab arco-plus-tab" type="button" data-kind="arco-plus"><span class="tab-neon-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span>ARCO+</span></button></div>
 <div id="resourceList" class="resource-list"></div>
 </div>
 </section>
@@ -1860,6 +1860,12 @@ function startArcoOnlineScheduleClock(){updateArcoOnlineSchedule();if(arcoOnline
 function render(){
  $("gradeTitle").textContent="زیست "+grade;
  $("resourceList").innerHTML="";
+ if(kind==="راهبردی"){
+  $("countLabel").textContent="برنامه راهبردی آزمون زیست "+grade;
+  if(typeof window.ARCO_RENDER_STRATEGIC_PLAN==="function")$("resourceList").innerHTML=window.ARCO_RENDER_STRATEGIC_PLAN(grade);
+  else $("resourceList").innerHTML='<div class="empty">برنامه راهبردی در حال بارگذاری است؛ چند لحظه دیگر تلاش کن.</div>';
+  return;
+ }
  if(kind==="آنلاین"){
   if(grade!=="دهم"&&grade!=="یازدهم"&&grade!=="دوازدهم"){
    $("countLabel").textContent="آزمون سالیانه";
@@ -2662,7 +2668,8 @@ if ('serviceWorker' in navigator) {
 @media(max-width:560px){.grade{padding:16px!important;min-height:158px!important}.grade h3{font-size:19px!important}.grade p{font-size:10px;line-height:1.8}}
 </style>
 <style id="arco-plus-tab-style">
-#resourceTabs .arco-plus-tab{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;position:relative;overflow:hidden;border-color:#9875ff88;background:linear-gradient(120deg,#241b4a,#102d45);color:#e4dcff;transition:transform .22s,box-shadow .22s,border-color .22s}
+.strategy-tab{border-color:#4b9eaa!important;background:linear-gradient(120deg,#102f45,#25204b)!important;color:#b9f5f0!important}.strategy-tab .tab-neon-icon{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:9px;background:linear-gradient(145deg,#174e62,#453477);box-shadow:0 0 12px #51dce455;font-size:16px}.strategy-tab:hover,.strategy-tab.active{border-color:#68e8e2!important;background:linear-gradient(110deg,#155b70,#51408a)!important;box-shadow:0 0 22px #45d9d455!important;color:#fff!important}
+ #resourceTabs .arco-plus-tab{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;position:relative;overflow:hidden;border-color:#9875ff88;background:linear-gradient(120deg,#241b4a,#102d45);color:#e4dcff;transition:transform .22s,box-shadow .22s,border-color .22s}
 #resourceTabs .arco-plus-tab .tab-neon-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#32245f,#123d50);border:1px solid #a58aff99;color:#c1aaff;box-shadow:0 0 13px #9875ff44}
 #resourceTabs .arco-plus-tab .tab-neon-icon svg{width:19px;height:19px;filter:drop-shadow(0 0 5px currentColor)}
 #resourceTabs .arco-plus-tab:hover,#resourceTabs .arco-plus-tab.active{transform:translateY(-2px);border-color:#b69cff;background:linear-gradient(110deg,#59428f,#155c70);color:#fff;box-shadow:0 0 22px #9875ff55}
@@ -2786,6 +2793,7 @@ if ('serviceWorker' in navigator) {
   }).join('');
   return '<section class="arco-strategy"><header class="arco-strategy-head"><div><span class="arco-strategy-kicker">ARCO / WEEKLY EXAM ROADMAP</span><h2>تقویم آزمون‌های راهبردی '+grade+'</h2><p>هر یکشنبه، یک فصل جلوتر؛ قدم‌به‌قدم تا تسلط کامل بر کتاب درسی</p></div><div class="arco-strategy-orbit">🧬</div></header><div class="arco-strategy-summary"><span>⚡ آزمون ثابت: هر یکشنبه</span><span>📚 فصل‌بندی مطابق کتاب درسی</span><span>🗓️ شروع برنامه: ۲۹ آذر ۱۴۰۵</span></div><div class="arco-strategy-grid">'+cards+'</div><div class="arco-strategy-footer">ترتیب فصل‌ها مطابق فهرست کتاب رسمی زیست‌شناسی این پایه تنظیم شده است. تاریخ‌ها به‌صورت هفتگی و خودکار از تاریخ شروع محاسبه می‌شوند.</div></section>';
  }
+ window.ARCO_RENDER_STRATEGIC_PLAN=renderStrategicPlan;
  function renderDay(day){
   const rows=day.items.map(x=>'<div class="arco-session '+x[3]+'"><time>'+x[0]+'</time><div class="arco-session-info"><b>'+x[1]+'</b><small>'+x[2]+'</small></div></div>').join('');
   return '<article class="arco-day '+(day.long?'friday arco-long-day':'')+'"><div class="arco-day-head"><h3>'+day.day+'</h3><small>'+day.kind+'</small></div><div class="arco-timeline">'+rows+'</div></article>';
