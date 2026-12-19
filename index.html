@@ -1861,7 +1861,14 @@ function render(){
  $("gradeTitle").textContent="زیست "+grade;
  $("resourceList").innerHTML="";
  if(kind==="آنلاین"){
+  const strategy=document.createElement("section");strategy.className="online-exam-hub";
+  strategy.innerHTML='<div class="online-exam-head"><span class="online-exam-kicker">ARCO · EXAM ROADMAP</span><span class="online-exam-status"><i></i> به‌زودی تکمیل می‌شود</span></div><div class="online-exam-main"><div class="online-exam-copy"><h3>🧭 برنامه راهبردی آزمون</h3><p>نقشه راه مطالعه، بودجه‌بندی مباحث و برنامه‌ریزی برای آزمون‌های سالیانه ARCO</p></div></div><div class="strategy-placeholder" style="padding:16px 20px;border-top:1px solid rgba(130,150,255,.16);color:var(--muted,#aab1c8);font-size:13px">محتوای این بخش به‌زودی اضافه می‌شود. فعلاً این قسمت برای تکمیل برنامه راهبردی آماده شده است.</div>';
+  $("resourceList").append(strategy);
   if(grade!=="دهم"&&grade!=="یازدهم"){
+   $("countLabel").textContent="برنامه راهبردی آزمون";
+   const empty=document.createElement("div");empty.className="empty";empty.textContent="برنامه راهبردی آزمون در حال آماده‌سازی است.";
+   $("resourceList").append(empty);return;
+  }
    $("countLabel").textContent="فعلاً آزمون فعالی برای این پایه وجود ندارد";
    const empty=document.createElement("div");empty.className="empty";empty.textContent="در بخش آزمون سالیانه، فعلاً آزمون پایه‌های دهم و یازدهم فعال است.";
    $("resourceList").append(empty);return;
