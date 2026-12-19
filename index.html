@@ -2052,6 +2052,7 @@ $("gradeConvert").addEventListener("click",()=>{const score=Number($("gradeScore
 
 load();
 const farahmandniaVideo={grade:"دوازدهم",kind:"فیلم",title:"نکته و تست استاد فرهمندنیا",url:"https://www.aparat.com/v/xjgrwlu",sourceLabel:"فیلم آموزشی زیست دوازدهم"};
+const twelfthExamPrepVideo={grade:"دوازدهم",kind:"فیلم",title:"آمادگی امتحان تشریحی فصل ۱",url:"https://www.aparat.com/v/tip83zc",sourceLabel:"فیلم آموزشی زیست دوازدهم"};
 const tenthVideos=[
  {grade:"دهم",kind:"فیلم",title:"فصل اول · دنیای زنده | استاد رضا عسگری",url:"https://www.aparat.com/v/huji3ur",sourceLabel:"تدریس تشریحی زیست دهم"},
  {grade:"دهم",kind:"فیلم",title:"فصل دوم · گوارش و جذب مواد | استاد رضا عسگری",url:"https://www.aparat.com/v/gnzrquz",sourceLabel:"تدریس تشریحی زیست دهم"},
@@ -2065,6 +2066,7 @@ for(const video of tenthVideos){
 }
 if(videosChanged)persist();
 if(!resources.some(x=>x.grade===farahmandniaVideo.grade&&x.kind===farahmandniaVideo.kind&&x.url===farahmandniaVideo.url)){resources.push(farahmandniaVideo);persist()}
+if(!resources.some(x=>x.grade===twelfthExamPrepVideo.grade&&x.kind===twelfthExamPrepVideo.kind&&x.url===twelfthExamPrepVideo.url)){resources.push(twelfthExamPrepVideo);persist()}
 render();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
