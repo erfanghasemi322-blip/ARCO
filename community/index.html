@@ -36,7 +36,7 @@
         <span class="mark">🧬</span>
         <span>ARCO Community<small>انجمن پرسش و پاسخ دانش‌آموزی</small></span>
       </a>
-      <div class="actions"><a class="btn secondary small" href="../" aria-label="بازگشت به سایت اصلی ARCO">← بازگشت به سایت</a><span id="communityUserChip" class="userchip" hidden></span><button id="communityAuthBtn" class="btn small" type="button">ورود / ثبت‌نام</button></div>
+      <div class="actions"><a class="btn secondary small" href="../" aria-label="بازگشت به سایت اصلی ARCO">← بازگشت به سایت</a></div>
     </div>
   </header>
 
@@ -81,7 +81,7 @@
           <div><label class="label" for="qGrade">پایه تحصیلی</label><select id="qGrade" class="field" required><option>دهم</option><option>یازدهم</option><option>دوازدهم</option></select></div>
           <div><label class="label" for="qSubject">درس</label><select id="qSubject" class="field" required><option>زیست‌شناسی</option><option>شیمی</option><option>فیزیک</option><option>ریاضی</option><option>زمین‌شناسی</option><option>عمومی</option><option>سایر</option></select></div>
         </div>
-        <div><label class="label" for="qAuthor">نام نمایشی</label><input id="qAuthor" class="field" maxlength="40" readonly placeholder="نام پروفایل حساب ARCO"></div>
+        <div><label class="label" for="qAuthor">نام کاربری نمایشی</label><input id="qAuthor" class="field" maxlength="40" minlength="2" required placeholder="مثلاً زیست‌دوست"></div>
         <div><label class="label" for="qTitle">عنوان سؤال</label><input id="qTitle" class="field" maxlength="140" required placeholder="سؤالت رو کوتاه و واضح بنویس"></div>
         <div><label class="label" for="qBody">توضیحات سؤال</label><textarea id="qBody" class="field" rows="5" maxlength="5000" required placeholder="هرچی لازمه برای فهم سؤال توضیح بده…"></textarea></div>
         <div class="hint">سؤال‌ها برای همه قابل مشاهده‌اند. لطفاً فقط محتوای درسی و محترمانه منتشر کن.</div>
@@ -98,19 +98,6 @@
     </div>
   </div>
 
-  <div id="authModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-    <div class="modal">
-      <div class="modalHead"><h3 id="authTitle">ثبت‌نام در انجمن ARCO</h3><button class="close" data-close="authModal" aria-label="بستن">×</button></div>
-      <form id="communityAuthForm" class="formgrid">
-        <div><label class="label" for="communityUsername">نام کاربری</label><input id="communityUsername" class="field" maxlength="24" required autocomplete="username" placeholder="مثلاً erfan_12"></div>
-        <div><label class="label" for="communityDisplayName">نام و نام خانوادگی</label><input id="communityDisplayName" class="field" maxlength="40" required autocomplete="name" placeholder="نامی که در انجمن دیده می‌شود"></div>
-        <button id="communityAuthSubmit" class="btn" type="submit">ثبت‌نام و ورود به انجمن</button>
-        <div class="hint">رمز عبور و کد تأیید لازم نیست. با ثبت این سه مورد مستقیماً وارد انجمن می‌شوی.</div>
-        <div id="communityAuthStatus" class="status" role="status"></div>
-      </form>
-    </div>
-  </div>
-
   <script>
     (() => {
       const SUPABASE_URL = 'https://addyhdpnbgmoderqlrka.supabase.co';
@@ -118,31 +105,6 @@
       const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       const $ = (id) => document.getElementById(id);
       const state = { questions:[], answerCounts:{}, activeQuestion:null };
-      let currentUser = null, currentProfile = null;
-      function authStatus(message, kind='') { const el=$('communityAuthStatus'); if(el){el.textContent=message;el.className='status '+kind;} }
-      function openAuth() { show('authModal'); authStatus(''); }
-      async function refreshCommunityUser(user) {
-        currentUser=user||null; currentProfile=null;
-        const btn=$('communityAuthBtn'), chip=$('communityUserChip');
-        if(!currentUser){btn.textContent='ورود / ثبت‌نام';chip.hidden=true;return;}
-        const {data}=await client.from('profiles').select('id,display_name,avatar,username,email').eq('id',currentUser.id).maybeSingle();
-        if(data) currentProfile=data;
-        else {
-          const meta=currentUser.user_metadata||{};
-          const fallback=String(meta.preferred_name||'دانش‌آموز').slice(0,40);
-          const profile={id:currentUser.id,display_name:fallback,username:String(meta.username||''),email:String(meta.contact_email||''),avatar:'🧬'};
-          const {data:created}=await client.from('profiles').upsert(profile,{onConflict:'id'}).select('id,display_name,avatar,username,email').single();
-          currentProfile=created||profile;
-        }
-        const label=currentProfile?.display_name||'حساب من';
-        btn.textContent='خروج از حساب';
-        chip.textContent='👤 '+label;chip.hidden=false;
-      }
-      async function requireCommunityUser() {
-        const {data}=await client.auth.getUser();
-        if(!data.user){openAuth();authStatus('برای ثبت سؤال و پاسخ، ابتدا ثبت‌نام کن.');return false;}
-        await refreshCommunityUser(data.user);return true;
-      }
       const faDate = (value) => new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(new Date(value));
       const safe = (value='') => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       const initials = (name='؟') => [...name.trim()][0] || '؟';
@@ -200,32 +162,32 @@
           <div class="divider"></div>
           <h4 style="margin:0 0 8px">پاسخ‌ها · ${(answers||[]).length}</h4>
           <div id="answersList">${(answers||[]).length?(answers||[]).map(a=>`<div class="answer"><div class="answerHead"><span class="author"><span class="avatar">${safe(initials(a.author_name))}</span>${safe(a.author_name)}</span><span>${faDate(a.created_at)}</span></div><p>${safe(a.body)}</p><div class="hint">برای حفظ فضای دوستانه، پاسخ محترمانه بنویس.</div></div>`).join(''):'<div class="empty">هنوز پاسخی ثبت نشده؛ می‌تونی اولین نفر باشی.</div>'}</div>
-          <div class="answerForm"><h4>پاسخت رو بنویس</h4><div class="formgrid"><div class="hint">پاسخ با نام پروفایل حساب ARCO تو ثبت می‌شود.</div><textarea id="answerBody" class="field" rows="3" maxlength="3000" placeholder="پاسخ یا توضیحت رو اینجا بنویس…"></textarea><button id="sendAnswer" class="btn small" style="margin-top:9px">ثبت پاسخ</button><div id="answerStatus" class="status"></div></div></div>`;
+          <div class="answerForm"><h4>پاسخت رو بنویس</h4><div class="formgrid"><div><label class="label" for="answerAuthor">نام کاربری نمایشی</label><input id="answerAuthor" class="field" maxlength="40" minlength="2" placeholder="مثلاً زیست‌دوست" required></div><textarea id="answerBody" class="field" rows="3" maxlength="3000" placeholder="پاسخ یا توضیحت رو اینجا بنویس…"></textarea><button id="sendAnswer" class="btn small" style="margin-top:9px">ثبت پاسخ</button><div id="answerStatus" class="status"></div></div></div>`;
       }
 
       async function sendAnswer(q) {
-        if(!await requireCommunityUser())return;
-        const author_name=String(currentProfile?.display_name||currentUser.email?.split('@')[0]||'دانش‌آموز').slice(0,40);
+        const author_name=$('answerAuthor').value.trim();
         const body=$('answerBody').value.trim();
+        if(author_name.length<2||author_name.length>40){status('answerStatus','نام نمایشی باید بین ۲ تا ۴۰ نویسه باشد.','error');return;}
         if(body.length<2||body.length>3000){status('answerStatus','متن پاسخ باید بین ۲ تا ۳۰۰۰ نویسه باشد.','error');return;}
         $('sendAnswer').disabled=true;
-        const {error}=await client.from('community_answers').insert({question_id:q.id,author_id:currentUser.id,author_name,body});
+        const {error}=await client.from('community_answers').insert({question_id:q.id,author_name,body});
         $('sendAnswer').disabled=false;
         if(error){status('answerStatus','ثبت پاسخ انجام نشد. دوباره تلاش کن.','error');return;}
         await openQuestion(q.id);await loadQuestions();
       }
+      document.addEventListener('click',e=>{if(e.target?.id==='sendAnswer'&&state.activeQuestion)sendAnswer(state.activeQuestion);});
 
-      $('askBtn').addEventListener('click',async()=>{if(!await requireCommunityUser())return;status('askStatus','');$('qAuthor').value=String(currentProfile?.display_name||currentUser.email?.split('@')[0]||'دانش‌آموز').slice(0,40);show('askModal');});
+      $('askBtn').addEventListener('click',()=>{status('askStatus','');$('qAuthor').value='';show('askModal');});
       $('askForm').addEventListener('submit',async e=>{
         e.preventDefault();
-        if(!await requireCommunityUser())return;
-        const author_name=String(currentProfile?.display_name||currentUser.email?.split('@')[0]||'دانش‌آموز').slice(0,40);
+        const author_name=$('qAuthor').value.trim();
         const title=$('qTitle').value.trim(),body=$('qBody').value.trim();
-        if(author_name.length<2||author_name.length>40){status('askStatus','یک نام نمایشی ۲ تا ۴۰ حرفی وارد کن.','error');return;}
+        if(author_name.length<2||author_name.length>40){status('askStatus','نام نمایشی باید بین ۲ تا ۴۰ نویسه باشد.','error');return;}
         if(title.length<5||body.length<5){status('askStatus','عنوان و توضیحات رو کامل‌تر بنویس.','error');return;}
         const submit=$('askForm').querySelector('button[type="submit"]');
         submit.disabled=true;
-        const {error}=await client.from('community_questions').insert({author_id:currentUser.id,author_name,grade:$('qGrade').value,subject:$('qSubject').value,title,body});
+        const {error}=await client.from('community_questions').insert({author_name,grade:$('qGrade').value,subject:$('qSubject').value,title,body});
         submit.disabled=false;
         if(error){status('askStatus','انتشار سؤال انجام نشد. دوباره تلاش کن.','error');return;}
         $('askForm').reset();hide('askModal');await loadQuestions();$('questionsSection').scrollIntoView({behavior:'smooth'});
@@ -234,52 +196,11 @@
       $('gradeFilter').addEventListener('change',renderFeed);
       $('subjectFilter').addEventListener('change',renderFeed);
       $('browseBtn').addEventListener('click',()=>$('questionsSection').scrollIntoView({behavior:'smooth'}));
-      $('communityAuthBtn').addEventListener('click',async()=>{
-        const {data}=await client.auth.getUser();
-        if(data.user){
-          const {error}=await client.auth.signOut();
-          if(error){openAuth();authStatus('خروج انجام نشد. دوباره تلاش کن.','error');}
-          else await refreshCommunityUser(null);
-        } else openAuth();
-      });
-      $('communityAuthForm').addEventListener('submit',async e=>{
-        e.preventDefault();
-        const username=$('communityUsername').value.trim();
-        const preferred_name=$('communityDisplayName').value.trim();
-        if(!/^[a-zA-Z0-9_]{3,24}$/.test(username)){authStatus('نام کاربری باید ۳ تا ۲۴ حرف انگلیسی، عدد یا زیرخط باشد.','error');return;}
-        if(preferred_name.length<2||preferred_name.length>40){authStatus('نام و نام خانوادگی را کامل وارد کن.','error');return;}
-        const submit=$('communityAuthSubmit');submit.disabled=true;
-        authStatus('در حال ساخت حساب…');
-        const {data,error}=await client.auth.signInAnonymously({options:{data:{preferred_name,username}}});
-        if(error){
-          submit.disabled=false;
-          authStatus(error.message?.toLowerCase().includes('anonymous')?'ثبت‌نام مهمان در تنظیمات سرویس هنوز فعال نیست. باید Anonymous Sign-ins در Supabase روشن شود.':'ثبت‌نام انجام نشد. اتصال انجمن را بررسی کن و دوباره تلاش کن.','error');
-          return;
-        }
-        const user=data.user;
-        const {data:profile,error:profileError}=await client.from('profiles').upsert({
-          id:user.id,display_name:preferred_name,username,email:null,avatar:'🧬'
-        },{onConflict:'id'}).select('id,display_name,avatar,username,email').single();
-        submit.disabled=false;
-        if(profileError){
-          await client.auth.signOut();
-          const msg=profileError.code==='23505'?'این نام کاربری قبلاً در انجمن ثبت شده است.':'حساب ساخته شد اما ذخیره پروفایل انجام نشد. دوباره تلاش کن.';
-          authStatus(msg,'error');return;
-        }
-        currentUser=user;currentProfile=profile;
-        await refreshCommunityUser(user);
-        authStatus('ثبت‌نام با موفقیت انجام شد! خوش اومدی 🌱','ok');
-        setTimeout(()=>hide('authModal'),700);
-      });
-      $('communityAuthBtn').dataset.initialized='1';
-      client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>refreshCommunityUser(session?.user||null),0);});
-      client.auth.getSession().then(({data})=>refreshCommunityUser(data.session?.user||null));
       document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>hide(b.dataset.close)));
       document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)hide(o.id);}));
       document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.show').forEach(o=>hide(o.id));});
 
       loadQuestions();
-      if (new URLSearchParams(location.search).get('auth') === '1') openAuth();
     })();
   </script>
 </body>
