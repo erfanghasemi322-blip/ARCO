@@ -165,6 +165,7 @@
           <h4 style="margin:0 0 8px">پاسخ‌ها · ${(answers||[]).length}</h4>
           <div id="answersList">${(answers||[]).length?(answers||[]).map(a=>`<div class="answer"><div class="answerHead"><span class="author"><span class="avatar">${safe(initials(a.author_name))}</span>${safe(a.author_name)}</span><span>${faDate(a.created_at)}</span></div><p>${safe(a.body)}</p><div class="hint">برای حفظ فضای دوستانه، پاسخ محترمانه بنویس.</div></div>`).join(''):'<div class="empty">هنوز پاسخی ثبت نشده؛ می‌تونی اولین نفر باشی.</div>'}</div>
           <div class="answerForm"><h4>پاسخت رو بنویس</h4><div class="formgrid"><div><label class="label" for="answerAuthor">نام کاربری نمایشی</label><input id="answerAuthor" class="field" maxlength="40" minlength="2" placeholder="مثلاً زیست‌دوست" required></div><textarea id="answerBody" class="field" rows="3" maxlength="3000" placeholder="پاسخ یا توضیحت رو اینجا بنویس…"></textarea><button id="sendAnswer" class="btn small" style="margin-top:9px">ثبت پاسخ</button><div id="answerStatus" class="status"></div></div></div>`;
+        $('answerAuthor').value=getSavedName();
       }
 
       async function sendAnswer(q) {
