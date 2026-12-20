@@ -105,6 +105,8 @@
       const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       const $ = (id) => document.getElementById(id);
       const state = { questions:[], answerCounts:{}, activeQuestion:null };
+      const getSavedName = () => { try { return localStorage.getItem('arcoCommunityDisplayName') || ''; } catch { return ''; } };
+      const saveName = name => { try { localStorage.setItem('arcoCommunityDisplayName', name); } catch {} };
       const faDate = (value) => new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(new Date(value));
       const safe = (value='') => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       const initials = (name='؟') => [...name.trim()][0] || '؟';
@@ -170,21 +172,23 @@
         const body=$('answerBody').value.trim();
         if(author_name.length<2||author_name.length>40){status('answerStatus','نام نمایشی باید بین ۲ تا ۴۰ نویسه باشد.','error');return;}
         if(body.length<2||body.length>3000){status('answerStatus','متن پاسخ باید بین ۲ تا ۳۰۰۰ نویسه باشد.','error');return;}
+        saveName(author_name);
         $('sendAnswer').disabled=true;
         const {error}=await client.from('community_answers').insert({question_id:q.id,author_name,body});
         $('sendAnswer').disabled=false;
         if(error){status('answerStatus','ثبت پاسخ انجام نشد. دوباره تلاش کن.','error');return;}
         await openQuestion(q.id);await loadQuestions();
       }
-      document.addEventListener('click',e=>{if(e.target?.id==='sendAnswer'&&state.activeQuestion)sendAnswer(state.activeQuestion);});
+      document.addEventListener('click',e=>{if(e.target?.id==='sendAnswer'&&state.activeQuestion){if(!$('answerAuthor').value)$('answerAuthor').value=getSavedName();sendAnswer(state.activeQuestion);}});
 
-      $('askBtn').addEventListener('click',()=>{status('askStatus','');$('qAuthor').value='';show('askModal');});
+      $('askBtn').addEventListener('click',()=>{status('askStatus','');$('qAuthor').value=getSavedName();show('askModal');});
       $('askForm').addEventListener('submit',async e=>{
         e.preventDefault();
         const author_name=$('qAuthor').value.trim();
         const title=$('qTitle').value.trim(),body=$('qBody').value.trim();
         if(author_name.length<2||author_name.length>40){status('askStatus','نام نمایشی باید بین ۲ تا ۴۰ نویسه باشد.','error');return;}
         if(title.length<5||body.length<5){status('askStatus','عنوان و توضیحات رو کامل‌تر بنویس.','error');return;}
+        saveName(author_name);
         const submit=$('askForm').querySelector('button[type="submit"]');
         submit.disabled=true;
         const {error}=await client.from('community_questions').insert({author_name,grade:$('qGrade').value,subject:$('qSubject').value,title,body});
