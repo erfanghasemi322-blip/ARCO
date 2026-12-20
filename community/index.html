@@ -104,7 +104,6 @@
       <form id="communityAuthForm" class="formgrid">
         <div><label class="label" for="communityUsername">نام کاربری</label><input id="communityUsername" class="field" maxlength="24" required autocomplete="username" placeholder="مثلاً erfan_12"></div>
         <div><label class="label" for="communityDisplayName">نام و نام خانوادگی</label><input id="communityDisplayName" class="field" maxlength="40" required autocomplete="name" placeholder="نامی که در انجمن دیده می‌شود"></div>
-        <div><label class="label" for="communityEmail">ایمیل</label><input id="communityEmail" class="field" type="email" autocomplete="email" required placeholder="name@example.com"></div>
         <button id="communityAuthSubmit" class="btn" type="submit">ثبت‌نام و ورود به انجمن</button>
         <div class="hint">رمز عبور و کد تأیید لازم نیست. با ثبت این سه مورد مستقیماً وارد انجمن می‌شوی.</div>
         <div id="communityAuthStatus" class="status" role="status"></div>
@@ -247,13 +246,11 @@
         e.preventDefault();
         const username=$('communityUsername').value.trim();
         const preferred_name=$('communityDisplayName').value.trim();
-        const email=$('communityEmail').value.trim().toLowerCase();
         if(!/^[a-zA-Z0-9_]{3,24}$/.test(username)){authStatus('نام کاربری باید ۳ تا ۲۴ حرف انگلیسی، عدد یا زیرخط باشد.','error');return;}
         if(preferred_name.length<2||preferred_name.length>40){authStatus('نام و نام خانوادگی را کامل وارد کن.','error');return;}
-        if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){authStatus('یک ایمیل معتبر وارد کن.','error');return;}
         const submit=$('communityAuthSubmit');submit.disabled=true;
         authStatus('در حال ساخت حساب…');
-        const {data,error}=await client.auth.signInAnonymously({options:{data:{preferred_name,username,contact_email:email}}});
+        const {data,error}=await client.auth.signInAnonymously({options:{data:{preferred_name,username}}});
         if(error){
           submit.disabled=false;
           authStatus(error.message?.toLowerCase().includes('anonymous')?'ثبت‌نام مهمان در تنظیمات سرویس هنوز فعال نیست. باید Anonymous Sign-ins در Supabase روشن شود.':'ثبت‌نام انجام نشد. اتصال انجمن را بررسی کن و دوباره تلاش کن.','error');
@@ -261,12 +258,12 @@
         }
         const user=data.user;
         const {data:profile,error:profileError}=await client.from('profiles').upsert({
-          id:user.id,display_name:preferred_name,username,email,avatar:'🧬'
+          id:user.id,display_name:preferred_name,username,email:null,avatar:'🧬'
         },{onConflict:'id'}).select('id,display_name,avatar,username,email').single();
         submit.disabled=false;
         if(profileError){
           await client.auth.signOut();
-          const msg=profileError.code==='23505'?'این نام کاربری یا ایمیل قبلاً در انجمن ثبت شده است.':'حساب ساخته شد اما ذخیره پروفایل انجام نشد. دوباره تلاش کن.';
+          const msg=profileError.code==='23505'?'این نام کاربری قبلاً در انجمن ثبت شده است.':'حساب ساخته شد اما ذخیره پروفایل انجام نشد. دوباره تلاش کن.';
           authStatus(msg,'error');return;
         }
         currentUser=user;currentProfile=profile;
