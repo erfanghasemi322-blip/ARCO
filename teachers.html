@@ -38,30 +38,39 @@ async function api(action,data={},auth=true){
  if(auth&&token)headers.Authorization="Bearer "+token;
  const r=await fetch(API,{method:"POST",headers,body:JSON.stringify({action,...data})});
  const d=await r.json().catch(()=>({error:"پاسخ سرور قابل خواندن نیست."}));
- if(!r.ok)throw new Error(d.error||"ارتباط با سرور برقرار نشد.");
+ if(!r.ok){const err=new Error(d.error||"ارتباط با سرور برقرار نشد.");err.status=r.status;throw err;}
  return d;
 }
 function message(id,text,type="error"){const el=document.getElementById(id);if(el){el.textContent=text;el.className=type;}}
 function authScreen(){
- app.innerHTML=`<section class="hero"><span class="kicker">ARCO TEACHER SPACE</span><h1>پنل معلمان</h1><p>با یک کد ۱۰ نویسه‌ای، پنل اختصاصی خودتان را بسازید و آزمون‌هایتان را مدیریت کنید.</p></section>
- <section class="auth-card"><h2>ورود یا ساخت پنل</h2><p class="muted">اگر برای اولین بار وارد می‌شوید، یک کد دلخواه ۱۰ نویسه‌ای شامل حروف انگلیسی و عدد انتخاب کنید. دفعات بعد با همان کد وارد شوید.</p>
- <div class="notice">کد شما کلید ورود به پنل و نتایج دانش‌آموزان است. آن را در جای امن نگه دارید و با دیگران به اشتراک نگذارید. در صورت فراموشی، بازیابی خودکار وجود ندارد.</div>
- <label class="field"><span>نام و نام خانوادگی معلم (فقط هنگام ساخت پنل)</span><input id="teacher-name" maxlength="100" autocomplete="name" placeholder="مثلاً علی رضایی"></label>
- <label class="field"><span>کد اختصاصی ۱۰ نویسه‌ای</span><input id="teacher-code" dir="ltr" maxlength="10" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="مثلاً Arco26Bio1"></label>
- <div class="actions"><button class="btn" id="create-teacher">ساخت پنل جدید</button><button class="btn secondary" id="login-teacher">ورود به پنل</button></div><div id="auth-msg"></div></section>`;
+ app.innerHTML='<section class="hero"><span class="kicker">ARCO TEACHER SPACE</span><h1>پنل معلمان</h1><p>با کد اختصاصی خود وارد شوید یا برای اولین بار پنل بسازید.</p></section>'+
+ '<section class="auth-card"><h2>ورود یا ساخت پنل</h2><p class="muted">کد ۱۰ نویسه‌ای خود را وارد کنید. اگر قبلاً پنل ساخته‌اید، وارد همان پنل می‌شوید؛ در غیر این صورت با نامتان پنل جدید ساخته می‌شود.</p>'+
+ '<div class="notice">کد شما رمز خصوصی پنل و نتایج دانش‌آموزان است. آن را با دیگران به اشتراک نگذارید و کد قابل حدس انتخاب نکنید.</div>'+
+ '<label class="field"><span>نام و نام خانوادگی معلم</span><input id="teacher-name" maxlength="100" autocomplete="name" placeholder="مثلاً علی رضایی"></label>'+
+ '<label class="field"><span>کد اختصاصی ۱۰ نویسه‌ای</span><input id="teacher-code" dir="ltr" maxlength="10" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="مثلاً sojsowbayp"></label>'+
+ '<div class="actions"><button class="btn" id="teacher-enter">ورود / ساخت پنل</button></div><div id="auth-msg"></div></section>';
  const input=document.getElementById("teacher-code");
  input.addEventListener("input",()=>input.value=input.value.replace(/[^A-Za-z0-9]/g,"").slice(0,10));
- document.getElementById("create-teacher").onclick=()=>teacherAuth("create_teacher");
- document.getElementById("login-teacher").onclick=()=>teacherAuth("login_teacher");
+ document.getElementById("teacher-enter").onclick=teacherAuth;
 }
-async function teacherAuth(action){
- const code=document.getElementById("teacher-code").value;
+async function teacherAuth(){
+ const code=document.getElementById("teacher-code").value.trim();
  if(!/^[A-Za-z0-9]{10}$/.test(code)){message("auth-msg","کد باید دقیقاً ۱۰ نویسه و فقط شامل حروف انگلیسی یا عدد باشد.");return;}
- try{const b=document.getElementById(action==="create_teacher"?"create-teacher":"login-teacher");b.disabled=true;
  const teacherName=document.getElementById("teacher-name").value.trim();
- if(action==="create_teacher" && (!teacherName || !/^[\p{Script=Arabic}\p{M}\s\u200c]+$/u.test(teacherName))){message("auth-msg","نام معلم را فقط با حروف فارسی وارد کنید.");return;}
- const d=await api(action,{code,...(action==="create_teacher"?{teacherName}:{})},false);token=d.token;localStorage.setItem(KEY,token);localStorage.setItem("arco_teacher_name",d.teacherName||"");dashboard();
- }catch(e){message("auth-msg",e.message);}finally{document.querySelectorAll(".auth-card button").forEach(x=>x.disabled=false);}
+ const btn=document.getElementById("teacher-enter");
+ btn.disabled=true;
+ try{
+   let d;
+   try{d=await api("login_teacher",{code},false);}
+   catch(loginError){
+     if(loginError.status!==401)throw loginError;
+     if(!teacherName){message("auth-msg","این کد هنوز پنلی ندارد. نام و نام خانوادگی را وارد کن تا پنل جدید ساخته شود.");return;}
+     if(!/^[\p{Script=Arabic}\p{M}\s\u200c]+$/u.test(teacherName)){message("auth-msg","نام معلم را فقط با حروف فارسی وارد کنید.");return;}
+     if(!confirm("برای این کد پنلی پیدا نشد. یک پنل جدید با همین کد ساخته شود؟"))return;
+     d=await api("create_teacher",{code,teacherName},false);
+   }
+   token=d.token;localStorage.setItem(KEY,token);localStorage.setItem("arco_teacher_name",d.teacherName||"");dashboard();
+ }catch(e){message("auth-msg",e.message);}finally{btn.disabled=false;}
 }
 function questionMarkup(n){
  return `<div class="question-card" data-question><div class="question-head"><b>سؤال ${n}</b><button type="button" class="btn danger remove-q">حذف سؤال</button></div>
