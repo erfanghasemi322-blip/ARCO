@@ -450,6 +450,15 @@ body:after{
 .teacher-launch-open b{margin-right:7px;color:#a8f4f2}
 @media(max-width:600px){.teacher-launch{align-items:flex-start;flex-wrap:wrap;padding:16px;gap:12px}.teacher-launch-icon{width:45px;height:45px}.teacher-launch-copy{flex:1 1 calc(100% - 60px)}.teacher-launch-copy h2{font-size:16px}.teacher-launch-open{margin-right:57px;padding:9px 13px}}
 
+
+/* ARCO grade caps and guidance center launcher */
+.grade h3{display:flex;align-items:center;gap:10px}
+.grade-cap{width:37px;height:37px;flex:none;display:inline-grid;place-items:center;border:1px solid #a58aff77;border-radius:12px;background:linear-gradient(145deg,#a58aff22,#51d7df18);font-size:21px;filter:drop-shadow(0 0 8px #9c7bff99);box-shadow:inset 0 0 14px #9c7bff14,0 0 14px #8b70ff22}
+.consultation-launch{text-decoration:none;color:inherit;cursor:pointer;border-color:#5d68a5aa;background:linear-gradient(110deg,#17132df2,#101b31f5 65%,#102b3cf2);transition:transform .22s,border-color .22s,box-shadow .22s}
+.consultation-launch:hover{transform:translateY(-3px);border-color:#7ce6ee;box-shadow:0 20px 48px #0006,0 0 24px #6b70ff22}
+.consultation-launch-icon{background:linear-gradient(140deg,#7654bd,#167c91);font-size:30px;color:#e8e4ff}
+@media(max-width:600px){.grade-cap{width:32px;height:32px;font-size:18px}}
+
 </style>
 <style>
 /* ARCO interactive textbook quizzes */
@@ -811,6 +820,11 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
   <div class="teacher-launch-copy"><span>ARCO TEACHER SPACE</span><h2>پنل اختصاصی معلمان</h2><p>آزمون آنلاین طراحی کنید، لینک اختصاصی بسازید و نتیجه دانش‌آموزان را یک‌جا ببینید.</p></div>
   <a href="./teachers.html" class="teacher-launch-open">ورود به پنل <b>↗</b></a>
 </section>
+<a class="teacher-launch consultation-launch" href="./advice-center.html" aria-label="ورود به مرکز مشاوره ARCO">
+  <div class="teacher-launch-icon consultation-launch-icon" aria-hidden="true">✧</div>
+  <div class="teacher-launch-copy"><span>ARCO GUIDANCE CENTER</span><h2>مرکز مشاوره ARCO</h2><p>راهنماهای روزانه برای مطالعه، برنامه‌ریزی، آزمون و مسیر پیشرفت تحصیلی.</p></div>
+  <span class="teacher-launch-open">ورود به مرکز <b>↗</b></span>
+</a>
 <section class="community-launch" aria-label="انجمن پرسش و پاسخ ARCO">
   <div class="community-orbit" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M8 11.5A5.5 5.5 0 0 1 13.5 6h21A5.5 5.5 0 0 1 40 11.5v15a5.5 5.5 0 0 1-5.5 5.5H23l-9.5 8v-8h0A5.5 5.5 0 0 1 8 26.5v-15Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 17h16M16 23h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="36.5" cy="36.5" r="5.5" fill="#10172b" stroke="#8f7aff" stroke-width="1.8"/><path d="M36.5 33.8v5.4M33.8 36.5h5.4" stroke="#b9a7ff" stroke-width="1.5" stroke-linecap="round"/></svg></div>
   <div class="community-copy"><span class="community-kicker">ARCO COMMUNITY · STUDENT SPACE</span><h2>سؤال داری؟ اینجا تنها نیستی.</h2><p>در انجمن دانش‌آموزی آرکو سؤال بپرس، به پرسش‌های بقیه جواب بده و با هم‌درس‌هات یاد بگیر. بدون ثبت‌نام و کاملاً رایگان برای استفاده.</p></div>
@@ -818,9 +832,9 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 </section>
 <div class="section-title"><div><h2>مسیر یادگیری زیست‌شناسی</h2><p>پایه تحصیلی موردنظرت را انتخاب کن</p></div></div>
 <section class="grade-grid">
-<button class="grade active" data-grade="دهم"><span class="num">GRADE 10</span><span class="arrow">↙</span><img class="grade-image" src="./J1jod8w8twiyA5PPss02A_lsPZ4-JSrsrZe4S26aU9wSoLvMHg.png" alt="تصویر یاخته برای زیست دهم"><h3>زیست دهم</h3><p>از دنیای یاخته تا گوارش و گردش مواد</p></button>
-<button class="grade" data-grade="یازدهم"><span class="num">GRADE 11</span><span class="arrow">↙</span><img class="grade-image" src="./UatX-uKXSzKWExyfxO62SKo-Oi8-648qF0ucSXqI7HHNnfn_1w.png" alt="تصویر یاخته عصبی برای زیست یازدهم"><h3>زیست یازدهم</h3><p>تنظیم عصبی، حواس و دستگاه‌های بدن</p></button>
-<button class="grade" data-grade="دوازدهم"><span class="num">GRADE 12</span><span class="arrow">↙</span><img class="grade-image" src="./pIZSqcUJMedBRP94oDxeBb4rg8U-8FHs5rBMQhyXRVT8Bz7y9g.png" alt="تصویر DNA برای زیست دوازدهم"><h3>زیست دوازدهم</h3><p>مولکول‌های اطلاعاتی، ژنتیک و تغییر</p></button>
+<button class="grade active" data-grade="دهم"><span class="num">GRADE 10</span><span class="arrow">↙</span><img class="grade-image" src="./J1jod8w8twiyA5PPss02A_lsPZ4-JSrsrZe4S26aU9wSoLvMHg.png" alt="تصویر یاخته برای زیست دهم"><h3><span class="grade-cap" aria-hidden="true">🎓</span>زیست دهم</h3><p>از دنیای یاخته تا گوارش و گردش مواد</p></button>
+<button class="grade" data-grade="یازدهم"><span class="num">GRADE 11</span><span class="arrow">↙</span><img class="grade-image" src="./UatX-uKXSzKWExyfxO62SKo-Oi8-648qF0ucSXqI7HHNnfn_1w.png" alt="تصویر یاخته عصبی برای زیست یازدهم"><h3><span class="grade-cap" aria-hidden="true">🎓</span>زیست یازدهم</h3><p>تنظیم عصبی، حواس و دستگاه‌های بدن</p></button>
+<button class="grade" data-grade="دوازدهم"><span class="num">GRADE 12</span><span class="arrow">↙</span><img class="grade-image" src="./pIZSqcUJMedBRP94oDxeBb4rg8U-8FHs5rBMQhyXRVT8Bz7y9g.png" alt="تصویر DNA برای زیست دوازدهم"><h3><span class="grade-cap" aria-hidden="true">🎓</span>زیست دوازدهم</h3><p>مولکول‌های اطلاعاتی، ژنتیک و تغییر</p></button>
 </section>
 <section class="workspace" id="learning">
 <div class="main-panel"><div class="resource-head"><h3 id="gradeTitle">زیست دهم</h3><span id="countLabel">۰ منبع</span></div>
@@ -2381,7 +2395,7 @@ try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{i
 
 <script src="./arco-experience.js?v=20261219a" defer></script>
 <script src="./arco-feature-poster.js?v=20261126-poster2" defer></script>
-<script src="./arco-consultation.js?v=20261204c" defer></script>
+<!-- Consultation content moved to the dedicated ARCO Advice Center page. -->
 <script src="./arco-reference-design.js?v=20261216h" defer></script>
 <script src="./arco-online-exam-25azar.js?v=20261219a" defer></script>
 <script>
