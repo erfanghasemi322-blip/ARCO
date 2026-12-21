@@ -1904,9 +1904,9 @@ function render(){
  }
  if(kind==="آموزشی"){
   const sections=[
-   {id:"study",title:"کمک درسی",en:"STUDY COMPANION",icon:"🎓",desc:"منابع تکمیلی، تمرین‌های آموزشی و مطالبی برای عمیق‌تر فهمیدن درس",tone:"study"},
-   {id:"notes",title:"جزوه",en:"STUDY NOTES",icon:"📚",desc:"جزوه‌های منظم و کاربردی برای مطالعه، یادگیری و مرور مباحث",tone:"notes"},
-   {id:"summary",title:"خلاصه درس‌ها",en:"QUICK SUMMARIES",icon:"⚡",desc:"مرورهای فشرده و نکته‌محور برای جمع‌بندی سریع هر مبحث",tone:"summary"}
+   {id:"study",title:"کمک درسی",en:"STUDY COMPANION",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4l9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11.2v5.1c3.4 2.4 7.6 2.4 11 0v-5.1M21.5 9v6"/></svg>',desc:"منابع تکمیلی، تمرین‌های آموزشی و مطالبی برای عمیق‌تر فهمیدن درس",tone:"study"},
+   {id:"notes",title:"جزوه",en:"STUDY NOTES",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.2-.9 6.2-.4 9 1.5v13c-2.8-1.9-5.8-2.4-9-1.5v-13Z"/><path d="M21 5.5c-3.2-.9-6.2-.4-9 1.5v13c2.8-1.9 5.8-2.4 9-1.5v-13Z"/></svg>',desc:"جزوه‌های منظم و کاربردی برای مطالعه، یادگیری و مرور مباحث",tone:"notes"},
+   {id:"summary",title:"خلاصه درس‌ها",en:"QUICK SUMMARIES",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13.5 2.5-9 11h7l-1 8 9-11h-7l1-8Z"/></svg>',desc:"مرورهای فشرده و نکته‌محور برای جمع‌بندی سریع هر مبحث",tone:"summary"}
   ];
   if(!eduSection){
    $("countLabel").textContent="۳ فضای یادگیری";
@@ -1983,10 +1983,10 @@ function render(){
  eduSection=null;
  if(kind==="تشریحی"){
   const sections=[
-   {id:"final",title:"امتحان‌های نهایی",en:"FINAL EXAMS",icon:"🏛️",desc:"سوالات و PDF امتحان‌های نهایی سال‌های گذشته",tone:"final"},
-   {id:"mock",title:"امتحان‌های شبه‌نهایی",en:"MOCK FINALS",icon:"🎯",desc:"آزمون‌های شبیه‌ساز با حال‌وهوای امتحان نهایی",tone:"mock"},
-   {id:"authored",title:"امتحان‌های تألیفی",en:"ORIGINAL EXAMS",icon:"✍️",desc:"آزمون‌های طراحی‌شده برای تمرین تشریحی",tone:"authored"},
-   {id:"truefalse",title:"درست / نادرست",en:"TRUE OR FALSE",icon:"🧬",desc:"آزمون تعاملی ده‌سؤالی برای هر گفتار، همراه با پاسخ تشریحی",tone:"truefalse"}
+   {id:"final",title:"امتحان‌های نهایی",en:"FINAL EXAMS",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 8 9.5-5 9.5 5H2.5Z"/><path d="M4.5 9v9M9.5 9v9M14.5 9v9M19.5 9v9M2.5 21h19M3.5 18h17"/></svg>',desc:"سوالات و PDF امتحان‌های نهایی سال‌های گذشته",tone:"final"},
+   {id:"mock",title:"امتحان‌های شبه‌نهایی",en:"MOCK FINALS",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/><path d="m13.5 10.5 6-6"/></svg>',desc:"آزمون‌های شبیه‌ساز با حال‌وهوای امتحان نهایی",tone:"mock"},
+   {id:"authored",title:"امتحان‌های تألیفی",en:"ORIGINAL EXAMS",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L20 7.5 16.5 4 4 16.5Z"/><path d="m14.8 5.7 3.5 3.5M4 20.8h16"/></svg>',desc:"آزمون‌های طراحی‌شده برای تمرین تشریحی",tone:"authored"},
+   {id:"truefalse",title:"درست / نادرست",en:"TRUE OR FALSE",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3c0 4 12 5 12 9s-12 5-12 9M18 3c0 4-12 5-12 9s12 5 12 9M7.5 6h9M6.5 12h11M7.5 18h9"/></svg>',desc:"آزمون تعاملی ده‌سؤالی برای هر گفتار، همراه با پاسخ تشریحی",tone:"truefalse"}
   ];
   if(!examSection){
    const total=resources.filter(x=>x.grade===grade&&x.kind===kind).length;
@@ -2866,5 +2866,14 @@ if ('serviceWorker' in navigator) {
 #resourceTabs .tab:hover .tab-neon-icon,#resourceTabs .tab:focus-visible .tab-neon-icon{transform:scale(1.08);box-shadow:0 0 17px currentColor,inset 0 0 12px #ffffff20}
 @media(max-width:560px){#resourceTabs .tab{gap:7px!important}#resourceTabs .tab .tab-neon-icon{width:27px;height:27px;flex-basis:27px;border-radius:9px}#resourceTabs .tab .tab-neon-icon svg{width:17px;height:17px}}
 @media(prefers-reduced-motion:reduce){#resourceTabs .tab .tab-neon-icon{transition:none!important}}
+</style>
+
+<style id="arco-primary-card-neon-symbols">
+/* آیکون اصلی کارت‌ها: نماد SVG نئونی، نه ایموجی */
+.edu-icon,.written-icon{position:relative;display:grid;place-items:center;isolation:isolate;overflow:visible}
+.edu-icon{width:49px;height:49px;border-radius:16px;background:linear-gradient(145deg,#102d43,#211b42);border:1px solid var(--edu-accent,#61e7ef)!important;box-shadow:0 0 15px color-mix(in srgb,var(--edu-accent,#61e7ef) 45%,transparent),inset 0 0 13px color-mix(in srgb,var(--edu-accent,#61e7ef) 18%,transparent)!important;color:var(--edu-accent,#61e7ef)}
+.written-icon{width:49px;height:49px;border-radius:15px;background:linear-gradient(145deg,#102d43,#211b42);border:1px solid var(--accent,#61e7ef)!important;box-shadow:0 0 15px color-mix(in srgb,var(--accent,#61e7ef) 45%,transparent),inset 0 0 13px color-mix(in srgb,var(--accent,#61e7ef) 18%,transparent)!important;color:var(--accent,#61e7ef)}
+.edu-icon svg,.written-icon svg{display:block;width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px currentColor) drop-shadow(0 0 8px currentColor)}
+.edu-card:hover .edu-icon,.written-card:hover .written-icon{box-shadow:0 0 23px currentColor,inset 0 0 16px #ffffff20!important;transform:scale(1.06);transition:transform .22s,box-shadow .22s}
 </style>
 </body></html>
