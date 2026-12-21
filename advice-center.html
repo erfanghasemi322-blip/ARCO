@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080916">
+<title>مرکز مشاوره ARCO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070814;--panel:#11152b;--line:#39365f;--violet:#a88cff;--cyan:#62e4ed;--muted:#a9acc8;--text:#f4f3ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 12% 0%,#50318b55,transparent 36%),radial-gradient(ellipse at 90% 30%,#087e9850,transparent 34%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.10;background-image:linear-gradient(#9b8cff 1px,transparent 1px),linear-gradient(90deg,#9b8cff 1px,transparent 1px);background-size:54px 54px}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.shell{width:min(1120px,calc(100% - 32px));margin:auto;padding:22px 0 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;padding:12px 15px;border:1px solid #a58aff35;border-radius:18px;background:#0b0c1dcc;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;border:1px solid #a58aff88;background:linear-gradient(145deg,#7153bb,#145b75);font-size:24px;box-shadow:0 0 24px #8664ff44}
+.brand b{font-size:17px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}
+.back,.manage,.submit{border:1px solid #59608a;border-radius:11px;padding:10px 14px;background:#171b35;color:#edf0ff;text-decoration:none;font-size:12px}
+.hero{position:relative;overflow:hidden;padding:32px;border:1px solid #7461b577;border-radius:26px;background:radial-gradient(circle at 8% 15%,#4a70b533,transparent 35%),linear-gradient(115deg,#171331,#0d2135 75%,#102c3b);box-shadow:0 24px 70px #0006}
+.hero:after{content:"✧";position:absolute;left:35px;top:-35px;font-size:170px;color:#a58aff13;pointer-events:none}
+.kicker{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:800}
+.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.55;margin:9px 0;background:linear-gradient(90deg,#fff,#b5a2ff 55%,#6be8e9);-webkit-background-clip:text;color:transparent}
+.hero p{max-width:680px;color:#c2c5dc;font-size:13px;line-height:2.2;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.hero-meta span{padding:7px 11px;border:1px solid #ffffff20;border-radius:30px;background:#ffffff0b;color:#d9ddf2;font-size:10px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:27px 2px 14px}.toolbar h2{margin:0;font-size:19px}.toolbar p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}.filter{border:1px solid #3b4264;border-radius:30px;padding:8px 13px;background:#10152a;color:#c8cce4;font-size:11px}.filter.active{border-color:#8f80e2;background:linear-gradient(110deg,#493c7d,#12495c);color:white;box-shadow:0 0 18px #7962dc33}
+.articles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.article{position:relative;overflow:hidden;padding:20px;border:1px solid #3d4168;border-radius:19px;background:linear-gradient(145deg,#171a35,#0d192b);box-shadow:0 15px 38px #0004;transition:transform .2s,border-color .2s}
+.article:hover{transform:translateY(-3px);border-color:#70dce8}
+.article:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--accent,#a58aff),transparent)}
+.article-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.tag{padding:5px 9px;border:1px solid #8e7ae755;border-radius:30px;background:#8e7ae715;color:#c8baff;font-size:9px}
+.date{font-size:10px;color:#8f9ab9}
+.article h3{font-size:17px;line-height:1.7;margin:0 0 8px}
+.summary{font-size:11px;line-height:2;color:#b9c3d8;margin:0 0 14px}
+.read{border:0;border-top:1px solid #ffffff17;padding:12px 0 0;background:none;color:#80e6ed;font-size:11px;font-weight:800}
+.article-body{display:none;margin-top:13px;padding-top:12px;border-top:1px solid #ffffff18;color:#d9dced;font-size:12px;line-height:2.25;white-space:pre-wrap}
+.article.expanded .article-body{display:block}
+.empty{grid-column:1/-1;padding:30px;text-align:center;border:1px dashed #55577d;border-radius:18px;background:#11152a;color:#aeb5ce;font-size:12px;line-height:2}
+.editor{display:none;margin-top:24px;padding:21px;border:1px solid #6d5aa8;border-radius:21px;background:linear-gradient(145deg,#191630,#0d1b2c);box-shadow:0 18px 50px #0005}
+.editor.open{display:block}.editor h2{margin:0 0 5px;font-size:18px}.editor>p{margin:0 0 16px;color:#aeb5ce;font-size:11px;line-height:1.9}
+.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:11px;color:#c7c9df}.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid #3d4968;border-radius:11px;background:#090f20;color:#fff;outline:none}.field textarea{min-height:150px;resize:vertical;line-height:2}.field input:focus,.field textarea:focus,.field select:focus{border-color:#a58aff}
+.editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.submit{border:0;background:linear-gradient(100deg,#7655c2,#137d91);font-weight:800}
+.local-note{margin-top:13px;padding:11px 13px;border-right:3px solid #d6ad64;border-radius:9px;background:#d6ad6410;color:#d8cba9;font-size:10px;line-height:1.9}
+.footer{text-align:center;color:#818ba9;font-size:10px;margin-top:34px}
+@media(max-width:680px){.shell{width:min(100% - 22px,560px);padding-top:12px}.hero{padding:23px 19px}.top{padding:10px}.brand b{font-size:15px}.articles{grid-template-columns:1fr}.toolbar{align-items:flex-start;flex-direction:column}.article{padding:17px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top">
+ <div class="brand"><div class="mark">✧</div><div><b>ARCO</b><small>GUIDANCE CENTER</small></div></div>
+ <a class="back" href="./index.html">↩ بازگشت به آرکو</a>
+</header>
+<section class="hero">
+ <span class="kicker">ARCO · DAILY GUIDANCE</span>
+ <h1>مرکز مشاوره ARCO</h1>
+ <p>اینجا قرار است هر روز یک قدم روشن‌تر برداریم؛ از روش مطالعه و مرور گرفته تا مدیریت آزمون، انتخاب منابع و ساختن یک مسیر تحصیلی منطقی.</p>
+ <div class="hero-meta"><span>✦ مطالب روزانه</span><span>◷ راهنماهای کوتاه و کاربردی</span><span>🧬 ویژه دانش‌آموزان تجربی</span></div>
+</section>
+<div class="toolbar"><div><h2>مطالب و راهنماها</h2><p id="articleCount">هنوز مطلبی منتشر نشده است.</p></div><button class="manage" id="manageBtn" type="button">＋ مدیریت مطالب</button></div>
+<nav class="filters" aria-label="دسته‌بندی مطالب">
+ <button class="filter active" data-filter="همه">همه مطالب</button>
+ <button class="filter" data-filter="روش مطالعه">روش مطالعه</button>
+ <button class="filter" data-filter="برنامه‌ریزی">برنامه‌ریزی</button>
+ <button class="filter" data-filter="آزمون و تست">آزمون و تست</button>
+ <button class="filter" data-filter="انگیزه و تمرکز">انگیزه و تمرکز</button>
+ <button class="filter" data-filter="انتخاب منابع">انتخاب منابع</button>
+</nav>
+<section class="articles" id="articles" aria-live="polite"><div class="empty">هنوز مطلبی در مرکز مشاوره قرار نگرفته است.<br>به‌زودی راهنماهای روزانه ARCO اینجا منتشر می‌شوند.</div></section>
+<section class="editor" id="editor">
+ <h2>افزودن مطلب جدید</h2>
+ <p>عنوان، دسته‌بندی، خلاصه و متن مطلب را وارد کن تا به فهرست همین مرورگر اضافه شود.</p>
+ <form id="articleForm">
+  <div class="field"><label for="articleTitle">عنوان مطلب</label><input id="articleTitle" maxlength="100" required placeholder="مثلاً چطور مرور هفتگی مؤثر داشته باشیم؟"></div>
+  <div class="field"><label for="articleCategory">دسته‌بندی</label><select id="articleCategory"><option>روش مطالعه</option><option>برنامه‌ریزی</option><option>آزمون و تست</option><option>انگیزه و تمرکز</option><option>انتخاب منابع</option></select></div>
+  <div class="field"><label for="articleSummary">خلاصه کوتاه</label><input id="articleSummary" maxlength="220" required placeholder="در یک یا دو جمله بگو این مطلب درباره چیست."></div>
+  <div class="field"><label for="articleBody">متن کامل</label><textarea id="articleBody" required placeholder="متن راهنمای روزانه را اینجا بنویس..."></textarea></div>
+  <div class="editor-actions"><button class="submit" type="submit">ذخیره مطلب</button><button class="back" id="cancelEditor" type="button">بستن</button></div>
+ </form>
+ <div class="local-note">توجه: در این نسخه، مطالب در حافظه همین مرورگر ذخیره می‌شوند و هنوز برای بازدیدکنندگان دیگر سایت قابل مشاهده نیستند. برای انتشار عمومی و مدیریت از هر دستگاه، باید این بخش به فضای ذخیره‌سازی مشترک ARCO متصل شود.</div>
+</section>
+<footer class="footer">ARCO Biology · مرکز مشاوره و راهنمایی تحصیلی</footer>
+</main>
+<script>
+(function(){
+ const KEY='arco_guidance_articles_v1';
+ const list=document.getElementById('articles'),count=document.getElementById('articleCount');
+ const form=document.getElementById('articleForm'),editor=document.getElementById('editor');
+ let filter='همه';
+ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+ function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function render(){
+  const all=load(),shown=all.filter(a=>filter==='همه'||a.category===filter);
+  count.textContent=all.length?all.length+' مطلب ثبت‌شده':'هنوز مطلبی منتشر نشده است.';
+  if(!shown.length){list.innerHTML='<div class="empty">'+(all.length?'در این دسته‌بندی هنوز مطلبی ثبت نشده است.':'هنوز مطلبی در مرکز مشاوره قرار نگرفته است.<br>برای شروع، از بخش مدیریت مطالب یک راهنما اضافه کن.')+'</div>';return}
+  list.innerHTML=shown.map(a=>'<article class="article"><div class="article-top"><span class="tag">'+esc(a.category)+'</span><time class="date">'+esc(a.date)+'</time></div><h3>'+esc(a.title)+'</h3><p class="summary">'+esc(a.summary)+'</p><button class="read" type="button">مطالعه مطلب ←</button><div class="article-body">'+esc(a.body)+'</div></article>').join('');
+  list.querySelectorAll('.read').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.article');card.classList.toggle('expanded');b.textContent=card.classList.contains('expanded')?'بستن مطلب ↑':'مطالعه مطلب ←'}));
+ }
+ document.getElementById('manageBtn').addEventListener('click',()=>editor.classList.toggle('open'));
+ document.getElementById('cancelEditor').addEventListener('click',()=>editor.classList.remove('open'));
+ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()}));
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const all=load();
+  all.unshift({title:form.articleTitle.value.trim(),category:form.articleCategory.value,summary:form.articleSummary.value.trim(),body:form.articleBody.value.trim(),date:new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(new Date())});
+  try{localStorage.setItem(KEY,JSON.stringify(all));form.reset();editor.classList.remove('open');filter='همه';document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter==='همه'));render()}
+  catch(err){alert('ذخیره انجام نشد. فضای ذخیره‌سازی مرورگر در دسترس نیست.')}
+ });
+ render();
+})();
+</script>
+</body>
+</html>
