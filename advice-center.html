@@ -92,7 +92,29 @@ button{cursor:pointer}
  const list=document.getElementById('articles'),count=document.getElementById('articleCount');
  const form=document.getElementById('articleForm'),editor=document.getElementById('editor');
  let filter='همه';
- function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+ const featuredArticle={id:'arco-active-recall-memory',title:'چکار کنم تو دوران کنکورم مطالب را فراموش نکنم؟',category:'روش مطالعه',summary:'با بازیابی فعال و دفترچه فراموشی‌ها، مطالب را به‌جای دوباره‌خوانیِ صرف، از حافظه بیرون بکش و مرور هدفمندتری داشته باش.',body:`۱. بازیابی فعال (Active Recall)
+
+این روش فوق‌العاده است، مخصوصاً برای زیست‌شناسی.
+
+مثلاً یک پاراگراف زیست را بخوان:
+• کتاب را ببند.
+• از خودت بپرس: چه چیزی خواندم؟
+• هر چیزی یادت مانده با زبان خودت توضیح بده.
+• کتاب را باز کن و قسمت‌های فراموش‌شده را پیدا کن.
+
+فقط دوباره‌خوانی نکن؛ باید مغزت را وادار به یادآوری کنی.
+
+۲. دفترچه فراموشی‌ها
+
+یک دفترچه مخصوص داشته باش و فقط این موارد را داخلش بنویس:
+• نکاتی که چند بار فراموش می‌کنی.
+• تست‌هایی که اشتباه جواب می‌دهی.
+• قیدهای مهم زیست.
+• فرمول‌هایی که یادت می‌روند.
+• تفاوت‌های مفهومی شیمی و زیست.
+
+هر شب ۱۵ دقیقه این دفترچه را مرور کن.`,date:'ویژه دوران کنکور'};
+ function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');const articles=Array.isArray(saved)?saved:[];return [featuredArticle,...articles.filter(a=>a.id!=='arco-active-recall-memory')]}catch(e){return [featuredArticle]}}
  function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
  function render(){
   const all=load(),shown=all.filter(a=>filter==='همه'||a.category===filter);
