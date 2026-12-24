@@ -1,6 +1,6 @@
 {
   "name": "arco-android",
-  "version": "1.2.0",
+  "version": "1.2.2",
   "private": true,
   "description": "Android app wrapper and launch experience for ARCO Biology",
   "scripts": {
