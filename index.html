@@ -1956,6 +1956,8 @@ function renderAnnualTfHistory(){
  box.append(list);root.append(box);
 }
 function startAnnualTrueFalse(studentName,questions){
+ const arcoAttemptId=window.ARCO_ANNUAL_TRACKER?.newAttemptId?.();
+ window.ARCO_ANNUAL_TRACKER?.started?.(grade,"tf_"+(grade==="دهم"?"d10":grade==="یازدهم"?"d11":"d12")+"_annual",arcoAttemptId);
  const root=$("resourceList");root.innerHTML="";
  const box=document.createElement("section");box.className="arco-exam";
  let index=0,score=0,remaining=questions.length*60,timer=null,answered=false,finished=false;
@@ -1975,6 +1977,7 @@ function startAnnualTrueFalse(studentName,questions){
  }
  function finish(){
   if(finished)return;finished=true;clearInterval(timer);
+  window.ARCO_ANNUAL_TRACKER?.completed?.(grade,"tf_"+(grade==="دهم"?"d10":grade==="یازدهم"?"d11":"d12")+"_annual",arcoAttemptId);
   const percent=Math.round(score/questions.length*100);
   const date=new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
   const stored=saveAnnualTfHistory({name:studentName,grade,score,total:questions.length,percent,date,createdAt:Date.now()});
@@ -2633,6 +2636,7 @@ try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{i
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./arco-supabase-config.js?v=20261204a"></script>
+<script src="./arco-annual-analytics.js?v=20261224a"></script>
 <script src="./arco-auth.js?v=20261204-email1" defer></script>
 
 <script src="./arco-experience.js?v=20261219a" defer></script>
