@@ -1894,6 +1894,13 @@ function renderAnnualExamHub(){
  });
  $("annualTfChoice").addEventListener("click",renderAnnualTrueFalse);
 }
+const annualTfHistoryKey="arko-annual-tf-history-v1";
+function readAnnualTfHistory(){
+ try{const rows=JSON.parse(localStorage.getItem(annualTfHistoryKey)||"[]");return Array.isArray(rows)?rows:[]}catch{return []}
+}
+function saveAnnualTfHistory(record){
+ try{const rows=readAnnualTfHistory();rows.unshift(record);localStorage.setItem(annualTfHistoryKey,JSON.stringify(rows.slice(0,200)));return true}catch{return false}
+}
 function renderAnnualTrueFalse(){
  const root=$("resourceList");root.innerHTML="";
  const box=document.createElement("section");box.className="arco-exam";
@@ -1902,6 +1909,7 @@ function renderAnnualTrueFalse(){
  box.append(Object.assign(document.createElement("div"),{className:"ae-tag",textContent:"ARCO · ANNUAL TRUE OR FALSE"}));
  box.append(Object.assign(document.createElement("h3"),{textContent:"آزمون درست و نادرست سالیانه زیست "+grade}));
  box.append(Object.assign(document.createElement("p"),{textContent:"آزمون‌های این بخش طبق برنامه، پنجشنبه‌ها منتشر می‌شوند."}));
+ const historyButton=document.createElement("button");historyButton.type="button";historyButton.className="ae-btn";historyButton.textContent="📚 مشاهده آرشیو کارنامه‌ها";historyButton.addEventListener("click",renderAnnualTfHistory);box.append(historyButton);
  const form=document.createElement("div");form.className="ae-result";
  const name=document.createElement("input");name.className="ae-name";name.placeholder="نام و نام خانوادگی را وارد کنید";name.maxLength=50;
  const start=document.createElement("button");start.type="button";start.className="ae-btn";start.textContent="شروع آزمون";
@@ -1914,10 +1922,27 @@ function renderAnnualTrueFalse(){
  });
  form.append(name,msg,start);box.append(form);root.append(box);
 }
+function renderAnnualTfHistory(){
+ const root=$("resourceList");root.innerHTML="";
+ const box=document.createElement("section");box.className="arco-exam";
+ const back=document.createElement("button");back.type="button";back.className="written-back";back.textContent="← بازگشت به آزمون";back.addEventListener("click",renderAnnualTrueFalse);box.append(back);
+ box.append(Object.assign(document.createElement("div"),{className:"ae-tag",textContent:"ARCO · REPORT ARCHIVE"}),Object.assign(document.createElement("h3"),{textContent:"آرشیو کارنامه‌های درست و نادرست · "+grade}));
+ const rows=readAnnualTfHistory().filter(x=>x.grade===grade);
+ if(!rows.length){box.append(Object.assign(document.createElement("p"),{className:"ae-muted",textContent:"هنوز کارنامه‌ای برای این پایه در این دستگاه ثبت نشده است."}));root.append(box);return;}
+ const list=document.createElement("div");list.className="ae-result";
+ rows.forEach((item,index)=>{
+  const card=document.createElement("article");card.className="ae-history-card";
+  const title=document.createElement("h4");title.textContent=(index+1)+". "+item.name;
+  const details=document.createElement("p");details.className="ae-muted";details.textContent=(item.date||"تاریخ نامشخص")+" · "+item.score+" از "+item.total+" پاسخ درست";
+  const score=document.createElement("strong");score.className="ae-history-score";score.textContent=item.percent+"٪";
+  card.append(title,details,score);list.append(card);
+ });
+ box.append(list);root.append(box);
+}
 function startAnnualTrueFalse(studentName,questions){
  const root=$("resourceList");root.innerHTML="";
  const box=document.createElement("section");box.className="arco-exam";
- let index=0,score=0,remaining=questions.length*60,timer=null,answered=false;
+ let index=0,score=0,remaining=questions.length*60,timer=null,answered=false,finished=false;
  const top=document.createElement("div");top.className="ae-top";
  const tag=document.createElement("span");tag.className="ae-tag";tag.textContent="ARCO · "+grade+" · آزمون درست و نادرست";
  const clock=document.createElement("span");clock.className="ae-timer";top.append(tag,clock);box.append(top);
@@ -1929,16 +1954,21 @@ function startAnnualTrueFalse(studentName,questions){
  function draw(){
   answered=false;const q=questions[index];clock.textContent=Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");
   count.textContent="گزاره "+(index+1)+" از "+questions.length;fill.style.width=((index+1)/questions.length*100)+"%";statement.textContent=q[0];options.innerHTML="";feedback.textContent="";
-  ["درست","نادرست"].forEach((label,n)=>{const button=document.createElement("button");button.className="ae-option";button.type="button";button.textContent=label;button.addEventListener("click",()=>{if(answered)return;answered=true;const correct=(n===0)===q[1];if(correct)score++;feedback.textContent=(correct?"پاسخ درست است. ":"پاسخ درست: "+(q[1]?"درست":"نادرست")+". ")+(q[2]||"");options.querySelectorAll("button").forEach(x=>x.disabled=true);next.disabled=false;});options.append(button)});
+  ["درست","نادرست"].forEach((label,n)=>{const button=document.createElement("button");button.className="ae-option";button.type="button";button.textContent=label;button.addEventListener("click",()=>{if(answered||finished)return;answered=true;const correct=(n===0)===q[1];if(correct)score++;feedback.textContent=(correct?"پاسخ درست است. ":"پاسخ درست: "+(q[1]?"درست":"نادرست")+". ")+(q[2]||"");options.querySelectorAll("button").forEach(x=>x.disabled=true);next.disabled=false;});options.append(button)});
   next.textContent=index===questions.length-1?"ثبت آزمون و دریافت کارنامه":"گزاره بعد";next.disabled=true;
  }
  function finish(){
-  clearInterval(timer);const percent=Math.round(score/questions.length*100);box.innerHTML="";
-  box.append(Object.assign(document.createElement("div"),{className:"ae-tag",textContent:"ARCO · کارنامه آزمون سالیانه"}),Object.assign(document.createElement("h3"),{textContent:"کارنامه "+studentName}),Object.assign(document.createElement("div"),{className:"ae-score",textContent:percent+"٪"}),Object.assign(document.createElement("p"),{textContent:"پاسخ درست: "+score+" از "+questions.length}));
+  if(finished)return;finished=true;clearInterval(timer);
+  const percent=Math.round(score/questions.length*100);
+  const date=new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
+  const stored=saveAnnualTfHistory({name:studentName,grade,score,total:questions.length,percent,date,createdAt:Date.now()});
+  box.innerHTML="";
+  box.append(Object.assign(document.createElement("div"),{className:"ae-tag",textContent:"ARCO · کارنامه آزمون سالیانه"}),Object.assign(document.createElement("h3"),{textContent:"کارنامه "+studentName}),Object.assign(document.createElement("div"),{className:"ae-score",textContent:percent+"٪"}),Object.assign(document.createElement("p"),{textContent:"پاسخ درست: "+score+" از "+questions.length}),Object.assign(document.createElement("p"),{className:"ae-muted",textContent:stored?"کارنامه در آرشیو همین دستگاه ذخیره شد.":"ذخیره کارنامه در این دستگاه ممکن نشد؛ این صفحه را ببندید تا نتیجه از دست نرود."}));
+  const archive=document.createElement("button");archive.className="ae-btn";archive.textContent="📚 مشاهده آرشیو کارنامه‌ها";archive.addEventListener("click",renderAnnualTfHistory);box.append(archive);
   const again=document.createElement("button");again.className="ae-btn";again.textContent="بازگشت به آزمون‌های سالیانه";again.addEventListener("click",renderAnnualExamHub);box.append(again);
  }
- next.addEventListener("click",()=>{if(!answered)return;if(index===questions.length-1){finish();return;}index++;draw();});
- draw();timer=setInterval(()=>{remaining--;clock.textContent=Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");if(remaining<=0)finish()},1000);
+ next.addEventListener("click",()=>{if(!answered||finished)return;if(index===questions.length-1){finish();return;}index++;draw();});
+ draw();timer=setInterval(()=>{if(finished)return;remaining--;clock.textContent=Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");if(remaining<=0)finish()},1000);
 }
 function render(){
  $("gradeTitle").textContent="زیست "+grade;
