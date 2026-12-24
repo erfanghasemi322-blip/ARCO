@@ -1877,6 +1877,69 @@ function updateArcoOnlineSchedule(){
 }
 function startArcoOnlineScheduleClock(){updateArcoOnlineSchedule();if(arcoOnlineScheduleTimer===null)arcoOnlineScheduleTimer=setInterval(updateArcoOnlineSchedule,30000)}
 
+window.ARCO_TRUE_FALSE_BANK=trueFalseBank;
+const annualTrueFalseBank={"دهم":[],"یازدهم":[],"دوازدهم":[]};
+function renderAnnualExamHub(){
+ const root=$("resourceList");root.innerHTML="";
+ const wrap=document.createElement("section");wrap.className="online-exam-hub";
+ wrap.innerHTML='<div class="online-exam-head"><span class="online-exam-kicker">ARCO · ANNUAL BIOLOGY EXAM</span><span class="online-exam-status"><i></i> آزمون‌های سالیانه</span></div><div class="written-grid annual-exam-grid"><button type="button" class="written-card mock" id="annualMcqChoice"><span class="written-card-top"><span class="written-icon">📝</span><span class="written-index">01</span></span><span class="written-en">MULTIPLE CHOICE</span><strong>آزمون تستی سالیانه</strong><span class="written-desc">آزمون‌های چهارگزینه‌ای سالیانه فعلی آرکو</span><span class="written-card-bottom"><span>آزمون تستی</span><span class="written-enter">ورود به آزمون ↗</span></span></button><button type="button" class="written-card authored" id="annualTfChoice"><span class="written-card-top"><span class="written-icon">✓</span><span class="written-index">02</span></span><span class="written-en">TRUE OR FALSE</span><strong>آزمون درست و نادرست سالیانه ARCO</strong><span class="written-desc">آزمون هفتگی درست و نادرست با کارنامه مستقل</span><span class="written-card-bottom"><span>آزمون پنجشنبه‌ها</span><span class="written-enter">ورود به آزمون ↗</span></span></button></div>';
+ root.append(wrap);
+ $("annualMcqChoice").addEventListener("click",()=>{
+  root.innerHTML="";
+  const exam=document.createElement("section");exam.className="online-exam-hub";
+  exam.innerHTML='<div class="written-detail-head"><button type="button" class="written-back" id="annualHubBack">← بازگشت به آزمون‌های سالیانه</button><div><span class="written-kicker">ARCO · MULTIPLE CHOICE</span><h3>آزمون تستی سالیانه زیست '+grade+'</h3><p>ساختار آزمون تستی فعلی بدون تغییر حفظ شده است.</p></div></div><div id="arcoOnlineExamApp" data-grade="'+grade+'"></div>';
+  root.append(exam);
+  $("annualHubBack").addEventListener("click",renderAnnualExamHub);
+  if(typeof window.mountArcoOnlineExam==="function")window.mountArcoOnlineExam();
+ });
+ $("annualTfChoice").addEventListener("click",renderAnnualTrueFalse);
+}
+function renderAnnualTrueFalse(){
+ const root=$("resourceList");root.innerHTML="";
+ const box=document.createElement("section");box.className="arco-exam";
+ const back=document.createElement("button");back.type="button";back.className="written-back";back.textContent="← بازگشت به آزمون‌های سالیانه";back.addEventListener("click",renderAnnualExamHub);
+ box.append(back);
+ box.append(Object.assign(document.createElement("div"),{className:"ae-tag",textContent:"ARCO · ANNUAL TRUE OR FALSE"}));
+ box.append(Object.assign(document.createElement("h3"),{textContent:"آزمون درست و نادرست سالیانه زیست "+grade}));
+ box.append(Object.assign(document.createElement("p"),{textContent:"آزمون‌های این بخش طبق برنامه، پنجشنبه‌ها منتشر می‌شوند."}));
+ const form=document.createElement("div");form.className="ae-result";
+ const name=document.createElement("input");name.className="ae-name";name.placeholder="نام و نام خانوادگی را وارد کنید";name.maxLength=50;
+ const start=document.createElement("button");start.type="button";start.className="ae-btn";start.textContent="شروع آزمون";
+ const msg=document.createElement("p");msg.className="ae-muted";msg.textContent="برای ورود به آزمون، نام و نام خانوادگی را وارد کنید.";
+ start.addEventListener("click",()=>{
+  if(name.value.trim().length<2){msg.textContent="لطفاً نام و نام خانوادگی را وارد کنید.";return;}
+  const questions=annualTrueFalseBank[grade]||[];
+  if(!questions.length){msg.textContent="آزمون درست و نادرست سالیانه این پایه هنوز منتشر نشده است. تاریخ انتشار آزمون‌ها پنجشنبه‌ها خواهد بود.";return;}
+  startAnnualTrueFalse(name.value.trim(),questions);
+ });
+ form.append(name,msg,start);box.append(form);root.append(box);
+}
+function startAnnualTrueFalse(studentName,questions){
+ const root=$("resourceList");root.innerHTML="";
+ const box=document.createElement("section");box.className="arco-exam";
+ let index=0,score=0,remaining=questions.length*60,timer=null,answered=false;
+ const top=document.createElement("div");top.className="ae-top";
+ const tag=document.createElement("span");tag.className="ae-tag";tag.textContent="ARCO · "+grade+" · آزمون درست و نادرست";
+ const clock=document.createElement("span");clock.className="ae-timer";top.append(tag,clock);box.append(top);
+ box.append(Object.assign(document.createElement("h3"),{textContent:"شرکت‌کننده: "+studentName}));
+ const progress=document.createElement("div");progress.className="ae-progress";const fill=document.createElement("i");progress.append(fill);box.append(progress);
+ const count=document.createElement("p");count.className="ae-muted";const statement=document.createElement("div");statement.className="ae-q";const options=document.createElement("div");options.className="ae-options";const feedback=document.createElement("p");feedback.className="ae-muted";
+ const next=document.createElement("button");next.className="ae-btn";next.type="button";
+ box.append(count,statement,options,feedback,next);root.append(box);
+ function draw(){
+  answered=false;const q=questions[index];clock.textContent=Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");
+  count.textContent="گزاره "+(index+1)+" از "+questions.length;fill.style.width=((index+1)/questions.length*100)+"%";statement.textContent=q[0];options.innerHTML="";feedback.textContent="";
+  ["درست","نادرست"].forEach((label,n)=>{const button=document.createElement("button");button.className="ae-option";button.type="button";button.textContent=label;button.addEventListener("click",()=>{if(answered)return;answered=true;const correct=(n===0)===q[1];if(correct)score++;feedback.textContent=(correct?"پاسخ درست است. ":"پاسخ درست: "+(q[1]?"درست":"نادرست")+". ")+(q[2]||"");options.querySelectorAll("button").forEach(x=>x.disabled=true);next.disabled=false;});options.append(button)});
+  next.textContent=index===questions.length-1?"ثبت آزمون و دریافت کارنامه":"گزاره بعد";next.disabled=true;
+ }
+ function finish(){
+  clearInterval(timer);const percent=Math.round(score/questions.length*100);box.innerHTML="";
+  box.append(Object.assign(document.createElement("div"),{className:"ae-tag",textContent:"ARCO · کارنامه آزمون سالیانه"}),Object.assign(document.createElement("h3"),{textContent:"کارنامه "+studentName}),Object.assign(document.createElement("div"),{className:"ae-score",textContent:percent+"٪"}),Object.assign(document.createElement("p"),{textContent:"پاسخ درست: "+score+" از "+questions.length}));
+  const again=document.createElement("button");again.className="ae-btn";again.textContent="بازگشت به آزمون‌های سالیانه";again.addEventListener("click",renderAnnualExamHub);box.append(again);
+ }
+ next.addEventListener("click",()=>{if(!answered)return;if(index===questions.length-1){finish();return;}index++;draw();});
+ draw();timer=setInterval(()=>{remaining--;clock.textContent=Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");if(remaining<=0)finish()},1000);
+}
 function render(){
  $("gradeTitle").textContent="زیست "+grade;
  $("resourceList").innerHTML="";
@@ -1890,15 +1953,11 @@ function render(){
   if(grade!=="دهم"&&grade!=="یازدهم"&&grade!=="دوازدهم"){
    $("countLabel").textContent="آزمون سالیانه";
    const empty=document.createElement("div");empty.className="empty";
-   empty.textContent="آزمون سالیانه در حال حاضر برای پایه‌های دهم و یازدهم فعال است.";
+   empty.textContent="آزمون سالیانه برای پایه‌های دهم، یازدهم و دوازدهم فعال است.";
    $("resourceList").append(empty);return;
   }
-  $("countLabel").textContent=grade==="دوازدهم"?"آزمون سالیانه ARCO · فصل اول دوازدهم":grade==="یازدهم"?"آزمون سالیانه ARCO · آزمون ۱ یازدهم":"آزمون سالیانه ARCO · آزمون ۱ دهم";
-  const wrap=document.createElement("section");wrap.className="online-exam-hub";
-  wrap.innerHTML='<div class="online-exam-head"><span class="online-exam-kicker">ARCO · ANNUAL BIOLOGY EXAM</span><span class="online-exam-status"><i></i> آزمون ویژه</span></div><div class="online-exam-main"><div class="online-exam-copy"><h3>آزمون سالیانه زیست '+grade+'</h3><p>'+(grade==="دوازدهم"?"۱۷ سؤال چهارگزینه‌ای · زمان آزمون ۱۷ دقیقه":grade==="یازدهم"?"۱۴ سؤال چهارگزینه‌ای · زمان آزمون ۲۰ دقیقه":"۲۵ سؤال چهارگزینه‌ای · زمان آزمون ۲۰ دقیقه")+' · درصد و کارنامه تحلیلی بلافاصله پس از پایان</p></div></div><div id="arcoOnlineExamApp" data-grade="'+grade+'"></div>';
-  $("resourceList").append(wrap);
-  if(typeof window.mountArcoOnlineExam==="function")window.mountArcoOnlineExam();
-  else {const wait=document.createElement("div");wait.className="empty";wait.textContent="در حال بارگذاری آزمون؛ لطفاً چند لحظه دیگر تلاش کن.";wrap.append(wait);}
+  $("countLabel").textContent="آزمون سالیانه ARCO · "+grade;
+  renderAnnualExamHub();
   return;
  }
  if(kind==="آموزشی"){
@@ -1985,7 +2044,7 @@ function render(){
    {id:"final",title:"امتحان‌های نهایی",en:"FINAL EXAMS",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 8 9.5-5 9.5 5H2.5Z"/><path d="M4.5 9v9M9.5 9v9M14.5 9v9M19.5 9v9M2.5 21h19M3.5 18h17"/></svg>',desc:"سوالات و PDF امتحان‌های نهایی سال‌های گذشته",tone:"final"},
    {id:"mock",title:"امتحان‌های شبه‌نهایی",en:"MOCK FINALS",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/><path d="m13.5 10.5 6-6"/></svg>',desc:"آزمون‌های شبیه‌ساز با حال‌وهوای امتحان نهایی",tone:"mock"},
    {id:"authored",title:"امتحان‌های تألیفی",en:"ORIGINAL EXAMS",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L20 7.5 16.5 4 4 16.5Z"/><path d="m14.8 5.7 3.5 3.5M4 20.8h16"/></svg>',desc:"آزمون‌های طراحی‌شده برای تمرین تشریحی",tone:"authored"},
-   {id:"truefalse",title:"درست / نادرست",en:"TRUE OR FALSE",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3c0 4 12 5 12 9s-12 5-12 9M18 3c0 4-12 5-12 9s12 5 12 9M7.5 6h9M6.5 12h11M7.5 18h9"/></svg>',desc:"آزمون تعاملی ده‌سؤالی برای هر گفتار، همراه با پاسخ تشریحی",tone:"truefalse"}
+   {id:"truefalse",title:"درست / نادرست (آفلاین)",en:"TRUE OR FALSE",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3c0 4 12 5 12 9s-12 5-12 9M18 3c0 4-12 5-12 9s12 5 12 9M7.5 6h9M6.5 12h11M7.5 18h9"/></svg>',desc:"آزمون تعاملی ده‌سؤالی برای هر گفتار، همراه با پاسخ تشریحی",tone:"truefalse"}
   ];
   if(!examSection){
    const total=resources.filter(x=>x.grade===grade&&x.kind===kind).length;
@@ -2801,6 +2860,13 @@ if ('serviceWorker' in navigator) {
   'یازدهم':['تنظیم عصبی','حواس','دستگاه حرکتی','تنظیم شیمیایی','ایمنی','تقسیم یاخته','تولیدمثل','تولیدمثل نهاندانگان','پاسخ گیاهان به محرک‌ها'],
   'دوازدهم':['مولکول‌های اطلاعاتی','جریان اطلاعات در یاخته','انتقال اطلاعات در نسل‌ها','تغییر در اطلاعات وراثتی','از ماده به انرژی','از انرژی به ماده','فناوری‌های نوین زیستی','رفتارهای جانوران']
  };
+function renderAnnualTrueFalseCalendar(grade){
+ const chapters=({دهم:["فصل اول","فصل دوم","فصل سوم","فصل چهارم","فصل پنجم","فصل ششم","فصل هفتم"],یازدهم:["فصل اول","فصل دوم","فصل سوم","فصل چهارم","فصل پنجم","فصل ششم","فصل هفتم","فصل هشتم","فصل نهم"],دوازدهم:["فصل اول","فصل دوم","فصل سوم","فصل چهارم","فصل پنجم","فصل ششم","فصل هفتم","فصل هشتم"]})[grade]||[];
+ const start=new Date(Date.UTC(2026,11,24,12,0,0));
+ const fmt=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{day:"numeric",month:"long",year:"numeric"});
+ const cards=chapters.map((chapter,index)=>{const date=new Date(start.getTime()+index*7*86400000);return '<article class="arco-strategy-card '+(index===0?"is-current":"")+'"><div class="arco-strategy-card-top"><span class="arco-strategy-week">'+(index===0?"نوبت بعدی":"هفته "+(index+1))+'</span><span class="arco-strategy-chapter">'+chapter+'</span></div><h3>آزمون درست و نادرست '+grade+'</h3><div class="arco-strategy-date"><span>◷</span><b>پنجشنبه · '+fmt.format(date)+'</b></div><div class="arco-strategy-card-foot"><span>انتشار هفتگی آزمون ARCO</span><span class="arco-strategy-dot"></span></div></article>'}).join("");
+ return '<section class="arco-strategy arco-tf-strategy"><header class="arco-strategy-head"><div><span class="arco-strategy-kicker">ARCO / THURSDAY TRUE OR FALSE</span><h2>تقویم آزمون‌های درست و نادرست '+grade+'</h2><p>آزمون مستقل درست و نادرست، هر پنجشنبه در آرکو</p></div><div class="arco-strategy-orbit">✓</div></header><div class="arco-strategy-summary"><span>⚡ روز انتشار: پنجشنبه</span><span>📚 پایه: '+grade+'</span><span>🗓️ شروع تقویم: ۴ دی ۱۴۰۵</span></div><div class="arco-strategy-grid">'+cards+'</div><div class="arco-strategy-footer">تاریخ‌ها هفتگی و بر اساس پنجشنبه محاسبه شده‌اند. محتوای هر آزمون هنگام انتشار در بخش آزمون درست و نادرست سالیانه قرار می‌گیرد.</div></section>';
+}
  function renderStrategicPlan(grade){
   const chapters=strategicChapters[grade]||[];
   const start=new Date(Date.UTC(2026,11,20,12,0,0));
@@ -2811,7 +2877,7 @@ if ('serviceWorker' in navigator) {
    const status=index===0?'هفته جاری':index===1?'هفته بعد':'هفته '+(index+1);
    return '<article class="arco-strategy-card '+(index===0?'is-current':'')+'"><div class="arco-strategy-card-top"><span class="arco-strategy-week">'+status+'</span><span class="arco-strategy-chapter">فصل '+(index+1)+'</span></div><h3>'+chapter+'</h3><div class="arco-strategy-date"><span>◷</span><b>یکشنبه · '+dateText+'</b></div><div class="arco-strategy-card-foot"><span>آزمون هفتگی زیست '+grade+'</span><span class="arco-strategy-dot"></span></div></article>';
   }).join('');
-  return '<section class="arco-strategy"><header class="arco-strategy-head"><div><span class="arco-strategy-kicker">ARCO / WEEKLY EXAM ROADMAP</span><h2>تقویم آزمون‌های راهبردی '+grade+'</h2><p>هر یکشنبه، یک فصل جلوتر؛ قدم‌به‌قدم تا تسلط کامل بر کتاب درسی</p></div><div class="arco-strategy-orbit">🧬</div></header><div class="arco-strategy-summary"><span>⚡ آزمون ثابت: هر یکشنبه</span><span>📚 فصل‌بندی مطابق کتاب درسی</span><span>🗓️ شروع برنامه: ۲۹ آذر ۱۴۰۵</span></div><div class="arco-strategy-grid">'+cards+'</div><div class="arco-strategy-footer">ترتیب فصل‌ها مطابق فهرست کتاب رسمی زیست‌شناسی این پایه تنظیم شده است. تاریخ‌ها به‌صورت هفتگی و خودکار از تاریخ شروع محاسبه می‌شوند.</div></section>';
+  return '<section class="arco-strategy"><header class="arco-strategy-head"><div><span class="arco-strategy-kicker">ARCO / WEEKLY EXAM ROADMAP</span><h2>تقویم آزمون‌های راهبردی '+grade+'</h2><p>هر یکشنبه، یک فصل جلوتر؛ قدم‌به‌قدم تا تسلط کامل بر کتاب درسی</p></div><div class="arco-strategy-orbit">🧬</div></header><div class="arco-strategy-summary"><span>⚡ آزمون ثابت: هر یکشنبه</span><span>📚 فصل‌بندی مطابق کتاب درسی</span><span>🗓️ شروع برنامه: ۲۹ آذر ۱۴۰۵</span></div><div class="arco-strategy-grid">'+cards+'</div><div class="arco-strategy-footer">ترتیب فصل‌ها مطابق فهرست کتاب رسمی زیست‌شناسی این پایه تنظیم شده است. تاریخ‌ها به‌صورت هفتگی و خودکار از تاریخ شروع محاسبه می‌شوند.</div></section>' + renderAnnualTrueFalseCalendar(grade);
  }
  window.ARCO_RENDER_STRATEGIC_PLAN=renderStrategicPlan;
  function renderDay(day){
