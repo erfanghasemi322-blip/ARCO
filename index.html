@@ -2106,9 +2106,16 @@ function render(){
    const card=document.createElement("details");card.className="exam-bank-year";if(index===6)card.open=true;
    const summary=document.createElement("summary");summary.innerHTML='<span class="exam-bank-year-name">کنکور '+year+'</span><span class="exam-bank-year-arrow">⌄</span>';
    const parts=document.createElement("div");parts.className="exam-bank-parts";
-   [["سوالات کنکور","questions"],["کلید کنکور","key"],["پاسخ تشریحی کنکور","answers"]].forEach(([label,type])=>{
-    const item=document.createElement("button");item.type="button";item.className="exam-bank-part";item.innerHTML='<span>'+label+'</span><small>به‌زودی</small>';
-    item.addEventListener("click",()=>toast("فایل «"+label+"» کنکور "+year+" هنوز بارگذاری نشده است."));
+   const archiveFiles=year==="۱۳۹۹"?[
+    ["دفترچه و پاسخ‌نامه · فایل ۱","https://raw.githubusercontent.com/erfanghasemi322-blip/ARCO/main/TAJ-6-3-3-99-DAKHEL.pdf"],
+    ["دفترچه و پاسخ‌نامه · فایل ۲","https://raw.githubusercontent.com/erfanghasemi322-blip/ARCO/main/j-tajrobi-99-ekhtesasi-p30konkor.com.pdf"],
+    ["دفترچه و پاسخ‌نامه · فایل ۳","https://raw.githubusercontent.com/erfanghasemi322-blip/ARCO/main/tajrobi99-dakhel.pdf"]
+   ]:[["سوالات کنکور",null],["کلید کنکور",null],["پاسخ تشریحی کنکور",null]];
+   archiveFiles.forEach(([label,url])=>{
+    const item=document.createElement(url?"a":"button");item.className="exam-bank-part";
+    if(url){item.href=url;item.target="_blank";item.rel="noopener";item.setAttribute("aria-label","باز کردن و دریافت "+label+" کنکور ۱۳۹۹");item.style.textDecoration="none";}
+    else{item.type="button";item.addEventListener("click",()=>toast("فایل «"+label+"» کنکور "+year+" هنوز بارگذاری نشده است."));}
+    item.innerHTML='<span>'+label+'</span><small>'+(url?"دریافت PDF":"به‌زودی")+'</small>';
     parts.append(item);
    });
    card.append(summary,parts);years.append(card);
