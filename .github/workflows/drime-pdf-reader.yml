@@ -1,0 +1,33 @@
+name: Read biology PDFs from Drime
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout ARCO
+        uses: actions/checkout@v4
+      - name: Install PDF and Persian OCR tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-fas tesseract-ocr-eng
+          python -m pip install --upgrade pip
+          python -m pip install requests PyMuPDF
+      - name: Download and extract PDFs from Drime
+        env:
+          DRIME_API_TOKEN: ${{ secrets.DRIME_API_TOKEN }}
+          DRIME_FOLDER_ID: "1452966040"
+        run: python tools/drime_pdf_reader.py
+      - name: Publish extracted text as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: arco-drime-extracted-text
+          path: drime-output/
+          retention-days: 7
+          if-no-files-found: error
