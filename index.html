@@ -2098,10 +2098,24 @@ function render(){
    const empty=document.createElement("div");empty.className="empty";empty.textContent="بانک کنکور فقط برای پایه دوازدهم فعال است.";
    $("resourceList").append(empty);return;
   }
-  $("countLabel").textContent="بانک کنکور زیست دوازدهم · به‌زودی";
+  $("countLabel").textContent="۶ دوره کنکور · ۱۳۹۹ تا ۱۴۰۵";
   const intro=document.createElement("section");intro.className="exam-bank-hero";
-  intro.innerHTML='<span class="edu-kicker">ARCO · KONKUR QUESTION BANK</span><h3>بانک کنکور زیست دوازدهم</h3><p>مجموعه‌ای برای دسترسی منظم به پرسش‌های کنکور و مرور هدفمند مباحث کتاب درسی. محتوای بانک به‌زودی اضافه می‌شود.</p><div class="exam-bank-status"><span class="exam-bank-pulse"></span>در حال آماده‌سازی</div>';
-  $("resourceList").append(intro);
+  intro.innerHTML='<span class="edu-kicker">ARCO · KONKUR QUESTION BANK</span><div class="exam-bank-heading"><h3>بانک کنکور سراسری</h3><button class="exam-bank-help" type="button" aria-label="منابع کنکورهای سراسری" aria-expanded="false">?</button><div class="exam-bank-help-text" hidden>منابع کنکور های سراسری : پی سی کنکور _ سنجش_ گذینه ۲_ مهر و ماه</div></div><p>آرشیو کنکورهای سراسری از ۱۳۹۹ تا ۱۴۰۵؛ هر سال در سه بخش مستقل.</p><div class="exam-bank-status"><span class="exam-bank-pulse"></span>آرشیو در حال تکمیل</div>';
+  const years=document.createElement("div");years.className="exam-bank-years";
+  [۱۳۹۹,۱۴۰۰,۱۴۰۱,۱۴۰۲,۱۴۰۳,۱۴۰۴,۱۴۰۵].forEach((year,index)=>{
+   const card=document.createElement("details");card.className="exam-bank-year";if(index===6)card.open=true;
+   const summary=document.createElement("summary");summary.innerHTML='<span class="exam-bank-year-name">کنکور '+year+'</span><span class="exam-bank-year-arrow">⌄</span>';
+   const parts=document.createElement("div");parts.className="exam-bank-parts";
+   [["سوالات کنکور","questions"],["کلید کنکور","key"],["پاسخ تشریحی کنکور","answers"]].forEach(([label,type])=>{
+    const item=document.createElement("button");item.type="button";item.className="exam-bank-part";item.innerHTML='<span>'+label+'</span><small>به‌زودی</small>';
+    item.addEventListener("click",()=>toast("فایل «"+label+"» کنکور "+year+" هنوز بارگذاری نشده است."));
+    parts.append(item);
+   });
+   card.append(summary,parts);years.append(card);
+  });
+  intro.append(years);$("resourceList").append(intro);
+  const help=intro.querySelector(".exam-bank-help"),helpText=intro.querySelector(".exam-bank-help-text");
+  help.addEventListener("click",()=>{const show=helpText.hidden;helpText.hidden=!show;help.setAttribute("aria-expanded",String(show));});
   return;
  }
  if(kind==="قیدهای کتاب"){
@@ -3209,4 +3223,26 @@ function renderAnnualTrueFalseCalendar(grade){
 @media(max-width:850px){.constraints-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.constraints-grid{grid-template-columns:1fr}.constraints-hero{padding:19px}.constraint-chapter{min-height:88px}}
 </style>
+
+<style id="arco-konkour-years-archive">
+.exam-bank-heading{position:relative;z-index:2;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.exam-bank-heading h3{margin:9px 0}
+.exam-bank-help{width:17px;height:17px;min-width:17px;padding:0;border:1px solid #78dff0aa;border-radius:50%;display:inline-grid;place-items:center;background:#153b55;color:#a8efff;font-size:10px;font-weight:800;line-height:1;cursor:pointer}
+.exam-bank-help:hover,.exam-bank-help:focus-visible{background:#24647a;box-shadow:0 0 10px #51dce477;outline:none}
+.exam-bank-help-text{position:relative;z-index:3;flex-basis:100%;width:fit-content;max-width:100%;padding:8px 11px;border:1px solid #65dff066;border-radius:10px;background:#0b192c;color:#c9f5ff;font-size:11px;line-height:1.9}
+.exam-bank-years{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:20px}
+.exam-bank-year{min-width:0;border:1px solid #3c587a;border-radius:15px;background:linear-gradient(145deg,#142740,#101a30);overflow:hidden}
+.exam-bank-year[open]{border-color:#6bcddd;box-shadow:0 0 18px #42cfe51c}
+.exam-bank-year summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 15px;cursor:pointer;color:#e8f7ff;font-weight:800}
+.exam-bank-year summary::-webkit-details-marker{display:none}
+.exam-bank-year-name{font-size:14px}
+.exam-bank-year-arrow{color:#76e6ee;font-size:18px;transition:transform .2s}
+.exam-bank-year[open] .exam-bank-year-arrow{transform:rotate(180deg)}
+.exam-bank-parts{display:grid;gap:7px;padding:0 10px 11px}
+.exam-bank-part{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 11px;border:1px solid #2e4866;border-radius:10px;background:#0c192b;color:#dcecff;text-align:right;font-size:11px;cursor:pointer;transition:border-color .2s,background .2s}
+.exam-bank-part:hover{border-color:#65dff0;background:#123047}
+.exam-bank-part small{flex:none;color:#8ce8d1;font-size:9px}
+@media(max-width:560px){.exam-bank-years{grid-template-columns:1fr;gap:9px}.exam-bank-year summary{padding:13px}.exam-bank-parts{grid-template-columns:1fr}.exam-bank-part{padding:11px}}
+</style>
+
 </body></html>
