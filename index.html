@@ -2098,11 +2098,11 @@ function render(){
    const empty=document.createElement("div");empty.className="empty";empty.textContent="بانک کنکور فقط برای پایه دوازدهم فعال است.";
    $("resourceList").append(empty);return;
   }
-  $("countLabel").textContent="۶ دوره کنکور · ۱۳۹۹ تا ۱۴۰۵";
+  $("countLabel").textContent="۷ دوره کنکور · ۱۳۹۹ تا ۱۴۰۵";
   const intro=document.createElement("section");intro.className="exam-bank-hero";
   intro.innerHTML='<span class="edu-kicker">ARCO · KONKUR QUESTION BANK</span><div class="exam-bank-heading"><h3>بانک کنکور سراسری</h3><button class="exam-bank-help" type="button" aria-label="منابع کنکورهای سراسری" aria-expanded="false">?</button><div class="exam-bank-help-text" hidden>منابع کنکور های سراسری : پی سی کنکور _ سنجش_ گذینه ۲_ مهر و ماه</div></div><p>آرشیو کنکورهای سراسری از ۱۳۹۹ تا ۱۴۰۵؛ هر سال در سه بخش مستقل.</p><div class="exam-bank-status"><span class="exam-bank-pulse"></span>آرشیو در حال تکمیل</div>';
   const years=document.createElement("div");years.className="exam-bank-years";
-  [۱۳۹۹,۱۴۰۰,۱۴۰۱,۱۴۰۲,۱۴۰۳,۱۴۰۴,۱۴۰۵].forEach((year,index)=>{
+  ["۱۳۹۹","۱۴۰۰","۱۴۰۱","۱۴۰۲","۱۴۰۳","۱۴۰۴","۱۴۰۵"].forEach((year,index)=>{
    const card=document.createElement("details");card.className="exam-bank-year";if(index===6)card.open=true;
    const summary=document.createElement("summary");summary.innerHTML='<span class="exam-bank-year-name">کنکور '+year+'</span><span class="exam-bank-year-arrow">⌄</span>';
    const parts=document.createElement("div");parts.className="exam-bank-parts";
