@@ -1,4 +1,5 @@
 name: Publish existing ARCO PDF extraction
+# Retry trigger: keep extraction publishing synchronized with the latest helper scripts.
 
 on:
   push:
