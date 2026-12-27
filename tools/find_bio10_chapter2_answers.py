@@ -41,6 +41,19 @@ with src.open(encoding="utf-8", errors="replace") as f:
             })
 
 out.sort(key=lambda x: x["page"])
+# Narrow key-map: answer pages that explicitly contain question identifiers
+# from the confirmed chapter-2 range (126-213) alongside key-related wording.
+key_map = []
+id_pat = re.compile(r"(?<![0-9۰-۹])(?:12[6-9]|1[3-9][0-9]|20[0-9]|21[0-3]|۱۲[۶-۹]|۱[۳-۹][۰-۹]|۲۰[۰-۹]|۲۱[۰-۳])(?![0-9۰-۹])")
+for item in out:
+    joined = item["text"] + "\\n" + item["fixed_text"]
+    ids = sorted(set(id_pat.findall(joined)))
+    if ids and any(k in joined for k in ["کلید", "کلیدی", "پاسخنامه", "پاسخ صحیح", "گزینه صحیح"]):
+        key_map.append({"page": item["page"], "ids": ids, "hits": item["hits"], "text": item["fixed_text"][:9000]})
+Path("arco-pdf-text-export/chapter2-key-map.json").write_text(json.dumps(key_map, ensure_ascii=False, indent=2), encoding="utf-8")
+print("chapter2_key_map_pages", len(key_map))
+for item in key_map:
+    print("KEYMAP", item["page"], ",".join(item["ids"]), item["text"][:500].replace("\\n", " | "))
 target = Path("arco-pdf-text-export/chapter2-answer-candidates.json")
 target.parent.mkdir(parents=True, exist_ok=True)
 target.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
