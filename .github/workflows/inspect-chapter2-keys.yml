@@ -1,5 +1,5 @@
 name: Inspect ARCO Biology 10 chapter 2 answer keys
-# Retry after fixing output directory creation and include PDF page one index
+# Retry source review images for the key table pages referenced on the PDF cover
 on:
   push:
     paths:
