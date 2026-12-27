@@ -15,7 +15,7 @@ OUT.mkdir(exist_ok=True)
 IMAGES.mkdir(exist_ok=True)
 
 def safe_name(value):
-    return re.sub(r"[^\\w.-]+", "_", value).strip("._")[:100] or "page"
+    return re.sub(r"[^\w.-]+", "_", value).strip("._")[:100] or "page"
 
 def main():
     if not FILE_ID:
@@ -73,11 +73,11 @@ def main():
             print(f"Processed {page_number}/{len(doc)} pages", flush=True)
 
     (OUT / "pages.jsonl").write_text(
-        "".join(json.dumps(item, ensure_ascii=False) + "\\n" for item in records),
+        "".join(json.dumps(item, ensure_ascii=False) + "\n" for item in records),
         encoding="utf-8"
     )
     (OUT / "full-text.txt").write_text(
-        "\\n\\n".join(f"===== PAGE {item['page']} =====\\n{item['text']}" for item in records),
+        "\n\n".join(f"===== PAGE {item['page']} =====\n{item['text']}" for item in records),
         encoding="utf-8"
     )
     manifest = {
