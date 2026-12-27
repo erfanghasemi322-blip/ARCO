@@ -30,3 +30,11 @@ The current inspected pages 22-35 are Grade 10 Biology Chapter 2. The user's nex
 
 ## Status / honesty note
 OCR completion means text extraction ran on all 872 pages. It does NOT mean all 872 pages have been manually verified or semantically analyzed. The Grade 12 Chapter 2 page range and its answer-key mapping are not yet verified in this index. Do not tell the user that this work is complete until those checks and the persistent chapter-specific files exist.
+
+## Newly located source: Grade 11 Biology Chapter 2
+- Chapter: «حواس» (Grade 11 Biology)
+- Dedicated question-bank section: PDF pages 128-142. The next chapter, «اسکلت و ماهیچه», begins on PDF page 143.
+- The earlier estimate of only 26 questions was incorrect: it considered only pages 140-142 and missed the earlier pages 128-139.
+- A persistent OCR candidate index is saved at `BANK_ANALYSIS/biology11-chapter2-havas-candidates.json`. It records the candidate internal IDs and answer-explanation page references.
+- The candidate index is not itself a published exam. OCR question text/options still need to be reconstructed, figure-dependent items excluded, and each answer option verified against its explanation before publishing 35 items.
+- The website currently has no Grade 11 exam array in `arco-online-exam-25azar.js`; only `EXAM2_D10` is present. A Grade 11 route and exam array must be added without altering the existing visual design.
