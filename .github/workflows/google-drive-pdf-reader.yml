@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/google-drive-pdf-reader.yml'
       - 'tools/google_drive_pdf_reader.py'
+      - 'tools/publish_extracted_text.py'
   workflow_dispatch:
     inputs:
       drive_file_id:
@@ -13,7 +14,7 @@ on:
         default: "1fb8N5HZf7slpFfeITv06WIDVPnlXOyCF"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   import-pdf:
@@ -39,6 +40,11 @@ jobs:
           DRIVE_FILE_ID: ${{ inputs.drive_file_id || '1fb8N5HZf7slpFfeITv06WIDVPnlXOyCF' }}
           PYTHONUNBUFFERED: "1"
         run: python tools/google_drive_pdf_reader.py
+
+      - name: Publish extracted text for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/publish_extracted_text.py
 
       - name: Save extracted question-bank source
         uses: actions/upload-artifact@v4
