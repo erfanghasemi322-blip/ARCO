@@ -29,8 +29,6 @@ jobs:
         run: python tools/find_bio10_chapter2_answers.py
       - name: Cross-reference question IDs
         run: python tools/inspect_chapter2_scope.py
-      - name: Export compact PDF index and question page previews
-        run: python tools/export_pdf_page_previews.py
       - name: Publish compact inspection results
         env:
           GH_TOKEN: ${{ github.token }}
