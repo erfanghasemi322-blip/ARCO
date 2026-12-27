@@ -22,10 +22,38 @@ def main():
         raise SystemExit("DRIVE_FILE_ID is empty")
 
     pdf_path = OUT / "source.pdf"
-    print("Downloading the shared Google Drive PDF...", flush=True)
-    downloaded = gdown.download(id=FILE_ID, output=str(pdf_path), quiet=False)
-    if not downloaded or not pdf_path.exists() or pdf_path.stat().st_size < 1000:
-        raise SystemExit("Google Drive download failed. Check that the file link is accessible.")
+    print("Starting Google Drive download (resume enabled)...", flush=True)
+    downloaded = None
+
+    for attempt in range(1, 4):
+        print(f"Download attempt {attempt}/3", flush=True)
+        try:
+            downloaded = gdown.download(
+                id=FILE_ID,
+                output=str(pdf_path),
+                quiet=False,
+                resume=True,
+            )
+        except Exception as exc:
+            print(f"Download attempt {attempt} failed: {exc}", flush=True)
+            downloaded = None
+
+        if downloaded and pdf_path.exists() and pdf_path.stat().st_size >= 1000:
+            with pdf_path.open("rb") as source:
+                header = source.read(5)
+            if header == b"%PDF-":
+                print(
+                    f"Download complete: {pdf_path.stat().st_size / (1024 * 1024):.1f} MB",
+                    flush=True,
+                )
+                break
+            print("Downloaded content is not a valid PDF; retrying.", flush=True)
+        else:
+            current_size = pdf_path.stat().st_size if pdf_path.exists() else 0
+            print(f"Download incomplete ({current_size} bytes); will resume.", flush=True)
+        downloaded = None
+    else:
+        raise SystemExit("Google Drive download failed after 3 resumable attempts.")
 
     doc = fitz.open(pdf_path)
     records = []
@@ -73,11 +101,11 @@ def main():
             print(f"Processed {page_number}/{len(doc)} pages", flush=True)
 
     (OUT / "pages.jsonl").write_text(
-        "".join(json.dumps(item, ensure_ascii=False) + "\n" for item in records),
+        "".join(json.dumps(item, ensure_ascii=False) + "\\n" for item in records),
         encoding="utf-8"
     )
     (OUT / "full-text.txt").write_text(
-        "\n\n".join(f"===== PAGE {item['page']} =====\n{item['text']}" for item in records),
+        "\\n\\n".join(f"===== PAGE {item['page']} =====\\n{item['text']}" for item in records),
         encoding="utf-8"
     )
     manifest = {
