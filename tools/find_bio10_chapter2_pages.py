@@ -18,3 +18,5 @@ for line in src.read_text(encoding="utf-8",errors="replace").splitlines():
         out.append({"page":obj.get("page"),"hits":hits,"text":text[:12000]})
 Path("arco-pdf-text-export/chapter2-candidates.json").write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding="utf-8")
 print("candidate_pages",len(out),"pages",[x["page"] for x in out])
+
+# Trigger chapter-two candidate extraction in Actions.
