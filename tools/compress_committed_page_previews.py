@@ -6,7 +6,7 @@ from PIL import Image
 src = Path("arco-pdf-text-export/review-images")
 out = Path("arco-pdf-text-export/visual-inspection")
 out.mkdir(parents=True, exist_ok=True)
-for page in [1, 2, 3, 22, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]:
+for page in [1, 2, 3, 22, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, *range(381, 400)]:
     candidates = list(src.glob(f"page-{page:05d}-image-*.jpeg"))
     if not candidates:
         continue
