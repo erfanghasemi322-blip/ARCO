@@ -25,15 +25,16 @@ jobs:
           repository: erfanghasemi322-blip/ARCO
           run-id: 52096841078
           github-token: ${{ github.token }}
-          path: .
+          path: ./downloaded-extraction
 
-      - name: Verify extraction files
+      - name: Locate and verify extraction files
         run: |
-          test -s arco-pdf-output/full-text.txt
-          test -s arco-pdf-output/pages.jsonl
-          ls -lh arco-pdf-output/full-text.txt arco-pdf-output/pages.jsonl
+          echo "Downloaded files:"
+          find downloaded-extraction -maxdepth 3 -type f -printf '%p %s bytes\\n'
+          test -s downloaded-extraction/full-text.txt -o -s downloaded-extraction/arco-pdf-output/full-text.txt
+          test -s downloaded-extraction/pages.jsonl -o -s downloaded-extraction/arco-pdf-output/pages.jsonl
 
       - name: Publish extracted text for review
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python tools/publish_extracted_text.py
+        run: python tools/publish_extracted_text.py --source-dir downloaded-extraction
