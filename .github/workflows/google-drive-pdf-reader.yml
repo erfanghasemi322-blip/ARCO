@@ -30,8 +30,10 @@ jobs:
           python -m pip install gdown PyMuPDF
 
       - name: Download PDF from Google Drive
+        timeout-minutes: 300
         env:
           DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
+          PYTHONUNBUFFERED: "1"
         run: python tools/google_drive_pdf_reader.py
 
       - name: Save extracted question-bank source
