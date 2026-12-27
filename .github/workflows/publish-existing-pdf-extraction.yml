@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/publish-existing-pdf-extraction.yml'
+      - 'tools/publish_extracted_text.py'
   workflow_dispatch:
 
 permissions:
