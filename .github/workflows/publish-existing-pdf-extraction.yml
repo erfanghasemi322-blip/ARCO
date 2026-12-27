@@ -51,7 +51,6 @@ jobs:
 
       - name: Build compressed source-page previews for verification
         run: |
-          python -m pip install --quiet Pillow
           python tools/build_bio10_chapter2_previews.py
 
       - name: Publish extracted text for review
