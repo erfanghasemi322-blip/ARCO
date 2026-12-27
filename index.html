@@ -1898,7 +1898,7 @@ const annualTrueFalseBank={"دهم":[["اغلب باخته‌های بدن ان�
 function renderAnnualExamHub(){
  const root=$("resourceList");root.innerHTML="";
  const wrap=document.createElement("section");wrap.className="online-exam-hub";
- wrap.innerHTML='<div class="online-exam-head"><span class="online-exam-kicker">ARCO · ANNUAL BIOLOGY EXAM</span><span class="online-exam-status"><i></i> آزمون‌های سالیانه</span></div><div class="written-grid annual-exam-grid"><button type="button" class="written-card mock" id="annualMcqChoice"><span class="written-card-top"><span class="written-icon">📝</span><span class="written-index">01</span></span><span class="written-en">MULTIPLE CHOICE</span><strong>آزمون تستی سالیانه</strong><span class="written-desc">آزمون‌های چهارگزینه‌ای سالیانه فعلی آرکو</span><span class="written-card-bottom"><span>آزمون تستی</span><span class="written-enter">ورود به آزمون ↗</span></span></button><button type="button" class="written-card authored" id="annualTfChoice"><span class="written-card-top"><span class="written-icon">✓</span><span class="written-index">02</span></span><span class="written-en">TRUE OR FALSE</span><strong>آزمون درست و نادرست سالیانه ARCO</strong><span class="written-desc">آزمون هفتگی درست و نادرست با کارنامه مستقل</span><span class="written-card-bottom"><span>آزمون پنجشنبه‌ها</span><span class="written-enter">ورود به آزمون ↗</span></span></button></div>';
+ wrap.innerHTML='<div class="online-exam-head"><span class="online-exam-kicker">ARCO · ANNUAL BIOLOGY EXAM</span><span class="online-exam-status"><i></i> آزمون‌های سالیانه</span></div><div class="written-grid annual-exam-grid"><button type="button" class="written-card mock" id="annualMcqChoice"><span class="written-card-top"><span class="written-icon">📝</span><span class="written-index">01</span></span><span class="written-en">MULTIPLE CHOICE</span><strong>آزمون تستی سالیانه</strong><span class="written-desc">آزمون‌های چهارگزینه‌ای سالیانه فعلی آرکو</span><span class="written-card-bottom"><span>آزمون تستی</span><span class="written-enter">ورود به آزمون ↗</span></span></button><button type="button" class="written-card authored" id="annualTfChoice"><span class="written-card-top"><span class="written-icon">✓</span><span class="written-index">02</span></span><span class="written-en">TRUE OR FALSE</span><strong>آزمون درست و نادرست سالیانه ARCO</strong><span class="written-desc">آزمون هفتگی درست و نادرست با کارنامه مستقل</span><span class="written-card-bottom"><span>آزمون پنجشنبه‌ها</span><span class="written-enter">ورود به آزمون ↗</span></span></button><div class="written-card written-coming" aria-label="آزمون تشریحی سالیانه، به زودی"><span class="written-card-top"><span class="written-icon" aria-hidden="true">✎</span><span class="written-coming-badge">به‌زودی</span></span><span class="written-en">WRITTEN ANNUAL EXAM</span><strong>آزمون تشریحی سالیانه</strong><span class="written-desc">ثبت‌نام اختصاصی، دریافت پاسخ‌برگ، ارسال پاسخ‌ها و تصحیح تشریحی</span><span class="written-card-bottom"><span>ویژه هر پایه · با اشتراک</span><span class="written-enter">به‌زودی فعال می‌شود</span></span></div></div>';
  root.append(wrap);
  $("annualMcqChoice").addEventListener("click",()=>{
   root.innerHTML="";
@@ -3263,6 +3263,15 @@ function renderAnnualTrueFalseCalendar(grade){
 .exam-bank-part:hover{border-color:#65dff0;background:#123047}
 .exam-bank-part small{flex:none;color:#8ce8d1;font-size:9px}
 @media(max-width:560px){.exam-bank-years{grid-template-columns:1fr;gap:9px}.exam-bank-year summary{padding:13px}.exam-bank-parts{grid-template-columns:1fr}.exam-bank-part{padding:11px}}
+</style>
+
+
+<style id="arco-written-annual-coming-soon">
+.written-card.written-coming{--accent:#f2c65d;--glow:#c58b22;cursor:default;border-color:#a9853c88;background:linear-gradient(155deg,#302a1d,#171b27 76%);box-shadow:inset 0 0 22px #dcae2910}
+.written-card.written-coming:hover,.written-card.written-coming:focus-visible{transform:none;border-color:#d6ad4f;box-shadow:inset 0 0 25px #dcae2918;outline:none}
+.written-coming .written-icon{color:#ffd76b;border-color:#e5b94f66;background:linear-gradient(145deg,#59431c,#302b24);box-shadow:0 0 13px #dba93633}
+.written-coming-badge{position:relative;z-index:1;display:inline-flex;align-items:center;padding:6px 11px;border:1px solid #e8bd54aa;border-radius:30px;background:linear-gradient(110deg,#72551c,#4a391b);color:#ffe28c;font-size:10px;font-weight:900;box-shadow:0 0 13px #e8bd5433;white-space:nowrap}
+.written-coming .written-en,.written-coming .written-enter{color:#f5cf72}
 </style>
 
 </body></html>
