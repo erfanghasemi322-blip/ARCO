@@ -1,6 +1,10 @@
 name: Import ARCO PDF from Google Drive
 
 on:
+  push:
+    paths:
+      - '.github/workflows/google-drive-pdf-reader.yml'
+      - 'tools/google_drive_pdf_reader.py'
   workflow_dispatch:
     inputs:
       drive_file_id:
@@ -32,7 +36,7 @@ jobs:
       - name: Download PDF from Google Drive
         timeout-minutes: 300
         env:
-          DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
+          DRIVE_FILE_ID: ${{ inputs.drive_file_id || '1fb8N5HZf7slpFfeITv06WIDVPnlXOyCF' }}
           PYTHONUNBUFFERED: "1"
         run: python tools/google_drive_pdf_reader.py
 
