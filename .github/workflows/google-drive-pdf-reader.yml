@@ -1,0 +1,43 @@
+name: Import ARCO PDF from Google Drive
+
+on:
+  workflow_dispatch:
+    inputs:
+      drive_file_id:
+        description: Google Drive file ID
+        required: true
+        default: "1fb8N5HZf7slpFfeITv06WIDVPnlXOyCF"
+
+permissions:
+  contents: read
+
+jobs:
+  import-pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout ARCO
+        uses: actions/checkout@v4
+
+      - name: Install OCR language data
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-fas tesseract-ocr-eng
+
+      - name: Install Python packages
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install gdown PyMuPDF
+
+      - name: Download PDF from Google Drive
+        env:
+          DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
+        run: python tools/google_drive_pdf_reader.py
+
+      - name: Save extracted question-bank source
+        uses: actions/upload-artifact@v4
+        with:
+          name: arco-pdf-extraction
+          path: arco-pdf-output/
+          retention-days: 90
+          if-no-files-found: error
