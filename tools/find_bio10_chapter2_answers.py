@@ -40,7 +40,8 @@ with src.open(encoding="utf-8", errors="replace") as f:
                 "fixed_text": fixed[:7000]
             })
 
-out.sort(key=lambda x: x["page"])\nPath("arco-pdf-text-export").mkdir(parents=True, exist_ok=True)
+out.sort(key=lambda x: x["page"])
+Path("arco-pdf-text-export").mkdir(parents=True, exist_ok=True)
 # Narrow key-map: answer pages that explicitly contain question identifiers
 # from the confirmed chapter-2 range (126-213) alongside key-related wording.
 key_map = []
