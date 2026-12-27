@@ -40,5 +40,7 @@ subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True
 subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
 subprocess.run(["git", "add", "-f", str(target)], check=True)
 subprocess.run(["git", "commit", "-m", "Publish extracted ARCO PDF text for source review"], check=True)
+subprocess.run(["git", "fetch", "origin", "main"], check=True)
+subprocess.run(["git", "rebase", "origin/main"], check=True)
 subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
 print(f"Published {len(data)} bytes in {(len(data) + chunk_size - 1) // chunk_size} text chunks from {source}.")
