@@ -23,3 +23,19 @@ for p,t in pages:
         ids=re.findall(r'(?<!\d)(?:۲۰|21|۲۱)\s*[۰-۹0-9]{1,2}',t)
         print("PAGE",p,"IDS",ids[:50],"CHARS",len(t))
 print("EXPORTED",len(out),"pages")
+
+# Cross-check candidate key pages for the chapter-2 test identifier range.
+key_path = Path("arco-pdf-text-export/chapter2-answer-candidates.json")
+if key_path.exists():
+    candidates = json.loads(key_path.read_text(encoding="utf-8"))
+    pattern = re.compile(r"(?<![0-9۰-۹])(?:12[6-9]|1[3-9][0-9]|20[0-9]|21[0-3]|۱۲[۶-۹]|۱[۳-۹][۰-۹]|۲۰[۰-۹]|۲۱[۰-۳])(?![0-9۰-۹])")
+    key_pages = []
+    for item in candidates:
+        joined = item.get("text", "") + "\\n" + item.get("fixed_text", "")
+        ids = sorted(set(pattern.findall(joined)))
+        if ids and any(k in joined for k in ["کلید", "کلیدی", "پاسخنامه", "پاسخ صحیح", "گزینه صحیح"]):
+            key_pages.append({"page": item["page"], "ids": ids, "text": item.get("fixed_text", "")[:9000]})
+    Path("arco-pdf-text-export/chapter2-key-map.json").write_text(json.dumps(key_pages, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("chapter2_key_map_pages", len(key_pages))
+    for item in key_pages:
+        print("KEYMAP", item["page"], ",".join(item["ids"]), item["text"][:500].replace("\\n", " | "))
