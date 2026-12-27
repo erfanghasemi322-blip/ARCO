@@ -2,6 +2,7 @@
 """Publish extracted PDF text in small GitHub-readable chunks for source-based review."""
 import argparse
 import subprocess
+import time
 from pathlib import Path
 
 parser = argparse.ArgumentParser()
@@ -57,7 +58,14 @@ subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True
 subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
 subprocess.run(["git", "add", "-f", str(target)], check=True)
 subprocess.run(["git", "commit", "-m", "Publish extracted ARCO PDF text for source review"], check=True)
-subprocess.run(["git", "fetch", "origin", "main"], check=True)
-subprocess.run(["git", "rebase", "origin/main"], check=True)
-subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
+for attempt in range(1, 6):
+    subprocess.run(["git", "fetch", "origin", "main"], check=True)
+    subprocess.run(["git", "rebase", "origin/main"], check=True)
+    pushed = subprocess.run(["git", "push", "origin", "HEAD:main"], check=False)
+    if pushed.returncode == 0:
+        break
+    if attempt == 5:
+        raise SystemExit("Could not publish after 5 push attempts because main kept changing.")
+    print(f"Push race detected; retrying ({attempt}/5)...", flush=True)
+    time.sleep(attempt * 2)
 print(f"Published {len(data)} bytes in {(len(data) + chunk_size - 1) // chunk_size} text chunks from {source}.")
