@@ -9,6 +9,7 @@ on:
       - 'tools/find_bio10_chapter2_pages.py'
       - 'tools/find_bio10_chapter2_answers.py'
       - 'tools/build_bio10_chapter2_previews.py'
+      - 'tools/inspect_chapter2_scope.py'
       - 'tools/find_bio10_chapter2_answers.py'
   workflow_dispatch:
 
@@ -52,6 +53,9 @@ jobs:
       - name: Build compressed source-page previews for verification
         run: |
           python tools/build_bio10_chapter2_previews.py
+
+      - name: Inspect exact chapter 2 source pages and question IDs
+        run: python tools/inspect_chapter2_scope.py
 
       - name: Publish extracted text for review
         env:
