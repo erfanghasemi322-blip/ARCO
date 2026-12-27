@@ -8,6 +8,7 @@ on:
       - 'tools/publish_extracted_text.py'
       - 'tools/find_bio10_chapter2_pages.py'
       - 'tools/find_bio10_chapter2_answers.py'
+      - 'tools/build_bio10_chapter2_previews.py'
       - 'tools/find_bio10_chapter2_answers.py'
   workflow_dispatch:
 
@@ -47,6 +48,9 @@ jobs:
 
       - name: Find answer keys and detailed explanations
         run: python tools/find_bio10_chapter2_answers.py
+
+      - name: Build compressed source-page previews for verification
+        run: python tools/build_bio10_chapter2_previews.py
 
       - name: Publish extracted text for review
         env:
