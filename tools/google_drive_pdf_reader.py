@@ -23,7 +23,7 @@ def main():
 
     pdf_path = OUT / "source.pdf"
     print("Downloading the shared Google Drive PDF...", flush=True)
-    downloaded = gdown.download(id=FILE_ID, output=str(pdf_path), quiet=False, fuzzy=True)
+    downloaded = gdown.download(id=FILE_ID, output=str(pdf_path), quiet=False)
     if not downloaded or not pdf_path.exists() or pdf_path.stat().st_size < 1000:
         raise SystemExit("Google Drive download failed. Check that the file link is accessible.")
 
