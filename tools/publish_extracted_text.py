@@ -46,7 +46,7 @@ if review_images.exists():
     import shutil
     shutil.rmtree(review_images)
 review_images.mkdir(parents=True, exist_ok=True)
-review_pages = list(range(22, 35)) + list(range(381, 400))
+review_pages = [1, 2, 3] + list(range(22, 35)) + list(range(381, 400))
 copied_images = 0
 for page in review_pages:
     for image_path in images_source.glob(f"page-{page:05d}-image-*.jpeg"):
