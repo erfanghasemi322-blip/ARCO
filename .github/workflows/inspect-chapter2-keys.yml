@@ -1,0 +1,33 @@
+name: Inspect ARCO Biology 10 chapter 2 answer keys
+on:
+  push:
+    paths:
+      - '.github/workflows/inspect-chapter2-keys.yml'
+      - 'tools/find_bio10_chapter2_answers.py'
+      - 'tools/inspect_chapter2_scope.py'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download extracted PDF artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: arco-pdf-extraction
+          repository: erfanghasemi322-blip/ARCO
+          run-id: 52096841078
+          github-token: ${{ github.token }}
+          path: ./downloaded-extraction
+      - name: Find answer key pages
+        run: python tools/find_bio10_chapter2_answers.py
+      - name: Cross-reference question IDs
+        run: python tools/inspect_chapter2_scope.py
+      - name: Publish compact inspection results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/publish_extracted_text.py --source-dir downloaded-extraction
