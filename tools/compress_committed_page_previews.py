@@ -16,3 +16,5 @@ for page in [1, 2, 3, 22, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]:
     im.save(buf, format="JPEG", quality=58, optimize=True)
     (out / f"page-{page:03d}.jpg.b64").write_text(base64.b64encode(buf.getvalue()).decode("ascii"), encoding="ascii")
 print("compressed_pages", len(list(out.glob("*.b64"))))
+
+# Trigger the compact visual preview workflow.
