@@ -36,6 +36,23 @@ if manifest_source.exists():
 if pages_source.exists():
     (target / "pages.jsonl").write_bytes(pages_source.read_bytes())
 
+# Keep only the relevant scanned source and solution pages for exact visual verification.
+images_source = root / "images"
+if not images_source.exists():
+    images_source = source_dir / "images"
+review_images = target / "review-images"
+if review_images.exists():
+    import shutil
+    shutil.rmtree(review_images)
+review_images.mkdir(parents=True, exist_ok=True)
+review_pages = list(range(22, 35)) + list(range(381, 400))
+copied_images = 0
+for page in review_pages:
+    for image_path in images_source.glob(f"page-{page:05d}-image-*.jpeg"):
+        (review_images / image_path.name).write_bytes(image_path.read_bytes())
+        copied_images += 1
+print(f"Copied {copied_images} relevant page images for exact review.")
+
 subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
 subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
 subprocess.run(["git", "add", "-f", str(target)], check=True)
