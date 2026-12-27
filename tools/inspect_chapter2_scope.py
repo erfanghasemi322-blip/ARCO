@@ -13,16 +13,16 @@ for line in src.read_text(encoding="utf-8",errors="replace").splitlines():
 # pages that mention chapter-specific question IDs, to inspect scope and key.
 out=[]
 for p,t in pages:
-    if 25 <= p <= 40 or re.search(r'۲۰[۰-۹]|2[0-9][0-9]',t):
-        out.append({"page":p,"text":t[:12000]})
+    if p == 1 or 22 <= p <= 40 or re.search(r'گوارش|جذب\\s*مواد|کلید\\s*پاسخ|پاسخنامه',t):
+        out.append({"page":p,"text":t[:16000]})
 Path("arco-pdf-text-export/chapter2-scope-inspection.json").write_text(
     json.dumps(out,ensure_ascii=False,indent=2),encoding="utf-8")
-# Compact inventory of likely question identifiers on pages 25-40.
+# Print the PDF first page containing the answer-key index identified by the user.\nfor p,t in pages:\n    if p == 1:\n        print('PDF_FIRST_PAGE_BEGIN')\n        print(t[:14000])\n        print('PDF_FIRST_PAGE_END')\n\n# Compact inventory of likely question identifiers on pages 22-40.
 for p,t in pages:
     if 25 <= p <= 40:
         ids=re.findall(r'(?<!\d)(?:۲۰|21|۲۱)\s*[۰-۹0-9]{1,2}',t)
         print("PAGE",p,"IDS",ids[:50],"CHARS",len(t))
-print("EXPORTED",len(out),"pages")
+print("EXPORTED",len(out),"pages including PDF first page")
 
 # Cross-check candidate key pages for the chapter-2 test identifier range.
 key_path = Path("arco-pdf-text-export/chapter2-answer-candidates.json")
