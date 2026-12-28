@@ -919,9 +919,22 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
         <span class="arco-consultation-icon">✦</span><h3>ثبت‌نام مشاوره خصوصی</h3>
         <p>برای ثبت درخواست مشاوره سالیانه، اطلاعات زیر را وارد کن تا درخواستت برای بررسی ثبت شود.</p>
         <form data-consultation-form data-signup-type="student" data-grade="دهم">
+          <div class="arco-consultation-fee">
+            <span class="arco-consultation-fee-label">هزینه و مدت طرح</span>
+            <strong>۲٬۵۰۰٬۰۰۰ تومان</strong>
+            <p>هزینه خدمات مشاوره برای یک دوره سه‌ماهه است. در پایان دوره، ادامه همکاری با تمدید اختیاری امکان‌پذیر خواهد بود.</p>
+            <span class="arco-consultation-fee-label">شرایط انصراف و بازگشت وجه</span>
+            <p>دانش‌آموز پس از ثبت‌نام نیز حق انصراف دارد. در صورت اعلام انصراف، ۸۰٪ مبلغ پرداخت‌شده، معادل ۲٬۰۰۰٬۰۰۰ تومان، بازگردانده می‌شود و ۲۰٪ مبلغ بابت هزینه‌های ثبت‌نام و امور اجرایی کسر خواهد شد.</p>
+            <p class="arco-consultation-terms-note">لطفاً پیش از ارسال درخواست، شرایط بالا را با دقت مطالعه کنید. ثبت درخواست به‌تنهایی به معنی پرداخت هزینه یا قطعی‌شدن شروع خدمات نیست.</p>
+          </div>
           <label>نام و نام خانوادگی<input name="full_name" required minlength="2" maxlength="80" autocomplete="name" placeholder="نام کامل شما"></label>
           <label>شماره تماس<input name="phone" required inputmode="tel" maxlength="20" autocomplete="tel" placeholder="شماره تماس"></label>
           <label>توضیحات تکمیلی <span>(اختیاری)</span><textarea name="details" maxlength="700" rows="3" placeholder="در صورت نیاز، توضیح کوتاهی بنویسید"></textarea></label>
+          <label class="arco-consultation-accept">
+            <input type="checkbox" name="terms_accepted" value="yes" required>
+            <span>تمامی شرایط و ضوابط ثبت‌نام را مطالعه کرده‌ام و با آگاهی کامل می‌پذیرم.</span>
+          </label>
+
           <button type="submit">ارسال درخواست <b>↗</b></button><div class="arco-consultation-status" aria-live="polite"></div>
         </form>
       </article>
@@ -944,9 +957,22 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
       <article class="arco-consultation-card">
         <span class="arco-consultation-icon">✦</span><h3>ثبت‌نام مشاوره خصوصی</h3><p>برای ثبت درخواست مشاوره سالیانه، اطلاعات زیر را وارد کن تا درخواستت برای بررسی ثبت شود.</p>
         <form data-consultation-form data-signup-type="student" data-grade="یازدهم">
+          <div class="arco-consultation-fee">
+            <span class="arco-consultation-fee-label">هزینه و مدت طرح</span>
+            <strong>۲٬۵۰۰٬۰۰۰ تومان</strong>
+            <p>هزینه خدمات مشاوره برای یک دوره سه‌ماهه است. در پایان دوره، ادامه همکاری با تمدید اختیاری امکان‌پذیر خواهد بود.</p>
+            <span class="arco-consultation-fee-label">شرایط انصراف و بازگشت وجه</span>
+            <p>دانش‌آموز پس از ثبت‌نام نیز حق انصراف دارد. در صورت اعلام انصراف، ۸۰٪ مبلغ پرداخت‌شده، معادل ۲٬۰۰۰٬۰۰۰ تومان، بازگردانده می‌شود و ۲۰٪ مبلغ بابت هزینه‌های ثبت‌نام و امور اجرایی کسر خواهد شد.</p>
+            <p class="arco-consultation-terms-note">لطفاً پیش از ارسال درخواست، شرایط بالا را با دقت مطالعه کنید. ثبت درخواست به‌تنهایی به معنی پرداخت هزینه یا قطعی‌شدن شروع خدمات نیست.</p>
+          </div>
           <label>نام و نام خانوادگی<input name="full_name" required minlength="2" maxlength="80" autocomplete="name" placeholder="نام کامل شما"></label>
           <label>شماره تماس<input name="phone" required inputmode="tel" maxlength="20" autocomplete="tel" placeholder="شماره تماس"></label>
           <label>توضیحات تکمیلی <span>(اختیاری)</span><textarea name="details" maxlength="700" rows="3" placeholder="در صورت نیاز، توضیح کوتاهی بنویسید"></textarea></label>
+          <label class="arco-consultation-accept">
+            <input type="checkbox" name="terms_accepted" value="yes" required>
+            <span>تمامی شرایط و ضوابط ثبت‌نام را مطالعه کرده‌ام و با آگاهی کامل می‌پذیرم.</span>
+          </label>
+
           <button type="submit">ارسال درخواست <b>↗</b></button><div class="arco-consultation-status" aria-live="polite"></div>
         </form>
       </article>
@@ -969,9 +995,22 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
       <article class="arco-consultation-card">
         <span class="arco-consultation-icon">✦</span><h3>ثبت‌نام مشاوره خصوصی</h3><p>برای ثبت درخواست مشاوره سالیانه، اطلاعات زیر را وارد کن تا درخواستت برای بررسی ثبت شود.</p>
         <form data-consultation-form data-signup-type="student" data-grade="دوازدهم">
+          <div class="arco-consultation-fee">
+            <span class="arco-consultation-fee-label">هزینه و مدت طرح</span>
+            <strong>۲٬۵۰۰٬۰۰۰ تومان</strong>
+            <p>هزینه خدمات مشاوره برای یک دوره سه‌ماهه است. در پایان دوره، ادامه همکاری با تمدید اختیاری امکان‌پذیر خواهد بود.</p>
+            <span class="arco-consultation-fee-label">شرایط انصراف و بازگشت وجه</span>
+            <p>دانش‌آموز پس از ثبت‌نام نیز حق انصراف دارد. در صورت اعلام انصراف، ۸۰٪ مبلغ پرداخت‌شده، معادل ۲٬۰۰۰٬۰۰۰ تومان، بازگردانده می‌شود و ۲۰٪ مبلغ بابت هزینه‌های ثبت‌نام و امور اجرایی کسر خواهد شد.</p>
+            <p class="arco-consultation-terms-note">لطفاً پیش از ارسال درخواست، شرایط بالا را با دقت مطالعه کنید. ثبت درخواست به‌تنهایی به معنی پرداخت هزینه یا قطعی‌شدن شروع خدمات نیست.</p>
+          </div>
           <label>نام و نام خانوادگی<input name="full_name" required minlength="2" maxlength="80" autocomplete="name" placeholder="نام کامل شما"></label>
           <label>شماره تماس<input name="phone" required inputmode="tel" maxlength="20" autocomplete="tel" placeholder="شماره تماس"></label>
           <label>توضیحات تکمیلی <span>(اختیاری)</span><textarea name="details" maxlength="700" rows="3" placeholder="در صورت نیاز، توضیح کوتاهی بنویسید"></textarea></label>
+          <label class="arco-consultation-accept">
+            <input type="checkbox" name="terms_accepted" value="yes" required>
+            <span>تمامی شرایط و ضوابط ثبت‌نام را مطالعه کرده‌ام و با آگاهی کامل می‌پذیرم.</span>
+          </label>
+
           <button type="submit">ارسال درخواست <b>↗</b></button><div class="arco-consultation-status" aria-live="polite"></div>
         </form>
       </article>
@@ -3421,6 +3460,18 @@ function renderAnnualTrueFalseCalendar(grade){
 </style>
 
 
+
+<style id="arco-consultation-fee-terms">
+.arco-consultation-fee{display:grid;gap:8px;margin:2px 0 5px;padding:15px;border:1px solid #6f78c977;border-radius:13px;background:linear-gradient(145deg,#17213b,#17172f);box-shadow:inset 0 0 18px #8272ff0a}
+.arco-consultation-fee-label{font-size:10px;font-weight:900;color:#aebaff;letter-spacing:.3px}
+.arco-consultation-fee>strong{font-size:22px;color:#d9c8ff;text-shadow:0 0 16px #a58aff55}
+.arco-consultation-fee p{margin:0!important;color:#c5cde2!important;font-size:11px!important;line-height:2!important}
+.arco-consultation-fee .arco-consultation-terms-note{padding-top:7px;border-top:1px solid #6674a044;color:#9eaccb!important}
+.arco-consultation-card label.arco-consultation-accept{display:flex;align-items:flex-start;gap:9px;padding:11px;border:1px solid #62d9b077;border-radius:11px;background:#12332d66;color:#dff9ef;font-size:11px;line-height:1.9;cursor:pointer}
+.arco-consultation-accept input{width:17px;height:17px;flex:none;margin:2px 0 0;accent-color:#62d9b0}
+.arco-consultation-card form button:disabled{opacity:.5;cursor:not-allowed}
+</style>
+
 <script id="arco-consultation-script">
 (() => {
   const root = document.getElementById('arcoConsultationHub');
@@ -3454,7 +3505,7 @@ function renderAnnualTrueFalseCalendar(grade){
         phone,
         grade: advisor ? null : form.dataset.grade,
         specialty: advisor ? String(data.get('specialty') || '').trim() : null,
-        details: String(data.get('details') || '').trim() || null
+        details: [String(data.get('details') || '').trim(), (!advisor && data.get('terms_accepted') === 'yes' ? 'تأیید شرایط: دانش‌آموز شرایط هزینه، مدت سه‌ماهه و انصراف/بازگشت ۸۰٪ وجه را مطالعه و پذیرفته است.' : '')].filter(Boolean).join('\n') || null
       };
       const { error } = await db.from('arco_private_consultation_signups').insert(payload);
       button.disabled = false;
