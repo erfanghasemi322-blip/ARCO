@@ -730,6 +730,29 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
 .arco-consultation-dock-arrow{margin-right:auto;color:#9eafff;font-size:25px;transition:transform .2s}.arco-consultation-dock[open] .arco-consultation-dock-arrow{transform:rotate(180deg)}
 .arco-consultation-dock .arco-consultation-wrap{width:100%;margin:0;padding:0 16px 22px}
 @media(max-width:560px){.arco-consultation-dock{width:calc(100% - 22px)}.arco-consultation-dock>summary{padding:14px;gap:11px}.arco-consultation-dock-icon{width:43px;height:43px}.arco-consultation-dock-copy strong{font-size:12px}.arco-consultation-dock-copy small{font-size:10px}}
+
+/* ARCO private consultation: neon red accent */
+.arco-consultation-dock{
+  border-color:#ff405b99;
+  background:linear-gradient(120deg,#24121f,#301522);
+  box-shadow:0 0 30px #ff24451f;
+}
+.arco-consultation-dock>summary:hover{
+  background:linear-gradient(100deg,#ff29451a,#ff294508);
+}
+.arco-consultation-dock-icon{
+  border-color:#ff536d;
+  background:linear-gradient(145deg,#641b31,#351426);
+  color:#ffb4c0;
+  box-shadow:0 0 20px #ff244566,inset 0 0 13px #ff536d33;
+}
+.arco-consultation-dock-icon svg{
+  filter:drop-shadow(0 0 6px #ff526d);
+}
+.arco-consultation-dock-arrow{
+  color:#ff647b;
+  text-shadow:0 0 10px #ff2445aa;
+}
 </style>
 </head>
 <body>
