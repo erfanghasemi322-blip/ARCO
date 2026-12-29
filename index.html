@@ -754,6 +754,25 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
   text-shadow:0 0 10px #ff2445aa;
 }
 </style>
+<style id="arco-consultation-two-paths">
+.arco-consultation-choice{padding:clamp(18px,3vw,28px);border:1px solid #596da7;border-radius:20px;background:linear-gradient(135deg,#141f39,#17152f);box-shadow:0 15px 40px #0004;text-align:center}
+.arco-consultation-choice h3{margin:9px 0;color:#f0f3ff;font-size:clamp(18px,3vw,23px)}
+.arco-consultation-choice>p{margin:0 0 18px;color:#aebbd5;font-size:12px;line-height:2}
+.arco-consultation-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;text-align:right}
+.arco-consultation-choice-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:11px;min-height:170px;padding:19px;border:1px solid #4f80a0;border-radius:16px;background:linear-gradient(145deg,#172e47,#121a32);color:#eff7ff;text-align:right;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.arco-consultation-choice-card:hover{transform:translateY(-3px);border-color:#68e4e6;box-shadow:0 12px 28px #35c7df20}
+.arco-consultation-choice-card.advisor-choice{border-color:#8a68bb;background:linear-gradient(145deg,#282044,#17172f)}
+.arco-consultation-choice-icon{display:grid;place-items:center;width:43px;height:43px;border:1px solid #69dfe7;border-radius:13px;background:#1a4554;color:#8ff2f0;font-size:25px;box-shadow:0 0 17px #49dce333}
+.advisor-choice .arco-consultation-choice-icon{border-color:#bd8aff;background:#39265a;color:#d9b8ff}
+.arco-consultation-choice-card strong{font-size:14px;line-height:1.9}
+.arco-consultation-choice-card small{max-width:90%;color:#aebbd5;font-size:10px;line-height:2}
+.arco-consultation-choice-arrow{position:absolute;left:17px;top:17px;color:#8ce9eb;font-size:20px}
+.arco-consultation-subnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:10px 13px;border:1px solid #536a98;border-radius:12px;background:#101b30;color:#dce7ff;font-size:12px}
+.arco-consultation-subnav[hidden]{display:none!important}
+.arco-consultation-subnav button{border:1px solid #7d78c8;border-radius:9px;padding:8px 11px;background:#292448;color:#eee8ff;font-size:11px}
+.arco-consultation-grade[hidden],.arco-consultation-card[hidden],.arco-consultation-share[hidden]{display:none!important}
+@media(max-width:600px){.arco-consultation-choice-grid{grid-template-columns:1fr}.arco-consultation-choice-card{min-height:145px}.arco-consultation-subnav{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 <body>
 <script>window.__arcoIntroStarted=Date.now();</script>
@@ -901,7 +920,30 @@ body,body *{font-family:var(--arco-font-family,"Vazirmatn",Tahoma,sans-serif)!im
     <h2>مشاوره سالیانه خصوصی</h2>
     <p>برای هر پایه، مسیر اختصاصی ثبت‌نام و ارتباط با مشاوران ARCO</p>
   </div>
-  <div class="arco-consultation-grade" data-consultation-grade="دهم">
+  <section class="arco-consultation-choice" id="arcoConsultationChoice" aria-labelledby="arcoConsultationChoiceTitle">
+  <span class="arco-consultation-kicker">ARCO · CHOOSE YOUR PATH</span>
+  <h3 id="arcoConsultationChoiceTitle">برای ادامه، مسیر موردنظرت را انتخاب کن</h3>
+  <p>فرم‌ها و شرایط مربوط به هر مسیر پس از انتخاب نمایش داده می‌شوند.</p>
+  <div class="arco-consultation-choice-grid">
+    <button class="arco-consultation-choice-card student-choice" type="button" data-consultation-mode="student">
+      <span class="arco-consultation-choice-icon" aria-hidden="true">⌂</span>
+      <strong>پیش‌ثبت‌نام مشاوره برای دانش‌آموزان</strong>
+      <small>مشاهده طرح سه‌ماهه، شرایط و تکمیل مشخصات برای دریافت مشاور</small>
+      <span class="arco-consultation-choice-arrow" aria-hidden="true">←</span>
+    </button>
+    <button class="arco-consultation-choice-card advisor-choice" type="button" data-consultation-mode="advisor">
+      <span class="arco-consultation-choice-icon" aria-hidden="true">✧</span>
+      <strong>ثبت‌نام و همکاری به‌عنوان مشاور</strong>
+      <small>معرفی تخصص، ثبت سوابق و ارسال درخواست همکاری با ARCO</small>
+      <span class="arco-consultation-choice-arrow" aria-hidden="true">←</span>
+    </button>
+  </div>
+</section>
+<div class="arco-consultation-subnav" id="arcoConsultationSubnav" hidden>
+  <span id="arcoConsultationPathLabel"></span>
+  <button type="button" id="arcoConsultationBack">← بازگشت به انتخاب مسیر</button>
+</div>
+<div class="arco-consultation-grade" data-consultation-grade="دهم" hidden>
     <div class="arco-consultation-grade-title"><span>GRADE 10</span><strong>مشاوره خصوصی زیست دهم</strong><small>پایه انتخاب‌شده: دهم</small></div>
     <div class="arco-consultation-grid">
       <article class="arco-consultation-card">
@@ -3582,6 +3624,44 @@ function renderAnnualTrueFalseCalendar(grade){
     adminBox.hidden = !allowed;
     if (allowed) loadAdminRows();
   });
+})();
+</script>
+<script id="arco-consultation-two-paths-script">
+(() => {
+  const root=document.getElementById('arcoConsultationHub');
+  if(!root)return;
+  const chooser=document.getElementById('arcoConsultationChoice');
+  const subnav=document.getElementById('arcoConsultationSubnav');
+  const pathLabel=document.getElementById('arcoConsultationPathLabel');
+  const back=document.getElementById('arcoConsultationBack');
+  const panels=[...root.querySelectorAll('[data-consultation-grade]')];
+  const share=root.querySelector('.arco-consultation-share');
+  let mode=null;
+  function activeGrade(){return document.querySelector('.grade.active')?.dataset.grade||'دهم';}
+  function render(){
+    const grade=activeGrade();
+    chooser.hidden=!!mode;
+    subnav.hidden=!mode;
+    if(pathLabel)pathLabel.textContent=mode==='student'?'مسیر دانش‌آموزان':mode==='advisor'?'مسیر ثبت‌نام مشاوران':'';
+    panels.forEach(panel=>{
+      const selected=!!mode&&panel.dataset.consultationGrade===grade;
+      panel.hidden=!selected;
+      const student=panel.querySelector('.arco-consultation-card:not(.advisor)');
+      const advisor=panel.querySelector('.arco-consultation-card.advisor');
+      if(student)student.hidden=mode!=='student';
+      if(advisor)advisor.hidden=mode!=='advisor';
+    });
+    if(share)share.hidden=mode!=='advisor';
+  }
+  root.querySelectorAll('[data-consultation-mode]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      mode=button.dataset.consultationMode;
+      render();
+    });
+  });
+  back?.addEventListener('click',()=>{mode=null;render();});
+  document.querySelectorAll('.grade[data-grade]').forEach(button=>button.addEventListener('click',()=>setTimeout(render,0)));
+  render();
 })();
 </script>
 
